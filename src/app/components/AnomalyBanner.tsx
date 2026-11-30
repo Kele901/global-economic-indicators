@@ -1,59 +1,30 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { fetchGlobalData } from '../services/worldbank';
-import { detectTopAnomalies, type AnomalyReading } from '../services/anomalyDetection';
+import { useState } from 'react';
+import type { AnomalyReading } from '../services/anomalyDetection';
 import { getMetricByKey } from '../utils/metricCategories';
 import { COUNTRY_DISPLAY_NAMES, type CountryKey } from '../utils/countryMappings';
 import SocialShareMenu from './SocialShareMenu';
 import { slugify } from '../lib/share';
 
-interface Props { isDarkMode: boolean; }
+interface Props {
+  isDarkMode: boolean;
+  anomalies: AnomalyReading[];
+}
 
-const TITLE = 'Latest anomalies (|z| ≥ 2)';
+const TITLE = 'Unusual latest readings';
 
-// Dashboard banner surfacing the 3 most anomalous readings (|z| >= 2)
-// vs each series' rolling 5-year mean. Silently degrades to null if
-// data isn't loaded yet or nothing exceeds the threshold.
-export default function AnomalyBanner({ isDarkMode }: Props) {
-  const [anomalies, setAnomalies] = useState<AnomalyReading[] | null>(null);
+function formatValue(metric: string, value: number): string {
+  const unit = getMetricByKey(metric)?.unit ?? '';
+  return unit === '%' ? `${value.toFixed(1)}%` : value.toFixed(1);
+}
+
+// Banner listing the readings furthest from their own five-year average
+// (|z| >= 2). Anomalies are computed from the snapshot on the server.
+export default function AnomalyBanner({ isDarkMode, anomalies }: Props) {
   const [dismissed, setDismissed] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetchGlobalData()
-      .then(d => {
-        if (cancelled) return;
-        const top = detectTopAnomalies({
-          data: d as unknown as Record<string, import('../services/worldbank').CountryData[]>,
-          topN: 3,
-          minAbsZ: 2,
-          metricAllowlist: [
-            'inflation', 'inflationRates', 'gdpGrowth', 'unemployment',
-            'unemploymentRates', 'interestRates', 'governmentDebt',
-          ],
-        });
-        setAnomalies(top);
-      })
-      .catch(() => setAnomalies([]));
-    return () => { cancelled = true; };
-  }, []);
-
-  const formatted = useMemo(() => {
-    if (!anomalies) return [];
-    return anomalies.map(a => {
-      const label = getMetricByKey(a.metric)?.label ?? a.metric;
-      const displayCountry = COUNTRY_DISPLAY_NAMES[a.country as CountryKey] ?? a.country;
-      const arrow = a.direction === 'above' ? '↑' : '↓';
-      const sigma = Math.abs(a.zScore).toFixed(1);
-      return {
-        key: `${a.country}-${a.metric}`,
-        text: `${displayCountry} ${label} ${arrow} ${sigma}σ vs 5-yr mean`,
-      };
-    });
-  }, [anomalies]);
-
-  if (dismissed || !anomalies || anomalies.length === 0) return null;
+  if (dismissed || anomalies.length === 0) return null;
 
   return (
     <div
@@ -64,14 +35,23 @@ export default function AnomalyBanner({ isDarkMode }: Props) {
           : 'bg-amber-50 border-amber-200 text-amber-900'
       }`}
       role="status"
-      aria-live="polite"
     >
       <div className="min-w-0 sm:flex-1">
         <div className={`text-[11px] uppercase tracking-widest font-medium mb-1 ${isDarkMode ? 'text-amber-300' : 'text-amber-700'}`}>
           {TITLE}
         </div>
         <ul className="text-sm space-y-0.5">
-          {formatted.map(f => (<li key={f.key}>• {f.text}</li>))}
+          {anomalies.map(a => {
+            const label = getMetricByKey(a.metric)?.label ?? a.metric;
+            const country = COUNTRY_DISPLAY_NAMES[a.country as CountryKey] ?? a.country;
+            const sigma = Math.abs(a.zScore).toFixed(1);
+            return (
+              <li key={`${a.country}-${a.metric}`}>
+                • {country}: {label} was {formatValue(a.metric, a.latestValue)} in {a.latestYear},{' '}
+                {sigma} standard deviations {a.direction} its five-year average of {formatValue(a.metric, a.meanFiveYear)}
+              </li>
+            );
+          })}
         </ul>
       </div>
       <div className="flex items-center gap-2 flex-wrap shrink-0">

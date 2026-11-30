@@ -6,7 +6,7 @@
 // (< thresholdMonths old) so it disappears from view whenever the underlying
 // data is up to date.
 //
-// Consumed by the Defense Ledger, Resources, and Cultural Capital pages
+// Consumed by the Defence Ledger, Resources, and Cultural Capital pages
 // today; wire it into any other page that ships a curated snapshot.
 
 import Link from 'next/link';

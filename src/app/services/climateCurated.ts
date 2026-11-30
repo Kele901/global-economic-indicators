@@ -8,7 +8,7 @@
 export const CURATED_LAST_UPDATED = '2025-08-01';
 
 // Ranked emitters roster for the Climate Ledger. Ordered by 2023 CO2
-// emissions (kt). Colour palette avoids collisions with the defense
+// emissions (kt). Colour palette avoids collisions with the defence
 // palette so the two pages don't look identical.
 export interface ClimateCountryMeta {
   iso3: string;

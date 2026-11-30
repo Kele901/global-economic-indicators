@@ -85,11 +85,11 @@ export const RECENT_DECISIONS: RateDecision[] = [
 export const FORWARD_GUIDANCE: { bank: string; outlook: string; marketExpectation: string }[] = [
   { bank: 'Federal Reserve', outlook: 'Data-dependent; signaling gradual easing through 2026', marketExpectation: '2-3 additional cuts expected in 2026' },
   { bank: 'ECB', outlook: 'Continued easing as inflation settles near 2% target', marketExpectation: '2-3 cuts expected in 2026' },
-  { bank: 'Bank of Japan', outlook: 'Gradual normalization as wage-price cycle strengthens', marketExpectation: '1-2 additional hikes in 2026' },
+  { bank: 'Bank of Japan', outlook: 'Gradual normalisation as wage-price cycle strengthens', marketExpectation: '1-2 additional hikes in 2026' },
   { bank: 'Bank of England', outlook: 'Gradual approach to removing monetary restraint', marketExpectation: '2-3 cuts expected through 2026' },
   { bank: 'PBoC', outlook: 'Accommodative stance to support recovery and counter trade tensions', marketExpectation: 'Further easing likely in 2026' },
   { bank: 'Bank of Canada', outlook: 'Approaching neutral rate, pace of cuts to slow', marketExpectation: '1-2 cuts in 2026' },
-  { bank: 'Reserve Bank of Australia', outlook: 'Began easing cycle, watching labor market and inflation', marketExpectation: '2-3 additional cuts in 2026' },
+  { bank: 'Reserve Bank of Australia', outlook: 'Began easing cycle, watching labour market and inflation', marketExpectation: '2-3 additional cuts in 2026' },
   { bank: 'Swiss National Bank', outlook: 'Near lower bound, monitoring franc strength', marketExpectation: 'Limited further easing room' },
   { bank: 'Reserve Bank of India', outlook: 'Shifted to accommodative stance to support growth', marketExpectation: '1-2 additional cuts in 2026' },
 ];

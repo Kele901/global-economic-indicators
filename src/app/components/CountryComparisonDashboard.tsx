@@ -929,7 +929,7 @@ const CountryComparisonDashboard: React.FC<ComparisonDashboardProps> = ({ data, 
               valueFormatter={(value) => `${value.toFixed(1)}%`}
             />
             <ComparisonMetric
-              title="Labor Productivity (GDP per worker)"
+              title="Labour Productivity (GDP per worker)"
               data={filteredData}
               metricKey="laborProductivity"
               countries={selectedCountries}
@@ -980,7 +980,7 @@ const CountryComparisonDashboard: React.FC<ComparisonDashboardProps> = ({ data, 
               valueFormatter={(value) => `${value.toFixed(2)}%`}
             />
             <ComparisonMetric
-              title="Labor Force Participation Rate (%)"
+              title="Labour Force Participation Rate (%)"
               data={filteredData}
               metricKey="laborForceParticipation"
               countries={selectedCountries}
@@ -1065,7 +1065,7 @@ const CountryComparisonDashboard: React.FC<ComparisonDashboardProps> = ({ data, 
               valueFormatter={(value) => `${value.toFixed(1)}%`}
             />
             <ComparisonMetric
-              title="Female Labor Force Participation (%)"
+              title="Female Labour Force Participation (%)"
               data={filteredData}
               metricKey="femaleLaborForce"
               countries={selectedCountries}
@@ -1084,7 +1084,7 @@ const CountryComparisonDashboard: React.FC<ComparisonDashboardProps> = ({ data, 
               chartType="area"
             />
             <ComparisonMetric
-              title="Market Capitalization (% of GDP)"
+              title="Market Capitalisation (% of GDP)"
               data={filteredData}
               metricKey="marketCapitalization"
               countries={selectedCountries}
@@ -1307,7 +1307,7 @@ const CountryComparisonDashboard: React.FC<ComparisonDashboardProps> = ({ data, 
               valueFormatter={(value) => `${value.toFixed(1)}%`}
             />
             <ComparisonMetric
-              title="Tertiary Education Enrollment (%)"
+              title="Tertiary Education Enrolment (%)"
               data={filteredData}
               metricKey="tertiaryEnrollment"
               countries={selectedCountries}
@@ -1538,7 +1538,7 @@ const CountryComparisonDashboard: React.FC<ComparisonDashboardProps> = ({ data, 
               format={(v: number) => `${v.toFixed(2)}%`}
             />
             <StatComparison
-              title="Latest Market Capitalization (% of GDP)"
+              title="Latest Market Capitalisation (% of GDP)"
               countries={selectedCountries}
               metric={filteredData.marketCapitalization}
               data={filteredData}
@@ -1706,7 +1706,7 @@ const CountryComparisonDashboard: React.FC<ComparisonDashboardProps> = ({ data, 
               format={(v: number) => `${v.toFixed(1)}%`}
             />
             <StatComparison
-              title="Latest Tertiary Enrollment (%)"
+              title="Latest Tertiary Enrolment (%)"
               countries={selectedCountries}
               metric={filteredData.tertiaryEnrollment}
               data={filteredData}

@@ -85,7 +85,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       '/simulator historical presets: Replay 2008, 1973 oil shock, 2020 COVID, 2022 Ukraine shock',
       '/correlation-lab: pick any two metrics, lag by N years, Pearson coefficient + scatter',
       'Anomaly banner on the Dashboard flags 3 most-anomalous readings vs 5-year mean',
-      'Defense Ledger guided tour walks readers through all 8 chapters',
+      'Defence Ledger guided tour walks readers through all 8 chapters',
       '/learn PDF export button prints every lesson body in a single view',
     ],
   },
@@ -148,12 +148,12 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-08-13',
     version: '2.1',
-    title: 'Health, Energy & Labor Ledgers — Wave 1',
+    title: 'Health, Energy & Labour Ledgers — Wave 1',
     tags: ['ledger', 'data'],
     highlights: [
       'Health Ledger: 8 chapters on spend vs outcomes, pandemic readiness, mental health, disease burden',
       'Energy Ledger: electricity mix, storage build-out, LNG flows, nuclear status, capacity factors',
-      'Labor Ledger: wages, unions, informal work, demographic cliff, AI displacement, gender gap',
+      'Labour Ledger: wages, unions, informal work, demographic cliff, AI displacement, gender gap',
       'CountryBrief cross-ledger card + printable country brief',
       'Cache version bumped to 31 for the fuller country roster',
     ],

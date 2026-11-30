@@ -2,7 +2,7 @@
 
 // Two data layers: (1) the WTO simple-mean applied tariff by country from
 // the curated snapshot (horizontal bar), and (2) the US↔China running
-// weighted-average tariff timeline from 2018-2025 (line overlay in a
+// weighted-average tariff timeline from 2018 (line overlay in a
 // separate panel).
 
 import { useMemo } from 'react';
@@ -16,7 +16,8 @@ import SocialShareMenu from './SocialShareMenu';
 import { slugify } from '../lib/share';
 
 const TITLE = 'Tariff walls';
-const BILATERAL_TITLE = 'US↔China bilateral tariffs (2018-2025)';
+const BILATERAL_TITLE = `US↔China bilateral tariffs (2018-${TARIFF_TIMELINE[TARIFF_TIMELINE.length - 1].date.slice(0, 4)})`;
+const usPeak = TARIFF_TIMELINE.reduce((max, e) => (e.usTariffOnChina > max.usTariffOnChina ? e : max));
 
 interface Props {
   isDarkMode: boolean;
@@ -67,7 +68,7 @@ export default function TariffWallChart({ isDarkMode }: Props) {
         </div>
       </div>
       <p className={`text-sm mb-4 ${textSec}`}>
-        Top: WTO applied simple-mean tariffs 2024, split agricultural vs. non-agricultural. India, South Korea, and Argentina protect agriculture heavily. Bottom: US↔China bilateral tariffs, showing the 2018-19 trade war and the 2025 second-Trump escalation.
+        Top: WTO applied simple-mean tariffs 2024, split agricultural vs. non-agricultural. India, South Korea, and Argentina protect agriculture heavily. Bottom: trade-weighted US↔China bilateral tariffs from the PIIE tracker, showing the 2018-19 trade war, the 2025 escalation and the partial unwinding since.
       </p>
       <div className={`grid grid-cols-1 gap-6`}>
         <div className={isMobile ? 'h-[420px]' : 'h-[520px]'}>
@@ -101,7 +102,7 @@ export default function TariffWallChart({ isDarkMode }: Props) {
               {!isMobile && <Legend wrapperStyle={{ fontSize: 11 }} />}
               <Line type="monotone" dataKey="US tariff on China" stroke="#dc2626" strokeWidth={2} dot />
               <Line type="monotone" dataKey="China tariff on US" stroke="#f97316" strokeWidth={2} dot />
-              <ReferenceDot x="2025-04-09" y={145} r={6} fill="#dc2626" stroke="none" label={{ value: 'Peak 145%', position: 'top', fill: axis, fontSize: 10 }} />
+              <ReferenceDot x={usPeak.date} y={usPeak.usTariffOnChina} r={6} fill="#dc2626" stroke="none" label={{ value: `Peak ${usPeak.usTariffOnChina.toFixed(0)}%`, position: 'top', fill: axis, fontSize: 10 }} />
             </LineChart>
           </ResponsiveContainer>
           </div>

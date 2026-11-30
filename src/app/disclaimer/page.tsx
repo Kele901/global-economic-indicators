@@ -49,7 +49,7 @@ export default function DisclaimerPage() {
           <h2 className={headingStyle}>1. Not Financial or Investment Advice</h2>
           <p className={textStyle}>
             Nothing on this website constitutes financial advice, investment advice, trading advice, or any other 
-            form of professional advice. The economic indicators, visualizations, comparisons, and analyses presented 
+            form of professional advice. The economic indicators, visualisations, comparisons, and analyses presented 
             are for educational and informational purposes only.
           </p>
           <p className={`${textStyle} mt-3`}>
@@ -64,7 +64,7 @@ export default function DisclaimerPage() {
           <h2 className={headingStyle}>2. Data Accuracy and Limitations</h2>
           <h3 className={subheadingStyle}>2.1 Third-Party Data Sources</h3>
           <p className={textStyle}>
-            Our data is sourced from publicly available databases maintained by international organizations including 
+            Our data is sourced from publicly available databases maintained by international organisations including 
             the World Bank, International Monetary Fund (IMF), Organisation for Economic Co-operation and Development (OECD), 
             Federal Reserve Economic Data (FRED), World Intellectual Property Organization (WIPO), International 
             Telecommunication Union (ITU), Eurostat, and the Bank for International Settlements (BIS).
@@ -72,13 +72,13 @@ export default function DisclaimerPage() {
           <p className={`${textStyle} mt-3`}>
             While we strive to present accurate and up-to-date information, we do not independently verify the data 
             provided by these sources. Data may be subject to revisions, corrections, or methodological changes by the 
-            originating organizations at any time.
+            originating organisations at any time.
           </p>
 
           <h3 className={subheadingStyle}>2.2 Data Processing</h3>
           <p className={textStyle}>
-            Data undergoes automated processing, normalization, and formatting for display on our platform. Despite 
-            our best efforts, errors may be introduced during data retrieval, processing, or visualization. We make 
+            Data undergoes automated processing, normalisation, and formatting for display on our platform. Despite 
+            our best efforts, errors may be introduced during data retrieval, processing, or visualisation. We make 
             no warranties regarding the completeness, accuracy, reliability, or timeliness of any data presented.
           </p>
 

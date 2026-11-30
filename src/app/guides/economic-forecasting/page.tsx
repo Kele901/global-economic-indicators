@@ -60,7 +60,7 @@ export default function EconomicForecastingGuide() {
             <div className="space-y-4">
               {[
                 { name: 'Econometric Models', desc: 'Statistical models that use historical relationships between variables (e.g., how interest rate changes affect GDP growth) to project future outcomes. The IMF uses its Global Integrated Monetary and Fiscal Model (GIMF) among others.' },
-                { name: 'Country Desk Analysis', desc: 'IMF country teams incorporate local knowledge, policy announcements, structural reforms, and political context that pure statistical models might miss. Each country projection reflects both data-driven modeling and expert judgment.' },
+                { name: 'Country Desk Analysis', desc: 'IMF country teams incorporate local knowledge, policy announcements, structural reforms, and political context that pure statistical models might miss. Each country projection reflects both data-driven modelling and expert judgment.' },
                 { name: 'Cross-Country Consistency', desc: 'Projections are reconciled globally so that one country\'s export growth aligns with its partners\' import growth, and commodity prices and exchange rates are consistent across forecasts.' },
               ].map(item => (
                 <div key={item.name} className={`p-4 rounded-lg ${isDarkMode ? 'bg-gray-800' : 'bg-gray-100'}`}>
@@ -77,7 +77,7 @@ export default function EconomicForecastingGuide() {
               On our <a href="/outlook" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Forecasts &amp; Outlook</a> page,
               charts display both historical data (solid lines) and forecast projections (dashed lines).
               The transition point marks the boundary between what has actually been observed and what
-              is projected. It is important to recognize that forecasts become increasingly uncertain
+              is projected. It is important to recognise that forecasts become increasingly uncertain
               as they extend further into the future.
             </p>
             <p className="mb-4 text-base leading-relaxed">
@@ -92,12 +92,12 @@ export default function EconomicForecastingGuide() {
             <h2 className="text-2xl font-semibold mb-4">Risks and Uncertainty</h2>
             <p className="mb-4 text-base leading-relaxed">
               Every WEO includes a risk assessment identifying factors that could push outcomes above
-              or below the baseline projection. These risks are categorized as:
+              or below the baseline projection. These risks are categorised as:
             </p>
             <ul className={`list-disc pl-6 space-y-2 text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
               <li><strong>Upside risks:</strong> Faster-than-expected technology adoption, successful structural reforms, positive supply shocks (e.g., falling energy prices), or stronger consumer confidence.</li>
               <li><strong>Downside risks:</strong> Geopolitical escalation, financial market stress, trade wars, commodity price spikes, pandemic resurgence, or policy mistakes (premature tightening or delayed action).</li>
-              <li><strong>Two-sided risks:</strong> Some factors like AI adoption could either accelerate productivity growth (upside) or cause labor market disruption (downside) depending on the transition speed.</li>
+              <li><strong>Two-sided risks:</strong> Some factors like AI adoption could either accelerate productivity growth (upside) or cause labour market disruption (downside) depending on the transition speed.</li>
             </ul>
           </section>
 

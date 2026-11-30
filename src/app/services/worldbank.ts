@@ -3,9 +3,10 @@ import { clientCache, CacheKeys, CURRENT_CACHE_VERSION } from "./clientCache";
 import { fetchUSADataFromFRED, fetchUSATechDataFromFRED, clearFREDCache, type USADataPoint, type USATechData } from "./fred";
 import { fetchAllPolicyRates, fetchAllLongTermRates, clearPolicyRatesCache, type PolicyRateDataPoint } from "./policyRates";
 import { fetchHousePrices, type HousePricePoint } from "./housePrices";
-import { fetchJapanGovernmentDebtOECD, fetchOECDPolicyRates, fetchJapanPolicyRatesOECD, fetchOECDTechnologyData, fetchOECDLongTermRates, fetchOECDHousePrices, clearOECDCache, type OECDDataPoint, type OECDTechData } from "./oecd";
-import { fetchJapanGovernmentDebtIMF, fetchIMFGovernmentDebt, fetchIMFInterestRates, clearIMFCache, type IMFDataPoint } from "./imf";
-import { fetchBISPolicyRates, fetchJapanPolicyRatesBIS, clearBISCache, type BISDataPoint } from "./bis";
+import { fetchOECDPolicyRates, fetchOECDTechnologyData, fetchOECDLongTermRates, fetchOECDHousePrices, clearOECDCache, type OECDDataPoint, type OECDTechData } from "./oecd";
+import { fetchJapanGovernmentDebtIMF, fetchIMFGovernmentDebt, clearIMFCache, type IMFDataPoint } from "./imf";
+import { fetchBISPolicyRates, clearBISCache, type BISDataPoint } from "./bis";
+import { fetchUnhcrRefugeesByOrigin } from "./unhcr";
 import { TECHNOLOGY_FALLBACK_DATA, type FallbackDataPoint } from "../data/technologyFallbackData";
 import { 
   vcFundingData, 
@@ -21,6 +22,7 @@ import {
 import { fetchWIPOPatentData, type WIPOTechData, type WIPODataPoint } from "./wipo";
 import { fetchEurostatTechnologyData, type EurostatTechData, type EurostatDataPoint } from "./eurostat";
 import { fetchITUTechnologyData, type ITUTechData, type ITUDataPoint } from "./itu";
+import { debugLog, debugWarn } from '../lib/log';
 
 // Type definitions for economic data
 export interface CountryData {
@@ -58,7 +60,7 @@ const INDICATORS = {
   RESERVES_MONTHS_IMPORTS: 'FI.RES.TOTL.MO', // Total reserves in months of imports
   EXCHANGE_RATE: 'PA.NUS.FCRF', // Official exchange rate (LCU per US$, period average)
   POVERTY_RATE: 'SI.POV.DDAY', // Poverty headcount ratio at $2.15 a day (2017 PPP) (% of population)
-  TERTIARY_ENROLLMENT: 'SE.TER.ENRR', // School enrollment, tertiary (% gross)
+  TERTIARY_ENROLLMENT: 'SE.TER.ENRR', // School enrolment, tertiary (% gross)
   TAX_REVENUE: 'GC.TAX.TOTL.GD.ZS', // Tax revenue (% of GDP)
   DOMESTIC_CREDIT: 'FS.AST.PRVT.GD.ZS', // Domestic credit to private sector (% of GDP)
   EXPORTS: 'NE.EXP.GNFS.ZS', // Exports of goods and services (% of GDP)
@@ -66,30 +68,30 @@ const INDICATORS = {
   LIFE_EXPECTANCY: 'SP.DYN.LE00.IN', // Life expectancy at birth, total (years)
   URBAN_POPULATION: 'SP.URB.TOTL.IN.ZS', // Urban population (% of total population)
   HIGHTECH_EXPORTS: 'TX.VAL.TECH.MF.ZS', // High-technology exports (% of manufactured exports)
-  CO2_EMISSIONS: 'EN.ATM.CO2E.PC', // CO2 emissions (metric tons per capita)
+  CO2_EMISSIONS: 'EN.GHG.CO2.PC.CE.AR5', // CO2 emissions excl. LULUCF (t CO2e per capita); replaced archived EN.ATM.CO2E.PC
   NET_MIGRATION: 'SM.POP.NETM', // Net migration
   
   // Top 10 High-Impact Additional Indicators
-  LABOR_FORCE_PARTICIPATION: 'SL.TLF.CACT.ZS', // Labor force participation rate (% of total population ages 15+)
-  BUDGET_BALANCE: 'GC.BAL.CASH.GD.ZS', // Cash surplus/deficit (% of GDP)
+  LABOR_FORCE_PARTICIPATION: 'SL.TLF.CACT.ZS', // Labour force participation rate (% of total population ages 15+)
+  BUDGET_BALANCE: 'GC.NLD.TOTL.GD.ZS', // Net lending (+) / net borrowing (-) (% of GDP); GC.BAL.CASH.GD.ZS no longer returns data
   HEALTHCARE_EXPENDITURE: 'SH.XPD.CHEX.GD.ZS', // Current health expenditure (% of GDP)
   EDUCATION_EXPENDITURE: 'SE.XPD.TOTL.GD.ZS', // Government expenditure on education, total (% of GDP)
   INTERNET_USERS: 'IT.NET.USER.ZS', // Individuals using the Internet (% of population)
-  YOUTH_UNEMPLOYMENT: 'SL.UEM.1524.ZS', // Unemployment, youth total (% of total labor force ages 15-24)
+  YOUTH_UNEMPLOYMENT: 'SL.UEM.1524.ZS', // Unemployment, youth total (% of total labour force ages 15-24)
   MANUFACTURING_VALUE_ADDED: 'NV.IND.MANF.ZS', // Manufacturing, value added (% of GDP)
-  HOUSEHOLD_CONSUMPTION: 'NE.CON.PETC.ZS', // Household final consumption expenditure (% of GDP)
+  HOUSEHOLD_CONSUMPTION: 'NE.CON.PRVT.ZS', // Households and NPISHs final consumption expenditure (% of GDP)
   RENEWABLE_ENERGY: 'EG.FEC.RNEW.ZS', // Renewable energy consumption (% of total final energy consumption)
-  FEMALE_LABOR_FORCE: 'SL.TLF.CACT.FE.ZS', // Labor force participation rate, female (% of female population ages 15+)
+  FEMALE_LABOR_FORCE: 'SL.TLF.CACT.FE.ZS', // Labour force participation rate, female (% of female population ages 15+)
   
   // Advanced Economic & Development Indicators
   MILITARY_EXPENDITURE: 'MS.MIL.XPND.GD.ZS', // Military expenditure (% of GDP)
-  // Defense Ledger additions — SIPRI-sourced series exposed via World Bank
+  // Defence Ledger additions — SIPRI-sourced series exposed via World Bank
   MILITARY_EXPENDITURE_USD: 'MS.MIL.XPND.CD', // Military expenditure (current US$)
   MILITARY_PCT_GOV_EXP: 'MS.MIL.XPND.ZS', // Military expenditure (% of central government expenditure)
   ARMS_EXPORTS_TIV: 'MS.MIL.XPRT.KD', // Arms exports (SIPRI trend indicator values, constant 1990 US$)
   ARMS_IMPORTS_TIV: 'MS.MIL.MPRT.KD', // Arms imports (SIPRI trend indicator values, constant 1990 US$)
   ARMED_FORCES_PERSONNEL: 'MS.MIL.TOTL.P1', // Armed forces personnel, total
-  MARKET_CAPITALIZATION: 'CM.MKT.LCAP.GD.ZS', // Market capitalization of listed domestic companies (% of GDP)
+  MARKET_CAPITALIZATION: 'CM.MKT.LCAP.GD.ZS', // Market capitalisation of listed domestic companies (% of GDP)
   SCIENTIFIC_PUBLICATIONS: 'IP.JRN.ARTC.SC', // Scientific and technical journal articles
   ICT_EXPORTS: 'TX.VAL.ICTG.ZS.UN', // ICT goods exports (% of total goods exports)
   MOBILE_SUBSCRIPTIONS: 'IT.CEL.SETS.P2', // Mobile cellular subscriptions (per 100 people)
@@ -101,7 +103,7 @@ const INDICATORS = {
   TRADE_OPENNESS: 'NE.TRD.GNFS.ZS', // Trade (% of GDP) - sum of exports and imports
   TARIFF_RATE: 'TM.TAX.MRCH.SM.AR.ZS', // Tariff rate, applied, simple mean, all products (%)
   TOURISM_RECEIPTS: 'ST.INT.RCPT.XP.ZS', // International tourism, receipts (% of total exports)
-  PRIVATE_INVESTMENT: 'NE.GDI.STKB.ZS', // Gross fixed capital formation, private sector (% of GDP)
+  PRIVATE_INVESTMENT: 'NE.GDI.FPRV.ZS', // Gross fixed capital formation, private sector (% of GDP)
   NEW_BUSINESS_DENSITY: 'IC.BUS.NDNS.ZS', // New businesses registered (number per 1,000 people ages 15-64)
   
   // Technology & Innovation Indicators
@@ -184,9 +186,11 @@ const INDICATORS = {
   // energy-mix composition. urban population (SP.URB.TOTL.IN.ZS) and net
   // energy imports (EG.IMP.CONS.ZS) are already exposed above via
   // URBAN_POPULATION and ENERGY_IMPORTS_NET.
-  CO2_EMISSIONS_KT: 'EN.ATM.CO2E.KT', // CO2 emissions (kt)
-  METHANE_EMISSIONS: 'EN.ATM.METH.KT.CE', // Methane emissions (kt of CO2 equivalent)
-  NITROUS_OXIDE_EMISSIONS: 'EN.ATM.NOXE.KT.CE', // N2O emissions (kt of CO2 equivalent)
+  // The World Bank archived the EN.ATM.*.KT codes; the EN.GHG.* replacements
+  // are in Mt CO2e and are scaled to kt in fetchGlobalDataLive.
+  CO2_EMISSIONS_KT: 'EN.GHG.CO2.MT.CE.AR5', // CO2 emissions excl. LULUCF
+  METHANE_EMISSIONS: 'EN.GHG.CH4.MT.CE.AR5', // Methane emissions (CO2 equivalent)
+  NITROUS_OXIDE_EMISSIONS: 'EN.GHG.N2O.MT.CE.AR5', // N2O emissions (CO2 equivalent)
   FOREST_AREA_PCT: 'AG.LND.FRST.ZS', // Forest area (% of land area)
   PROTECTED_AREA_PCT: 'ER.LND.PTLD.ZS', // Terrestrial protected areas (% of total land area)
   FOSSIL_FUEL_SHARE: 'EG.USE.COMM.FO.ZS', // Fossil fuel energy consumption (% of total)
@@ -197,7 +201,6 @@ const INDICATORS = {
   // by country of origin. All annual, sparse in some low-income countries.
   REMITTANCES_RECEIVED_USD: 'BX.TRF.PWKR.CD.DT', // Personal remittances, received (current US$)
   MIGRANT_STOCK: 'SM.POP.TOTL',                   // International migrant stock, total
-  REFUGEES_BY_ORIGIN: 'SM.POP.REFG.OR',           // Refugee population by country or territory of origin
 };
 
 // Country codes for major economies (exported for cross-service consistency
@@ -205,7 +208,7 @@ const INDICATORS = {
 export const COUNTRY_CODES = [
   'US', 'CA', 'GB', 'FR', 'DE', 'IT', 'JP', 'AU', 'MX', 'KR', 'ES', 'SE', 'CH', 'TR', 'NG', 'CN', 'RU', 'BR', 'CL', 'AR', 'IN', 'NO',
   'NL', 'PT', 'BE', 'ID', 'ZA', 'PL', 'SA', 'EG', 'IL', 'SG',
-  // Defense Ledger (v21) additions
+  // Defence Ledger (v21) additions
   'UA',
   // Roster expansion (v26) — Africa, Middle East, South & Southeast Asia,
   // Latin America. Chosen to close obvious geographic gaps and enable the
@@ -303,7 +306,7 @@ async function fetchWithRetry(
       
       // Exponential backoff
       const waitTime = delay * Math.pow(2, attempt);
-      console.warn(`Retry attempt ${attempt + 1}/${retries} after ${waitTime}ms for ${url}`);
+      debugWarn(`Retry attempt ${attempt + 1}/${retries} after ${waitTime}ms for ${url}`);
       await new Promise(resolve => setTimeout(resolve, waitTime));
     }
   }
@@ -324,7 +327,7 @@ async function fetchIndicatorData(
     // Check cache version - invalidate if outdated
     const cachedVersion = clientCache.get<number>(CacheKeys.cacheVersion());
     if (cachedVersion !== CURRENT_CACHE_VERSION) {
-      console.log(`🔄 Indicator cache version mismatch. Clearing...`);
+      debugLog(`Indicator cache version mismatch. Clearing...`);
       // Clear only this indicator's cache
       const cacheKey = CacheKeys.worldBankIndicator(indicator);
       clientCache.delete(cacheKey);
@@ -335,7 +338,7 @@ async function fetchIndicatorData(
     if (useCache) {
       const cached = clientCache.get<CountryData[]>(cacheKey);
       if (cached) {
-        console.log(`✅ Using cached data for ${indicator}`);
+        debugLog(`Using cached data for ${indicator}`);
         return cached;
       }
     }
@@ -346,17 +349,17 @@ async function fetchIndicatorData(
     // isn't fingerprinted as browser traffic and (soft-)blocked by the WAF.
     const url = `${WORLD_BANK_PROXY_URL}?countries=${countryString}&indicator=${indicator}&date=1960:2026&per_page=20000${sourceParam}`;
     
-    console.log(`🌐 Fetching fresh data for ${indicator}...`);
-    console.log(`📍 API URL: ${url}`);
+    debugLog(`Fetching fresh data for ${indicator}...`);
+    debugLog(`API URL: ${url}`);
     const response = await fetchWithRetry(url);
     const data = response[1]; // World Bank returns data in second element
     
     if (!data || !Array.isArray(data)) {
-      console.warn(`⚠️ No data found for indicator ${indicator}`);
+      debugWarn(`No data found for indicator ${indicator}`);
       return [];
     }
 
-    console.log(`📦 Received ${data.length} data points for ${indicator}`);
+    debugLog(`Received ${data.length} data points for ${indicator}`);
 
     // Group data by year
     const yearData: { [year: string]: CountryData } = {};
@@ -379,7 +382,7 @@ async function fetchIndicatorData(
           yearData[year][countryName] = item.value;
         } else if (countryCode) {
           // Log unmapped country codes for debugging
-          console.warn(`⚠️ Unmapped country code: ${countryCode}`);
+          debugWarn(`Unmapped country code: ${countryCode}`);
         }
       }
     });
@@ -387,24 +390,24 @@ async function fetchIndicatorData(
     const result = Object.values(yearData).sort((a, b) => a.year - b.year);
     
     // Enhanced debug logging
-    console.log(`✅ Indicator ${indicator}:`);
-    console.log(`   - Country codes found: ${Array.from(countryCodesFound).sort().join(', ')}`);
-    console.log(`   - Mapped countries: ${Array.from(countriesFound).sort().join(', ')}`);
-    console.log(`   - Years with data: ${result.length}`);
+    debugLog(`Indicator ${indicator}:`);
+    debugLog(`   - Country codes found: ${Array.from(countryCodesFound).sort().join(', ')}`);
+    debugLog(`   - Mapped countries: ${Array.from(countriesFound).sort().join(', ')}`);
+    debugLog(`   - Years with data: ${result.length}`);
     
     // Check if Japan has data
     if (countryCodesFound.has('JP')) {
       // Count how many years have Japan data
       const japanYears = result.filter(yearData => yearData.Japan !== undefined && yearData.Japan !== null);
-      console.log(`   🇯🇵 Japan: ✅ HAS DATA (${japanYears.length} years)`);
+      debugLog(`   Japan: HAS DATA (${japanYears.length} years)`);
       
       // Log sample Japan data point
       if (japanYears.length > 0) {
         const latestJapanData = japanYears[japanYears.length - 1];
-        console.log(`   🇯🇵 Japan latest: ${latestJapanData.year} = ${latestJapanData.Japan}`);
+        debugLog(`   Japan latest: ${latestJapanData.year} = ${latestJapanData.Japan}`);
       }
     } else {
-      console.warn(`   🇯🇵 Japan: ❌ NO DATA - This indicator may not be available for Japan`);
+      debugWarn(`   Japan: NO DATA - This indicator may not be available for Japan`);
     }
     
     // Check which of our new countries have data
@@ -413,10 +416,10 @@ async function fetchIndicatorData(
     const newCountriesWithoutData = newCountries.filter(code => !countryCodesFound.has(code));
     
     if (newCountriesWithData.length > 0) {
-      console.log(`   ✅ New countries with data: ${newCountriesWithData.join(', ')}`);
+      debugLog(`   New countries with data: ${newCountriesWithData.join(', ')}`);
     }
     if (newCountriesWithoutData.length > 0) {
-      console.log(`   ❌ New countries without data: ${newCountriesWithoutData.join(', ')}`);
+      debugLog(`   New countries without data: ${newCountriesWithoutData.join(', ')}`);
     }
     
     // Cache the result for 24 hours
@@ -424,13 +427,13 @@ async function fetchIndicatorData(
     
     return result;
   } catch (error: any) {
-    console.error(`❌ Error fetching data for indicator ${indicator}:`, error.message || error);
+    console.error(`Error fetching data for indicator ${indicator}:`, error.message || error);
     
     // Try to return cached data even if expired as fallback
     const cacheKey = CacheKeys.worldBankIndicator(indicator);
     const staleCache = clientCache.get<CountryData[]>(cacheKey);
     if (staleCache) {
-      console.warn(`⚠️ Using stale cache for ${indicator} due to API error`);
+      console.warn(`Using stale cache for ${indicator} due to API error`);
       return staleCache;
     }
     
@@ -449,7 +452,7 @@ function mergeUSADataFromFRED(
   { rebase = false }: { rebase?: boolean } = {}
 ): CountryData[] {
   if (fredData.length === 0) {
-    console.warn('No FRED data to merge for USA');
+    debugWarn('No FRED data to merge for USA');
     return worldBankData;
   }
 
@@ -490,64 +493,39 @@ function mergeUSADataFromFRED(
     }
   });
 
-  console.log(`FRED merge: Added ${addedCount} new years, updated ${updatedCount} existing years for USA`);
+  debugLog(`FRED merge: Added ${addedCount} new years, updated ${updatedCount} existing years for USA`);
   
   return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
 }
 
-// Helper function to merge policy rates data into World Bank interest rates
-function mergePolicyRates(
-  worldBankData: CountryData[],
-  policyRatesData: { [country: string]: PolicyRateDataPoint[] }
+/**
+ * Uses a source's whole series for every country it covers, so a country's
+ * line never switches definition part-way (e.g. central- to general-government
+ * debt). Countries the source lacks keep their values from `base`.
+ */
+type SeriesPoint = { year: number; value: number };
+
+function replaceCountriesFromSource(
+  base: CountryData[],
+  source: { [country: string]: SeriesPoint[] }
 ): CountryData[] {
-  if (Object.keys(policyRatesData).length === 0) {
-    console.warn('No policy rates data to merge');
-    return worldBankData;
+  const covered = Object.entries(source).filter(([, points]) => points.length > 0);
+  if (covered.length === 0) return base;
+
+  const rows = new Map<number, CountryData>();
+  for (const row of base) {
+    const copy: CountryData = { ...row };
+    for (const [country] of covered) delete copy[country];
+    rows.set(row.year, copy);
   }
-
-  // Create a map of existing years
-  const dataMap = new Map<number, CountryData>();
-  worldBankData.forEach(item => {
-    dataMap.set(item.year, { ...item });
-  });
-
-  let totalAdded = 0;
-  let totalUpdated = 0;
-  
-  // Merge policy rates for each country
-  Object.entries(policyRatesData).forEach(([country, data]) => {
-    if (data.length === 0) return;
-    
-    let addedCount = 0;
-    let updatedCount = 0;
-    
-    data.forEach(({ year, value }) => {
-      if (dataMap.has(year)) {
-        const existing = dataMap.get(year)!;
-        // Prefer policy rates over World Bank data (more current)
-        // Only skip if policy rate value already exists
-        if (existing[country] === undefined || existing[country] === null || year >= 2020) {
-          existing[country] = value;
-          updatedCount++;
-        }
-      } else {
-        const newEntry: CountryData = { year };
-        newEntry[country] = value;
-        dataMap.set(year, newEntry);
-        addedCount++;
-      }
-    });
-    
-    if (addedCount > 0 || updatedCount > 0) {
-      console.log(`🏦 Policy rates for ${country}: Added ${addedCount}, updated ${updatedCount} years`);
-      totalAdded += addedCount;
-      totalUpdated += updatedCount;
+  for (const [country, points] of covered) {
+    for (const { year, value } of points) {
+      const row = rows.get(year) ?? { year };
+      row[country] = value;
+      rows.set(year, row);
     }
-  });
-
-  console.log(`🏦 Total policy rates merge: Added ${totalAdded} new years, updated ${totalUpdated} existing years`);
-  
-  return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
+  }
+  return Array.from(rows.values()).sort((a, b) => a.year - b.year);
 }
 
 // Helper function to merge OECD/IMF data into World Bank data
@@ -557,7 +535,7 @@ function mergeAlternativeSource(
   sourceName: string
 ): CountryData[] {
   if (Object.keys(alternativeData).length === 0) {
-    console.warn(`No ${sourceName} data to merge`);
+    debugWarn(`No ${sourceName} data to merge`);
     return worldBankData;
   }
 
@@ -594,19 +572,52 @@ function mergeAlternativeSource(
     });
     
     if (addedCount > 0 || updatedCount > 0) {
-      console.log(`${sourceName === 'OECD' ? '🏛️' : '🌍'} ${sourceName} for ${country}: Added ${addedCount}, updated ${updatedCount} years`);
+      debugLog(`${sourceName === 'OECD' ? '' : ''} ${sourceName} for ${country}: Added ${addedCount}, updated ${updatedCount} years`);
       totalAdded += addedCount;
       totalUpdated += updatedCount;
     }
   });
 
-  console.log(`${sourceName === 'OECD' ? '🏛️' : '🌍'} Total ${sourceName} merge: Added ${totalAdded} new years, updated ${totalUpdated} existing years`);
+  debugLog(`${sourceName === 'OECD' ? '' : ''} Total ${sourceName} merge: Added ${totalAdded} new years, updated ${totalUpdated} existing years`);
   
   return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
 }
 
-// Main function to fetch all global economic data with improved error handling
-export async function fetchGlobalData(forceRefresh: boolean = false): Promise<{
+// Published by scripts/build-snapshot.ts (daily GitHub Action) and served as
+// a static file, so a page view costs one cached request instead of ~250
+// upstream calls.
+export const GLOBAL_SNAPSHOT_URL = '/data/snapshots/global.json';
+
+let snapshotPromise: Promise<GlobalData> | null = null;
+
+/** Seed the in-memory snapshot with data a server component already rendered. */
+export function primeGlobalData(data: GlobalData): void {
+  snapshotPromise = Promise.resolve(data);
+}
+
+export async function fetchGlobalData(forceRefresh: boolean = false): Promise<GlobalData> {
+  if (!snapshotPromise || forceRefresh) {
+    snapshotPromise = fetch(GLOBAL_SNAPSHOT_URL, { cache: forceRefresh ? 'reload' : 'default' })
+      .then(res => {
+        if (!res.ok) throw new Error(`Snapshot request failed: HTTP ${res.status}`);
+        return res.json() as Promise<GlobalData>;
+      })
+      .catch(err => {
+        // Only reachable before the first snapshot has been generated (e.g. a
+        // fresh checkout); deployed builds always ship the file.
+        console.warn('Data snapshot unavailable, fetching live:', err.message);
+        snapshotPromise = null;
+        return fetchGlobalDataLive(forceRefresh);
+      });
+  }
+  return snapshotPromise;
+}
+
+export type GlobalData = Awaited<ReturnType<typeof fetchGlobalDataLive>>;
+
+// Fetches every series from the upstream APIs. Used by the snapshot builder;
+// pages read the published snapshot through fetchGlobalData().
+export async function fetchGlobalDataLive(forceRefresh: boolean = false): Promise<{
   interestRates: CountryData[];
   employmentRates: CountryData[];
   unemploymentRates: CountryData[];
@@ -649,7 +660,7 @@ export async function fetchGlobalData(forceRefresh: boolean = false): Promise<{
   renewableEnergy: CountryData[];
   femaleLaborForce: CountryData[];
   militaryExpenditure: CountryData[];
-  // Defense Ledger (v21) additions
+  // Defence Ledger (v21) additions
   militaryExpenditureUsd: CountryData[];
   militaryPercentGovExp: CountryData[];
   armsExports: CountryData[];
@@ -727,13 +738,13 @@ export async function fetchGlobalData(forceRefresh: boolean = false): Promise<{
   // Migration Ledger (v28) — remittances, migrant stock, refugees
   remittancesReceived: CountryData[];  // BX.TRF.PWKR.CD.DT
   migrantStock: CountryData[];          // SM.POP.TOTL
-  refugeesByOrigin: CountryData[];      // SM.POP.REFG.OR
+  refugeesByOrigin: CountryData[];      // UNHCR Refugee Data Finder
 }> {
   try {
     // Check cache version - invalidate if outdated
     const cachedVersion = clientCache.get<number>(CacheKeys.cacheVersion());
     if (cachedVersion !== CURRENT_CACHE_VERSION) {
-      console.log(`🔄 Cache version mismatch (${cachedVersion} !== ${CURRENT_CACHE_VERSION}). Clearing old cache...`);
+      debugLog(`Cache version mismatch (${cachedVersion} !== ${CURRENT_CACHE_VERSION}). Clearing old cache...`);
       clientCache.clear();
       clearFREDCache();
       clientCache.set(CacheKeys.cacheVersion(), CURRENT_CACHE_VERSION);
@@ -744,12 +755,12 @@ export async function fetchGlobalData(forceRefresh: boolean = false): Promise<{
     if (!forceRefresh) {
       const cached = clientCache.get<any>(cacheKey);
       if (cached) {
-        console.log('Using cached complete dataset');
+        debugLog('Using cached complete dataset');
         return cached;
       }
     }
 
-    console.log('Fetching global economic data from World Bank...');
+    debugLog('Fetching global economic data from World Bank...');
     const startTime = Date.now();
     
     // Fetch all indicators using Promise.allSettled to handle partial failures
@@ -796,7 +807,7 @@ export async function fetchGlobalData(forceRefresh: boolean = false): Promise<{
       fetchIndicatorData(INDICATORS.RENEWABLE_ENERGY, COUNTRY_CODES, !forceRefresh),
       fetchIndicatorData(INDICATORS.FEMALE_LABOR_FORCE, COUNTRY_CODES, !forceRefresh),
       fetchIndicatorData(INDICATORS.MILITARY_EXPENDITURE, COUNTRY_CODES, !forceRefresh),
-      // Defense Ledger (v21) — SIPRI-sourced via WB
+      // Defence Ledger (v21) — SIPRI-sourced via WB
       fetchIndicatorData(INDICATORS.MILITARY_EXPENDITURE_USD, COUNTRY_CODES, !forceRefresh),
       fetchIndicatorData(INDICATORS.MILITARY_PCT_GOV_EXP, COUNTRY_CODES, !forceRefresh),
       fetchIndicatorData(INDICATORS.ARMS_EXPORTS_TIV, COUNTRY_CODES, !forceRefresh),
@@ -864,7 +875,7 @@ export async function fetchGlobalData(forceRefresh: boolean = false): Promise<{
       // Migration Ledger (v28) additions
       fetchIndicatorData(INDICATORS.REMITTANCES_RECEIVED_USD, COUNTRY_CODES, !forceRefresh),
       fetchIndicatorData(INDICATORS.MIGRANT_STOCK, COUNTRY_CODES, !forceRefresh),
-      fetchIndicatorData(INDICATORS.REFUGEES_BY_ORIGIN, COUNTRY_CODES, !forceRefresh)
+      fetchUnhcrRefugeesByOrigin()
     ]);
 
     // Extract results and track failures
@@ -911,7 +922,7 @@ export async function fetchGlobalData(forceRefresh: boolean = false): Promise<{
       renewableEnergyResult,
       femaleLaborForceResult,
       militaryExpenditureResult,
-      // Defense Ledger (v21)
+      // Defence Ledger (v21)
       militaryExpenditureUsdResult,
       militaryPercentGovExpResult,
       armsExportsResult,
@@ -985,21 +996,21 @@ export async function fetchGlobalData(forceRefresh: boolean = false): Promise<{
     const indicatorNames = [
       'Interest Rates', 'Employment', 'Unemployment', 'Government Debt', 
       'Inflation', 'GDP Growth', 'CPI', 'Population Growth', 'FDI', 
-      'Trade Balance', 'Government Spending', 'Labor Productivity', 
+      'Trade Balance', 'Government Spending', 'Labour Productivity', 
       'Gini Coefficient', 'R&D Spending', 'Energy Consumption',
       'GDP per Capita (PPP)', 'Current Account', 'Gross Capital Formation',
       'Reserves (Months of Imports)', 'Exchange Rate', 'Poverty Rate',
-      'Tertiary Enrollment', 'Tax Revenue', 'Domestic Credit',
+      'Tertiary Enrolment', 'Tax Revenue', 'Domestic Credit',
       'Exports', 'Imports', 'Life Expectancy', 'Urban Population',
       'High-tech Exports', 'CO2 Emissions', 'Net Migration',
-      'Labor Force Participation', 'Budget Balance', 'Healthcare Expenditure',
+      'Labour Force Participation', 'Budget Balance', 'Healthcare Expenditure',
       'Education Expenditure', 'Internet Users', 'Youth Unemployment',
       'Manufacturing Value Added', 'Household Consumption', 'Renewable Energy',
-      'Female Labor Force Participation', 'Military Expenditure',
-      // Defense Ledger (v21)
+      'Female Labour Force Participation', 'Military Expenditure',
+      // Defence Ledger (v21)
       'Military Expenditure (US$)', 'Military % Gov Expenditure',
       'Arms Exports (TIV)', 'Arms Imports (TIV)', 'Armed Forces Personnel',
-      'Market Capitalization',
+      'Market Capitalisation',
       'Scientific Publications', 'ICT Exports', 'Mobile Subscriptions',
       'Patent Applications', 'Social Spending', 'Public Debt Service',
       'Services Value Added', 'Agricultural Value Added', 'Trade Openness',
@@ -1032,186 +1043,141 @@ export async function fetchGlobalData(forceRefresh: boolean = false): Promise<{
     }
 
     const elapsedTime = Date.now() - startTime;
-    console.log(`Successfully fetched economic data in ${elapsedTime}ms (${failedCount} failures)`);
+    debugLog(`Successfully fetched economic data in ${elapsedTime}ms (${failedCount} failures)`);
     
     // Fetch comprehensive USA data from FRED API
-    console.log('📊 ========================================');
-    console.log('📊 Fetching supplementary US data from FRED API...');
-    console.log('📊 ========================================');
+    debugLog('========================================');
+    debugLog('Fetching supplementary US data from FRED API...');
+    debugLog('========================================');
     const usaData = await fetchUSADataFromFRED();
-    console.log('📊 FRED fetch complete. Processing USA data merge...');
+    debugLog('FRED fetch complete. Processing USA data merge...');
     
     // Fetch policy rates from multiple sources for comprehensive coverage
     // Priority: BIS > OECD > FRED > IMF
     
     // 1. BIS - Bank for International Settlements (best coverage for policy rates)
-    console.log('🏦 ========================================');
-    console.log('🏦 BIS: Fetching Central Bank Policy Rates...');
-    console.log('🏦 ========================================');
+    debugLog('========================================');
+    debugLog('BIS: Fetching Central Bank Policy Rates...');
+    debugLog('========================================');
     let bisPolicyRates: { [country: string]: BISDataPoint[] } = {};
     try {
       bisPolicyRates = await fetchBISPolicyRates();
-      console.log('🏦 BIS policy rates fetch complete.');
+      debugLog('BIS policy rates fetch complete.');
     } catch (error: any) {
-      console.warn('⚠️ BIS fetch failed (non-critical):', error.message);
-      console.log('ℹ️ Continuing without BIS data...');
+      console.warn('BIS fetch failed (non-critical):', error.message);
+      debugLog('ℹ️ Continuing without BIS data...');
     }
     
     // 2. OECD - Organisation for Economic Co-operation and Development
-    console.log('🏛️ ========================================');
-    console.log('🏛️ OECD: Fetching Policy Rates...');
-    console.log('🏛️ ========================================');
+    debugLog('========================================');
+    debugLog('OECD: Fetching Policy Rates...');
+    debugLog('========================================');
     let oecdPolicyRates: { [country: string]: OECDDataPoint[] } = {};
     try {
       oecdPolicyRates = await fetchOECDPolicyRates();
-      console.log('🏛️ OECD policy rates fetch complete.');
+      debugLog('OECD policy rates fetch complete.');
     } catch (error: any) {
-      console.warn('⚠️ OECD policy rates fetch failed (non-critical):', error.message);
-      console.log('ℹ️ Continuing without OECD policy rates...');
+      console.warn('OECD policy rates fetch failed (non-critical):', error.message);
+      debugLog('ℹ️ Continuing without OECD policy rates...');
     }
 
     // 2a. OECD - Long-term interest rates (10Y govt bond yields)
-    console.log('🏛️ ========================================');
-    console.log('🏛️ OECD: Fetching Long-Term Rates (10Y)...');
-    console.log('🏛️ ========================================');
+    debugLog('========================================');
+    debugLog('OECD: Fetching Long-Term Rates (10Y)...');
+    debugLog('========================================');
     let oecdLongTermRates: { [country: string]: OECDDataPoint[] } = {};
     try {
       oecdLongTermRates = await fetchOECDLongTermRates();
-      console.log('🏛️ OECD long-term rates fetch complete.');
+      debugLog('OECD long-term rates fetch complete.');
     } catch (error: any) {
-      console.warn('⚠️ OECD long-term rates fetch failed (non-critical):', error.message);
-      console.log('ℹ️ Continuing without OECD long-term rates...');
+      console.warn('OECD long-term rates fetch failed (non-critical):', error.message);
+      debugLog('ℹ️ Continuing without OECD long-term rates...');
     }
 
     // 2b. OECD - House prices (Real Price Index + Price-to-Income)
-    console.log('🏠 ========================================');
-    console.log('🏠 OECD: Fetching House Prices...');
-    console.log('🏠 ========================================');
+    debugLog('========================================');
+    debugLog('OECD: Fetching House Prices...');
+    debugLog('========================================');
     let oecdHousePrices: {
       realPriceIndex: { [country: string]: OECDDataPoint[] };
       priceToIncome: { [country: string]: OECDDataPoint[] };
     } = { realPriceIndex: {}, priceToIncome: {} };
     try {
       oecdHousePrices = await fetchOECDHousePrices();
-      console.log('🏠 OECD house prices fetch complete.');
+      debugLog('OECD house prices fetch complete.');
     } catch (error: any) {
-      console.warn('⚠️ OECD house prices fetch failed (non-critical):', error.message);
-      console.log('ℹ️ Continuing without OECD house prices...');
+      console.warn('OECD house prices fetch failed (non-critical):', error.message);
+      debugLog('ℹ️ Continuing without OECD house prices...');
     }
     
     // 3. FRED - Federal Reserve Economic Data (international OECD data via FRED)
-    console.log('🏦 ========================================');
-    console.log('🏦 FRED: Fetching Central Bank Policy Rates...');
-    console.log('🏦 ========================================');
+    debugLog('========================================');
+    debugLog('FRED: Fetching Central Bank Policy Rates...');
+    debugLog('========================================');
     const policyRatesData = await fetchAllPolicyRates();
-    console.log('🏦 FRED policy rates fetch complete. Processing merge...');
+    debugLog('FRED policy rates fetch complete. Processing merge...');
 
     // 3a. FRED - Long-Term (10Y) Government Bond Yields - used for term spread.
-    console.log('🏦 ========================================');
-    console.log('🏦 FRED: Fetching Long-Term (10Y) Bond Yields...');
-    console.log('🏦 ========================================');
+    debugLog('========================================');
+    debugLog('FRED: Fetching Long-Term (10Y) Bond Yields...');
+    debugLog('========================================');
     let fredLongTermRates: { [country: string]: PolicyRateDataPoint[] } = {};
     try {
       fredLongTermRates = await fetchAllLongTermRates();
-      console.log('🏦 FRED long-term rates fetch complete.');
+      debugLog('FRED long-term rates fetch complete.');
     } catch (error: any) {
-      console.warn('⚠️ FRED long-term rates fetch failed (non-critical):', error.message);
+      console.warn('FRED long-term rates fetch failed (non-critical):', error.message);
     }
 
     // 3b. FRED-BIS - Real & Nominal Residential Property Price Indices.
     // Primary source for housing charts; OECD SDMX endpoint is currently 404ing.
-    console.log('🏠 ========================================');
-    console.log('🏠 FRED-BIS: Fetching House Prices...');
-    console.log('🏠 ========================================');
+    debugLog('========================================');
+    debugLog('FRED-BIS: Fetching House Prices...');
+    debugLog('========================================');
     let bisHousePrices: {
       real: { [country: string]: HousePricePoint[] };
       nominal: { [country: string]: HousePricePoint[] };
     } = { real: {}, nominal: {} };
     try {
       bisHousePrices = await fetchHousePrices();
-      console.log('🏠 FRED-BIS house prices fetch complete.');
+      debugLog('FRED-BIS house prices fetch complete.');
     } catch (error: any) {
-      console.warn('⚠️ FRED-BIS house prices fetch failed (non-critical):', error.message);
+      console.warn('FRED-BIS house prices fetch failed (non-critical):', error.message);
     }
     
-    // Fetch OECD government debt data for Japan and others
-    console.log('🏛️ ========================================');
-    console.log('🏛️ OECD: Fetching Government Debt...');
-    console.log('🏛️ ========================================');
-    let oecdJapanDebt: OECDDataPoint[] = [];
-    try {
-      oecdJapanDebt = await fetchJapanGovernmentDebtOECD();
-      console.log('🏛️ OECD government debt fetch complete.');
-    } catch (error: any) {
-      console.warn('⚠️ OECD government debt fetch failed (non-critical):', error.message);
-      console.log('ℹ️ Continuing without OECD government debt...');
-    }
+    // IMF WEO government debt (the primary debt series, see governmentDebt below)
+    const [imfGovDebt, imfJapanDebt] = await Promise.all([
+      fetchIMFGovernmentDebt().catch((err): { [country: string]: IMFDataPoint[] } => {
+        console.warn('IMF government debt unavailable:', err.message);
+        return {};
+      }),
+      fetchJapanGovernmentDebtIMF().catch((err): IMFDataPoint[] => {
+        console.warn('IMF Japan debt unavailable:', err.message);
+        return [];
+      }),
+    ]);
     
-    // Fetch IMF data for broader coverage
-    console.log('🌍 ========================================');
-    console.log('🌍 Fetching IMF Data (Government Debt, Interest Rates)...');
-    console.log('🌍 ========================================');
-    let imfGovDebt: { [country: string]: IMFDataPoint[] } = {};
-    let imfJapanDebt: IMFDataPoint[] = [];
-    let imfInterestRates: { [country: string]: IMFDataPoint[] } = {};
-    
-    try {
-      [imfGovDebt, imfJapanDebt, imfInterestRates] = await Promise.all([
-        fetchIMFGovernmentDebt().catch(err => {
-          console.warn('⚠️ IMF Government Debt failed:', err.message);
-          return {};
-        }),
-        fetchJapanGovernmentDebtIMF().catch(err => {
-          console.warn('⚠️ IMF Japan Debt failed:', err.message);
-          return [];
-        }),
-        fetchIMFInterestRates().catch(err => {
-          console.warn('⚠️ IMF Interest Rates failed:', err.message);
-          return {};
-        })
-      ]);
-      console.log('🌍 IMF fetch complete.');
-    } catch (error: any) {
-      console.warn('⚠️ IMF fetch failed (non-critical):', error.message);
-      console.log('ℹ️ Continuing without IMF data...');
-    }
-    
-// Merge FRED data with World Bank data for comprehensive USA coverage
-console.log('📊 Starting data merge for USA...');
-console.log('📊 FRED Interest Rates data points:', usaData.interestRates.length);
-console.log('📊 World Bank Interest Rates data points:', interestRatesResult.status === 'fulfilled' ? interestRatesResult.value.length : 0);
-
-// Multi-source fallback for interest rates with priority order:
-// World Bank → FRED(USA) → BIS → OECD → FRED Policy Rates → IMF
-console.log('🔄 Merging interest rates from multiple sources...');
-let interestRatesWithFRED = mergeUSADataFromFRED(
-  interestRatesResult.status === 'fulfilled' ? interestRatesResult.value : [],
-  usaData.interestRates
-);
-console.log('✅ FRED USA data merged');
-
-// Priority 1: BIS policy rates (most authoritative for central bank rates)
-let interestRatesWithBIS = Object.keys(bisPolicyRates).length > 0
-  ? mergeAlternativeSource(interestRatesWithFRED, bisPolicyRates, 'BIS')
-  : interestRatesWithFRED;
-console.log(`✅ BIS data merged (${Object.keys(bisPolicyRates).length} countries)`);
-
-// Priority 2: OECD policy rates (high quality for developed economies)
-let interestRatesWithOECD = Object.keys(oecdPolicyRates).length > 0
-  ? mergeAlternativeSource(interestRatesWithBIS, oecdPolicyRates, 'OECD')
-  : interestRatesWithBIS;
-console.log(`✅ OECD data merged (${Object.keys(oecdPolicyRates).length} countries)`);
-
-// Priority 3: FRED policy rates (OECD data via FRED)
-let interestRatesWithPolicy = mergePolicyRates(interestRatesWithOECD, policyRatesData);
-console.log('✅ FRED policy rates merged');
-
-// Priority 4: IMF interest rates (fills remaining gaps)
-const interestRatesComplete = Object.keys(imfInterestRates).length > 0
-  ? mergeAlternativeSource(interestRatesWithPolicy, imfInterestRates, 'IMF')
-  : interestRatesWithPolicy;
-console.log('✅ IMF data merged');
-console.log('🎉 Interest rates merging complete!');
+// Interest rates are central-bank policy rates, and each country's whole line
+// comes from the first source that covers it: BIS, then FRED's Fed funds rate
+// for the USA, then FRED-hosted policy/call-money rates, then OECD short-term
+// rates. The World Bank series (FR.INR.RINR) is a *real lending* rate, a
+// different measure, so it is never spliced in.
+let interestRatesComplete: CountryData[] = [];
+const policyRateSources: { [country: string]: SeriesPoint[] }[] = [
+  bisPolicyRates,
+  { USA: usaData.interestRates },
+  policyRatesData,
+  oecdPolicyRates,
+];
+for (const source of policyRateSources) {
+  const uncovered = Object.fromEntries(
+    Object.entries(source).filter(
+      ([country, points]) =>
+        points.length > 0 && !interestRatesComplete.some(row => typeof row[country] === 'number')
+    )
+  );
+  interestRatesComplete = replaceCountriesFromSource(interestRatesComplete, uncovered);
+}
 
 const completeData = {
   interestRates: interestRatesComplete,
@@ -1224,28 +1190,17 @@ const completeData = {
         usaData.unemploymentRates
       ),
       governmentDebt: (() => {
-        // Multi-source fallback for government debt: World Bank → USA(FRED) → OECD(Japan) → IMF(All)
-        let govDebt = mergeUSADataFromFRED(
+        const govDebt = mergeUSADataFromFRED(
           governmentDebtResult.status === 'fulfilled' ? governmentDebtResult.value : [],
           usaData.governmentDebt
         );
-        
-        // Add Japan data from OECD if available
-        if (oecdJapanDebt.length > 0) {
-          govDebt = mergeAlternativeSource(govDebt, { Japan: oecdJapanDebt }, 'OECD');
-        }
-        
-        // Fill remaining gaps with IMF data
-        if (Object.keys(imfGovDebt).length > 0) {
-          govDebt = mergeAlternativeSource(govDebt, imfGovDebt, 'IMF');
-        }
-        
-        // Add IMF Japan data as additional fallback
-        if (imfJapanDebt.length > 0 && oecdJapanDebt.length === 0) {
-          govDebt = mergeAlternativeSource(govDebt, { Japan: imfJapanDebt }, 'IMF');
-        }
-        
-        return govDebt;
+
+        // IMF WEO general government gross debt is the primary series for every
+        // country it covers. The World Bank's central-government series (and FRED
+        // for the USA) only stands in for countries the IMF lacks entirely.
+        const imfDebt = { ...imfGovDebt };
+        if (!imfDebt.Japan?.length && imfJapanDebt.length > 0) imfDebt.Japan = imfJapanDebt;
+        return replaceCountriesFromSource(govDebt, imfDebt);
       })(),
       inflationRates: mergeUSADataFromFRED(
         inflationRatesResult.status === 'fulfilled' ? inflationRatesResult.value : [],
@@ -1381,7 +1336,7 @@ const completeData = {
       // (converting billions → absolute US$) instead, and leave this series
       // untouched.
       militaryExpenditure: militaryExpenditureResult.status === 'fulfilled' ? militaryExpenditureResult.value : [],
-      // Defense Ledger (v21) — raw SIPRI-via-WB series, with FRED FDEFX
+      // Defence Ledger (v21) — raw SIPRI-via-WB series, with FRED FDEFX
       // populated as the USA fallback in absolute dollars (FDEFX is in $B).
       militaryExpenditureUsd: mergeUSADataFromFRED(
         militaryExpenditureUsdResult.status === 'fulfilled' ? militaryExpenditureUsdResult.value : [],
@@ -1543,6 +1498,22 @@ const completeData = {
       });
     };
 
+    const megatonnesToKilotonnes = (rows: CountryData[]): CountryData[] =>
+      rows.map(row => {
+        const out: CountryData = { year: row.year };
+        Object.entries(row).forEach(([key, value]) => {
+          if (key !== 'year') out[key] = typeof value === 'number' ? value * 1000 : value;
+        });
+        return out;
+      });
+    completeData.co2EmissionsKt = megatonnesToKilotonnes(completeData.co2EmissionsKt);
+    completeData.methaneEmissions = megatonnesToKilotonnes(completeData.methaneEmissions);
+    completeData.nitrousOxideEmissions = megatonnesToKilotonnes(completeData.nitrousOxideEmissions);
+
+    // Every consumer reads tradeBalance as a surplus/deficit, but NE.TRD.GNFS.ZS
+    // is total trade (exports + imports). The balance is exports minus imports.
+    completeData.tradeBalance = subtractSeries(completeData.exports, completeData.imports);
+
     // Real policy rate = nominal interest/policy rate - inflation rate
     completeData.realPolicyRate = subtractSeries(
       completeData.interestRates,
@@ -1611,7 +1582,7 @@ const completeData = {
     const ltSeries = buildFromOECDDict(ltMerged);
     const stSeries = buildFromOECDDict(stMerged);
     completeData.termSpread = subtractSeries(ltSeries, stSeries);
-    console.log(`🏦 Term spread computed: ${completeData.termSpread.length} year rows, LT countries=${Object.keys(ltMerged).length}, ST countries=${Object.keys(stMerged).length}`);
+    debugLog(`Term spread computed: ${completeData.termSpread.length} year rows, LT countries=${Object.keys(ltMerged).length}, ST countries=${Object.keys(stMerged).length}`);
 
     // Housing - FRED-BIS Real + Nominal Residential Property Price indices.
     // OECD acts as a soft fallback for countries FRED-BIS doesn't cover.
@@ -1636,12 +1607,12 @@ const completeData = {
     const nominalMerged: { [country: string]: OECDDataPoint[] } = housePointsToCountryData(bisHousePrices.nominal);
     completeData.houseNominalPriceIndex = buildFromOECDDict(nominalMerged);
 
-    console.log(`🏠 Housing series populated: real=${completeData.houseRealPriceIndex.length} years, nominal=${completeData.houseNominalPriceIndex.length} years`);
+    debugLog(`Housing series populated: real=${completeData.houseRealPriceIndex.length} years, nominal=${completeData.houseNominalPriceIndex.length} years`);
 
     // Debug: Check if USA data exists in merged data
     const sampleYear = completeData.interestRates.find(d => d.USA !== undefined);
-    console.log('📊 Sample merged interest rate data with USA:', sampleYear);
-    console.log('📊 Total interest rate data points after merge:', completeData.interestRates.length);
+    debugLog('Sample merged interest rate data with USA:', sampleYear);
+    debugLog('Total interest rate data points after merge:', completeData.interestRates.length);
     
     // Cache the complete dataset for 24 hours
     clientCache.set(cacheKey, completeData, 1000 * 60 * 60 * 24);
@@ -1703,45 +1674,28 @@ export function clearDataCache(): void {
   clearIMFCache();
   // Reset cache version after clearing
   clientCache.set(CacheKeys.cacheVersion(), CURRENT_CACHE_VERSION);
-  console.log('Cleared all cached economic data (World Bank + FRED + BIS + OECD + Policy Rates + IMF)');
-}
-
-// Export function to get cache age
-export function getCacheAge(): { age: number | null; formatted: string } {
-  const lastUpdate = clientCache.get<string>(CacheKeys.lastUpdate());
-  if (!lastUpdate) {
-    return { age: null, formatted: 'No cached data' };
-  }
-  
-  const age = Date.now() - new Date(lastUpdate).getTime();
-  const hours = Math.floor(age / (1000 * 60 * 60));
-  const minutes = Math.floor((age % (1000 * 60 * 60)) / (1000 * 60));
-  
-  return {
-    age,
-    formatted: hours > 0 ? `${hours}h ${minutes}m ago` : `${minutes}m ago`
-  };
+  debugLog('Cleared all cached economic data (World Bank + FRED + BIS + OECD + Policy Rates + IMF)');
 }
 
 // Debug function to test API connectivity for specific countries
 export async function testCountryDataAvailability(countryCodes: string[] = ['NL', 'PT', 'BE', 'ID', 'ZA', 'PL', 'SA', 'EG']): Promise<void> {
-  console.log('🧪 ========================================');
-  console.log('🧪 Testing data availability for new countries...');
-  console.log('🧪 Testing countries:', countryCodes.join(', '));
-  console.log('🧪 ========================================');
+  debugLog('========================================');
+  debugLog('Testing data availability for new countries...');
+  debugLog('Testing countries:', countryCodes.join(', '));
+  debugLog('========================================');
   
   const testIndicator = INDICATORS.GDP_GROWTH; // Use GDP growth as test indicator
   const countryString = countryCodes.join(';');
   const url = `${WORLD_BANK_PROXY_URL}?countries=${countryString}&indicator=${testIndicator}&date=2020:2026&per_page=100`;
   
-  console.log('🧪 Test URL:', url);
+  debugLog('Test URL:', url);
   
   try {
     const response = await axios.get(url, { timeout: 10000 });
     const data = response.data[1];
     
     if (data && Array.isArray(data)) {
-      console.log(`🧪 ✅ Received ${data.length} data points`);
+      debugLog(`Received ${data.length} data points`);
       
       const foundCountries = new Set<string>();
       data.forEach((item: any) => {
@@ -1750,17 +1704,17 @@ export async function testCountryDataAvailability(countryCodes: string[] = ['NL'
         }
       });
       
-      console.log('🧪 ✅ Countries with data:', Array.from(foundCountries).sort().join(', '));
+      debugLog('Countries with data:', Array.from(foundCountries).sort().join(', '));
       
       const missingCountries = countryCodes.filter(code => !foundCountries.has(code));
       if (missingCountries.length > 0) {
-        console.warn('🧪 ❌ Countries without data:', missingCountries.join(', '));
+        debugWarn('Countries without data:', missingCountries.join(', '));
       }
       
       // Sample data for one country
       const sampleCountry = data.find((item: any) => countryCodes.includes(item.country?.id));
       if (sampleCountry) {
-        console.log('🧪 Sample data point:', {
+        debugLog('Sample data point:', {
           country: sampleCountry.country.value,
           code: sampleCountry.country.id,
           year: sampleCountry.date,
@@ -1768,23 +1722,23 @@ export async function testCountryDataAvailability(countryCodes: string[] = ['NL'
         });
       }
       
-      console.log('🧪 ========================================');
-      console.log('🧪 Test Complete!');
-      console.log('🧪 ========================================');
+      debugLog('========================================');
+      debugLog('Test Complete!');
+      debugLog('========================================');
     } else {
-      console.warn('🧪 ❌ No data returned from API');
+      debugWarn('No data returned from API');
     }
   } catch (error: any) {
-    console.error('🧪 ❌ Test failed:', error.message);
-    console.error('🧪 Full error:', error);
+    console.error('Test failed:', error.message);
+    console.error('Full error:', error);
   }
 }
 
 // Diagnostic function to check data availability across all indicators
 export async function checkDataAvailability(): Promise<void> {
-  console.log('🔍 ========================================');
-  console.log('🔍 DIAGNOSTIC: Checking Data Availability');
-  console.log('🔍 ========================================');
+  debugLog('========================================');
+  debugLog('DIAGNOSTIC: Checking Data Availability');
+  debugLog('========================================');
   
   const indicatorsToCheck = [
     { name: 'Interest Rates', code: INDICATORS.INTEREST_RATE },
@@ -1825,29 +1779,29 @@ export async function checkDataAvailability(): Promise<void> {
         const has2024 = years.has(2024);
         const has2023 = years.has(2023);
         
-        console.log(`📊 ${indicator.name}:`);
-        console.log(`   Latest year: ${latestYear}`);
-        console.log(`   Has 2024 data: ${has2024 ? '✅' : '❌'}`);
-        console.log(`   Has 2023 data: ${has2023 ? '✅' : '❌'}`);
-        console.log(`   Countries with data: ${Array.from(countriesWithData).join(', ')}`);
+        debugLog(`${indicator.name}:`);
+        debugLog(`   Latest year: ${latestYear}`);
+        debugLog(`   Has 2024 data: ${has2024 ? '' : ''}`);
+        debugLog(`   Has 2023 data: ${has2023 ? '' : ''}`);
+        debugLog(`   Countries with data: ${Array.from(countriesWithData).join(', ')}`);
       } else {
-        console.warn(`⚠️ ${indicator.name}: No data returned`);
+        debugWarn(`${indicator.name}: No data returned`);
       }
     } catch (error: any) {
-      console.error(`❌ ${indicator.name}: Error -`, error.message);
+      console.error(`${indicator.name}: Error -`, error.message);
     }
   }
   
-  console.log('🔍 ========================================');
-  console.log('🔍 Diagnostic Complete!');
-  console.log('🔍 ========================================');
+  debugLog('========================================');
+  debugLog('Diagnostic Complete!');
+  debugLog('========================================');
 }
 
 // Diagnostic function to test Japan data specifically
 export async function testJapanData(): Promise<void> {
-  console.log('🇯🇵 ========================================');
-  console.log('🇯🇵 Testing Data Availability for Japan (JP)');
-  console.log('🇯🇵 ========================================');
+  debugLog('========================================');
+  debugLog('Testing Data Availability for Japan (JP)');
+  debugLog('========================================');
   
   const japanTests = [
     { name: 'GDP Growth', code: INDICATORS.GDP_GROWTH },
@@ -1862,8 +1816,8 @@ export async function testJapanData(): Promise<void> {
   for (const test of japanTests) {
     try {
       const url = `${WORLD_BANK_PROXY_URL}?countries=JP&indicator=${test.code}&date=1960:2026&per_page=500`;
-      console.log(`\n📊 Testing: ${test.name}`);
-      console.log(`   URL: ${url}`);
+      debugLog(`\nTesting: ${test.name}`);
+      debugLog(`   URL: ${url}`);
       
       const response = await axios.get(url, { timeout: 10000 });
       const data = response.data[1];
@@ -1874,22 +1828,22 @@ export async function testJapanData(): Promise<void> {
         const latestYear = Math.max(...years);
         const earliestYear = Math.min(...years);
         
-        console.log(`   ✅ ${test.name}:`);
-        console.log(`      - Total data points: ${validData.length}`);
-        console.log(`      - Date range: ${earliestYear} - ${latestYear}`);
-        console.log(`      - Latest value: ${validData[validData.length - 1]?.value}`);
-        console.log(`      - Sample (2020): ${validData.find((d: any) => d.date === '2020')?.value || 'N/A'}`);
+        debugLog(`   ${test.name}:`);
+        debugLog(`      - Total data points: ${validData.length}`);
+        debugLog(`      - Date range: ${earliestYear} - ${latestYear}`);
+        debugLog(`      - Latest value: ${validData[validData.length - 1]?.value}`);
+        debugLog(`      - Sample (2020): ${validData.find((d: any) => d.date === '2020')?.value || 'N/A'}`);
       } else {
-        console.warn(`   ❌ ${test.name}: No data returned from World Bank API`);
+        debugWarn(`   ${test.name}: No data returned from World Bank API`);
       }
     } catch (error: any) {
-      console.error(`   ❌ ${test.name}: Error -`, error.message);
+      console.error(`   ${test.name}: Error -`, error.message);
     }
   }
   
-  console.log('\n🇯🇵 ========================================');
-  console.log('🇯🇵 Testing Policy Rates (FRED) for Japan...');
-  console.log('🇯🇵 ========================================');
+  debugLog('\n========================================');
+  debugLog('Testing Policy Rates (FRED) for Japan...');
+  debugLog('========================================');
   
   // Test policy rates from FRED
   try {
@@ -1897,21 +1851,21 @@ export async function testJapanData(): Promise<void> {
     if (policyRates.Japan && policyRates.Japan.length > 0) {
       const japanPolicyData = policyRates.Japan;
       const latestYear = japanPolicyData[japanPolicyData.length - 1];
-      console.log(`\n✅ Japan Policy Rates (FRED):`);
-      console.log(`   - Total data points: ${japanPolicyData.length}`);
-      console.log(`   - Latest year: ${latestYear.year}`);
-      console.log(`   - Latest value: ${latestYear.value}%`);
-      console.log(`   - This should supplement World Bank data after 2017!`);
+      debugLog(`\nJapan Policy Rates (FRED):`);
+      debugLog(`   - Total data points: ${japanPolicyData.length}`);
+      debugLog(`   - Latest year: ${latestYear.year}`);
+      debugLog(`   - Latest value: ${latestYear.value}%`);
+      debugLog(`   - This should supplement World Bank data after 2017!`);
     } else {
-      console.warn(`\n❌ No policy rate data found for Japan from FRED`);
+      debugWarn(`\nNo policy rate data found for Japan from FRED`);
     }
   } catch (error: any) {
-    console.error(`\n❌ Error fetching policy rates:`, error.message);
+    console.error(`\nError fetching policy rates:`, error.message);
   }
   
-  console.log('\n🇯🇵 ========================================');
-  console.log('🇯🇵 Japan Data Test Complete!');
-  console.log('🇯🇵 ========================================');
+  debugLog('\n========================================');
+  debugLog('Japan Data Test Complete!');
+  debugLog('========================================');
 }
 
 // Make test functions available globally for easy debugging in console
@@ -1921,7 +1875,7 @@ if (typeof window !== 'undefined') {
   (window as any).testJapanData = testJapanData;
   (window as any).clearAppCache = () => {
     clearDataCache();
-    console.log('✅ Cache cleared! Reloading page...');
+    debugLog('Cache cleared! Reloading page...');
     window.location.reload();
   };
 }
@@ -1975,7 +1929,7 @@ function mergeUSARDSpendingData(
   });
 
   if (addedCount > 0 || updatedCount > 0) {
-    console.log(`🔬🇺🇸 Merged USA R&D spending: ${addedCount} new years, ${updatedCount} updated`);
+    debugLog(`Merged USA R&D spending: ${addedCount} new years, ${updatedCount} updated`);
   }
 
   return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
@@ -2028,14 +1982,14 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
     if (!forceRefresh) {
       const cached = clientCache.get<TechnologyData>(cacheKey);
       if (cached) {
-        console.log('✅ Using cached technology data');
+        debugLog('Using cached technology data');
         return cached;
       }
     }
 
-    console.log('🔬 ========================================');
-    console.log('🔬 Fetching Technology & Innovation Data...');
-    console.log('🔬 ========================================');
+    debugLog('========================================');
+    debugLog('Fetching Technology & Innovation Data...');
+    debugLog('========================================');
     const startTime = Date.now();
 
     const results = await Promise.allSettled([
@@ -2101,12 +2055,12 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
     });
 
     const elapsedTime = Date.now() - startTime;
-    console.log(`🔬 Technology data fetched in ${elapsedTime}ms (${failedCount} failures)`);
+    debugLog(`Technology data fetched in ${elapsedTime}ms (${failedCount} failures)`);
 
     // Fetch US Technology data from FRED to supplement World Bank data
-    console.log('🔬🇺🇸 ========================================');
-    console.log('🔬🇺🇸 Fetching US Technology data from FRED...');
-    console.log('🔬🇺🇸 ========================================');
+    debugLog('========================================');
+    debugLog('Fetching US Technology data from FRED...');
+    debugLog('========================================');
     
     let usaTechData: USATechData = {
       patentsGranted: [],
@@ -2124,13 +2078,13 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
     try {
       usaTechData = await fetchUSATechDataFromFRED();
     } catch (error: any) {
-      console.warn('⚠️ Failed to fetch US tech data from FRED:', error.message);
+      console.warn('Failed to fetch US tech data from FRED:', error.message);
     }
 
     // Fetch OECD Technology data to supplement World Bank data
-    console.log('🔬🏛️ ========================================');
-    console.log('🔬🏛️ Fetching OECD Technology data...');
-    console.log('🔬🏛️ ========================================');
+    debugLog('========================================');
+    debugLog('Fetching OECD Technology data...');
+    debugLog('========================================');
     
     let oecdTechData: OECDTechData = {
       rdSpending: {},
@@ -2142,13 +2096,13 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
     try {
       oecdTechData = await fetchOECDTechnologyData();
     } catch (error: any) {
-      console.warn('⚠️ Failed to fetch OECD tech data:', error.message);
+      console.warn('Failed to fetch OECD tech data:', error.message);
     }
 
     // Fetch WIPO Patent data
-    console.log('🔬📜 ========================================');
-    console.log('🔬📜 Fetching WIPO Patent data...');
-    console.log('🔬📜 ========================================');
+    debugLog('========================================');
+    debugLog('Fetching WIPO Patent data...');
+    debugLog('========================================');
     
     let wipoTechData: WIPOTechData = {
       patentApplications: {},
@@ -2159,13 +2113,13 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
     try {
       wipoTechData = await fetchWIPOPatentData();
     } catch (error: any) {
-      console.warn('⚠️ Failed to fetch WIPO patent data:', error.message);
+      console.warn('Failed to fetch WIPO patent data:', error.message);
     }
 
     // Fetch Eurostat Technology data (EU countries)
-    console.log('🔬🇪🇺 ========================================');
-    console.log('🔬🇪🇺 Fetching Eurostat Technology data...');
-    console.log('🔬🇪🇺 ========================================');
+    debugLog('========================================');
+    debugLog('Fetching Eurostat Technology data...');
+    debugLog('========================================');
     
     let eurostatTechData: EurostatTechData = {
       rdSpending: {},
@@ -2178,13 +2132,13 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
     try {
       eurostatTechData = await fetchEurostatTechnologyData();
     } catch (error: any) {
-      console.warn('⚠️ Failed to fetch Eurostat tech data:', error.message);
+      console.warn('Failed to fetch Eurostat tech data:', error.message);
     }
 
     // Fetch ITU ICT data (internet users, mobile subscriptions)
-    console.log('🔬📡 ========================================');
-    console.log('🔬📡 Fetching ITU ICT data...');
-    console.log('🔬📡 ========================================');
+    debugLog('========================================');
+    debugLog('Fetching ITU ICT data...');
+    debugLog('========================================');
     
     let ituTechData: ITUTechData = {
       internetUsers: {},
@@ -2196,7 +2150,7 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
     try {
       ituTechData = await fetchITUTechnologyData();
     } catch (error: any) {
-      console.warn('⚠️ Failed to fetch ITU ICT data:', error.message);
+      console.warn('Failed to fetch ITU ICT data:', error.message);
     }
 
     // Helper function to merge USA data into World Bank data
@@ -2230,7 +2184,7 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
       });
 
       if (addedCount > 0 || updatedCount > 0) {
-        console.log(`🔬🇺🇸 Merged USA tech data: ${addedCount} new years, ${updatedCount} updated`);
+        debugLog(`Merged USA tech data: ${addedCount} new years, ${updatedCount} updated`);
       }
 
       return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
@@ -2270,7 +2224,7 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
 
       if (totalAdded > 0 || totalUpdated > 0) {
         const countries = Object.keys(oecdData).join(', ');
-        console.log(`🔬🏛️ Merged OECD data for ${Object.keys(oecdData).length} countries: ${totalAdded} new, ${totalUpdated} updated`);
+        debugLog(`Merged OECD data for ${Object.keys(oecdData).length} countries: ${totalAdded} new, ${totalUpdated} updated`);
       }
 
       return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
@@ -2309,7 +2263,7 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
       });
 
       if (totalAdded > 0 || totalUpdated > 0) {
-        console.log(`🔬📜 Merged WIPO data for ${Object.keys(wipoData).length} countries: ${totalAdded} new, ${totalUpdated} updated`);
+        debugLog(`Merged WIPO data for ${Object.keys(wipoData).length} countries: ${totalAdded} new, ${totalUpdated} updated`);
       }
 
       return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
@@ -2348,7 +2302,7 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
       });
 
       if (totalAdded > 0 || totalUpdated > 0) {
-        console.log(`🔬🇪🇺 Merged Eurostat data for ${Object.keys(eurostatData).length} countries: ${totalAdded} new, ${totalUpdated} updated`);
+        debugLog(`Merged Eurostat data for ${Object.keys(eurostatData).length} countries: ${totalAdded} new, ${totalUpdated} updated`);
       }
 
       return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
@@ -2387,7 +2341,7 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
       });
 
       if (totalAdded > 0 || totalUpdated > 0) {
-        console.log(`🔬📡 Merged ITU data for ${Object.keys(ituData).length} countries: ${totalAdded} new, ${totalUpdated} updated`);
+        debugLog(`Merged ITU data for ${Object.keys(ituData).length} countries: ${totalAdded} new, ${totalUpdated} updated`);
       }
 
       return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
@@ -2459,16 +2413,16 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
       });
 
       if (countriesFilled > 0) {
-        console.log(`🔬📋 Merged fallback ${metric} data: ${countriesFilled} countries, ${dataPointsAdded} data points`);
+        debugLog(`Merged fallback ${metric} data: ${countriesFilled} countries, ${dataPointsAdded} data points`);
       }
 
       return Array.from(dataMap.values()).sort((a, b) => a.year - b.year);
     };
 
     // Apply fallback data for countries with missing API data
-    console.log('🔬📋 ========================================');
-    console.log('🔬📋 Applying fallback data for missing countries...');
-    console.log('🔬📋 ========================================');
+    debugLog('========================================');
+    debugLog('Applying fallback data for missing countries...');
+    debugLog('========================================');
 
     patentData = mergeFallbackData(patentData, 'patents');
     rdData = mergeFallbackData(rdData, 'rdSpending');
@@ -2572,47 +2526,47 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
     };
 
     // Build live + static hybrid data for datasets that now have API sources
-    console.log('🔬 Building hybrid live+static data...');
+    debugLog('Building hybrid live+static data...');
 
     // Startup Density: World Bank IC.BUS.NDNS.ZS with static fallback
     const liveStartupDensity = newBusinessDensityResult.status === 'fulfilled' ? newBusinessDensityResult.value : [];
     const staticStartupDensity = convertToCountryData(startupDensityData);
     const startupDensityCountryData = mergeStaticIntoLive(liveStartupDensity, staticStartupDensity);
-    console.log('   - startupDensity: live=' + liveStartupDensity.length + ' years, merged=' + startupDensityCountryData.length + ' years');
+    debugLog('   - startupDensity: live=' + liveStartupDensity.length + ' years, merged=' + startupDensityCountryData.length + ' years');
 
     // STEM Graduates: World Bank SE.TER.GRAD.SC.ZS with static fallback
     const liveStemGraduates = stemGraduatesResult.status === 'fulfilled' ? stemGraduatesResult.value : [];
     const staticStemGraduates = convertToCountryData(stemGraduatesData);
     const stemGraduatesCountryData = mergeStaticIntoLive(liveStemGraduates, staticStemGraduates);
-    console.log('   - stemGraduates: live=' + liveStemGraduates.length + ' years, merged=' + stemGraduatesCountryData.length + ' years');
+    debugLog('   - stemGraduates: live=' + liveStemGraduates.length + ' years, merged=' + stemGraduatesCountryData.length + ' years');
 
     // Tech Employment: combine live researchers + technicians per million as proxy, with static fallback
     const liveResearchers = researchersResult.status === 'fulfilled' ? researchersResult.value : [];
     const liveTechnicians = techniciansResult.status === 'fulfilled' ? techniciansResult.value : [];
     const staticTechEmployment = convertToCountryData(techEmploymentData);
     const techEmploymentCountryData = buildTechEmploymentData(liveResearchers, liveTechnicians, staticTechEmployment);
-    console.log('   - techEmployment: merged=' + techEmploymentCountryData.length + ' years');
+    debugLog('   - techEmployment: merged=' + techEmploymentCountryData.length + ' years');
 
     // Convert remaining static-only data to CountryData format
-    console.log('🔬 Converting remaining static data to CountryData format...');
+    debugLog('Converting remaining static data to CountryData format...');
     const vcFundingCountryData = convertToCountryData(vcFundingData);
-    console.log('   - vcFunding:', vcFundingCountryData.length, 'years');
+    debugLog('   - vcFunding:', vcFundingCountryData.length, 'years');
 
     const aiPatentCountryData = convertToCountryData(aiPatentData);
-    console.log('   - aiPatents:', aiPatentCountryData.length, 'years');
+    debugLog('   - aiPatents:', aiPatentCountryData.length, 'years');
 
     const ecommerceCountryData = convertToCountryData(ecommerceAdoptionData);
-    console.log('   - ecommerce:', ecommerceCountryData.length, 'years');
+    debugLog('   - ecommerce:', ecommerceCountryData.length, 'years');
 
     const digitalPaymentCountryData = convertToCountryData(digitalPaymentData);
-    console.log('   - digitalPayments:', digitalPaymentCountryData.length, 'years');
+    debugLog('   - digitalPayments:', digitalPaymentCountryData.length, 'years');
 
     // Convert unicorn data (single year snapshot) to CountryData format
     const unicornCountryData: CountryData[] = [{
       year: 2025,
       ...unicornData
     }];
-    console.log('   - unicorns:', unicornCountryData.length, 'years');
+    debugLog('   - unicorns:', unicornCountryData.length, 'years');
 
     const technologyData: TechnologyData = {
       patentApplicationsResident: patentData,
@@ -2661,18 +2615,18 @@ export async function fetchTechnologyData(forceRefresh: boolean = false): Promis
     // Cache for 24 hours
     clientCache.set(cacheKey, technologyData, 1000 * 60 * 60 * 24);
     
-    console.log('🔬 ========================================');
-    console.log('🔬 Technology Data Fetch Complete!');
-    console.log('🔬 Data Sources Used:');
-    console.log('   - World Bank API (primary: patents, R&D, trade, startup density, STEM grads)');
-    console.log('   - FRED API (US-specific tech data)');
-    console.log('   - WIPO (global patents up to 2023)');
-    console.log('   - Eurostat (EU countries up to 2023)');
-    console.log('   - ITU (internet/mobile up to 2024)');
-    console.log('   - Live: IC.BUS.NDNS.ZS (startup density), SE.TER.GRAD.SC.ZS (STEM grads)');
-    console.log('   - Live proxy: researchers + technicians -> tech employment');
-    console.log('   - Static fallback (VC funding, unicorns, AI patents, e-commerce, digital payments)');
-    console.log('🔬 ========================================');
+    debugLog('========================================');
+    debugLog('Technology Data Fetch Complete!');
+    debugLog('Data Sources Used:');
+    debugLog('   - World Bank API (primary: patents, R&D, trade, startup density, STEM grads)');
+    debugLog('   - FRED API (US-specific tech data)');
+    debugLog('   - WIPO (global patents up to 2023)');
+    debugLog('   - Eurostat (EU countries up to 2023)');
+    debugLog('   - ITU (internet/mobile up to 2024)');
+    debugLog('   - Live: IC.BUS.NDNS.ZS (startup density), SE.TER.GRAD.SC.ZS (STEM grads)');
+    debugLog('   - Live proxy: researchers + technicians -> tech employment');
+    debugLog('   - Static fallback (VC funding, unicorns, AI patents, e-commerce, digital payments)');
+    debugLog('========================================');
 
     return technologyData;
   } catch (error) {
@@ -2737,12 +2691,12 @@ export async function fetchCulturalData(forceRefresh: boolean = false): Promise<
     if (!forceRefresh) {
       const cached = clientCache.get<CulturalData>(cacheKey);
       if (cached) {
-        console.log('Using cached cultural data');
+        debugLog('Using cached cultural data');
         return cached;
       }
     }
 
-    console.log('Fetching Cultural Capital Data...');
+    debugLog('Fetching Cultural Capital Data...');
     const startTime = Date.now();
 
     const results = await Promise.allSettled([
@@ -2785,10 +2739,10 @@ export async function fetchCulturalData(forceRefresh: boolean = false): Promise<
     };
 
     const elapsed = Date.now() - startTime;
-    console.log(`Cultural data fetched in ${elapsed}ms`);
-    console.log(`  Tourism Arrivals: ${culturalData.tourismArrivals.length} years`);
-    console.log(`  Tourism Receipts: ${culturalData.tourismReceipts.length} years`);
-    console.log(`  Education Expenditure: ${culturalData.educationExpenditure.length} years`);
+    debugLog(`Cultural data fetched in ${elapsed}ms`);
+    debugLog(`  Tourism Arrivals: ${culturalData.tourismArrivals.length} years`);
+    debugLog(`  Tourism Receipts: ${culturalData.tourismReceipts.length} years`);
+    debugLog(`  Education Expenditure: ${culturalData.educationExpenditure.length} years`);
 
     clientCache.set(cacheKey, culturalData, 1000 * 60 * 60 * 24);
     return culturalData;

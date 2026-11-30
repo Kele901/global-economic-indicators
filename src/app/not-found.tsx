@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { COUNTRY_COUNT, INDICATOR_COUNT } from './lib/siteStats';
 
 export const metadata: Metadata = {
   title: 'Page not found | Global Economic Indicators',
@@ -11,7 +12,7 @@ const SUGGESTIONS: { href: string; label: string; description: string }[] = [
   {
     href: '/',
     label: 'Dashboard',
-    description: 'Live comparison of 30+ global economies across 60+ indicators.',
+    description: `Headline charts for ${COUNTRY_COUNT} economies, with ${INDICATOR_COUNT} indicators across the topic pages.`,
   },
   {
     href: '/resources',
@@ -25,7 +26,7 @@ const SUGGESTIONS: { href: string; label: string; description: string }[] = [
   },
   {
     href: '/defense-ledger',
-    label: 'Defense Ledger',
+    label: 'Defence Ledger',
     description: 'Military spending, alliances, arms trade, nuclear arsenals.',
   },
   {

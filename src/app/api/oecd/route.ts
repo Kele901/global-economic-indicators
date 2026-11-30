@@ -1,57 +1,34 @@
 import { NextRequest, NextResponse } from 'next/server';
-import axios from 'axios';
-
-const OECD_BASE_URL = 'https://sdmx.oecd.org/public/rest/data';
+import { memoizeUpstream } from '../_lib/upstreamCache';
+import { fetchOecdDataset } from '../../../server/upstream/oecd';
+import { UpstreamError } from '../../../server/upstream/http';
 
 export async function GET(request: NextRequest) {
+  const searchParams = request.nextUrl.searchParams;
+  const dataset = searchParams.get('dataset');
+  const startPeriod = searchParams.get('startPeriod') || '1990';
+
+  if (!dataset) {
+    return NextResponse.json({ error: 'Missing required parameter: dataset' }, { status: 400 });
+  }
+
   try {
-    const searchParams = request.nextUrl.searchParams;
-    const dataset = searchParams.get('dataset');
-    const startPeriod = searchParams.get('startPeriod') || '1990';
-    
-    if (!dataset) {
-      return NextResponse.json(
-        { error: 'Missing required parameter: dataset' },
-        { status: 400 }
-      );
-    }
-    
-    console.log(`[OECD API Route] Fetching ${dataset}...`);
-    
-    // Build OECD SDMX URL with dimensionAtObservation parameter
-    const url = `${OECD_BASE_URL}/${dataset}?startPeriod=${startPeriod}&dimensionAtObservation=AllDimensions`;
-    
-    console.log(`[OECD API Route] URL: ${url}`);
-    
-    const response = await axios.get(url, {
-      timeout: 15000,
+    const data = await memoizeUpstream(
+      `oecd:${dataset}:${startPeriod}`,
+      () => fetchOecdDataset(dataset, startPeriod),
+      { tag: 'oecd', revalidate: 21600 },
+    );
+    return NextResponse.json(data, {
       headers: {
-        'Accept': 'application/json',
-        'User-Agent': 'GlobalEconomicIndicators/1.0'
-      }
-    });
-    
-    console.log(`[OECD API Route] Successfully fetched ${dataset}`);
-    
-    return NextResponse.json(response.data);
-  } catch (error: any) {
-    console.error('[OECD API Route] Error:', {
-      message: error.message,
-      status: error.response?.status,
-      statusText: error.response?.statusText,
-      url: error.config?.url
-    });
-    
-    // Return more detailed error information
-    return NextResponse.json(
-      { 
-        error: 'Failed to fetch OECD data',
-        details: error.message,
-        status: error.response?.status,
-        statusText: error.response?.statusText
+        'Cache-Control': 'public, s-maxage=21600, stale-while-revalidate=86400',
       },
-      { status: error.response?.status || 500 }
+    });
+  } catch (error) {
+    const status = error instanceof UpstreamError ? error.status : 500;
+    console.error('[OECD API Route] Error:', { dataset, message: (error as Error).message, status });
+    return NextResponse.json(
+      { error: 'Failed to fetch OECD data', details: (error as Error).message, status },
+      { status },
     );
   }
 }
-

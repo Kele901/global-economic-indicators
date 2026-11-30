@@ -81,7 +81,7 @@ export default function ScenarioAnalysisGuide() {
             <ul className={`list-disc pl-6 space-y-2 text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
               <li><strong>Direct causation:</strong> A central bank raises rates, and borrowing costs increase directly. The causal link is clear and mechanical.</li>
               <li><strong>Reverse causation:</strong> High inflation might correlate with rate hikes, but the rate hikes don&apos;t cause inflation -- they&apos;re a response to it.</li>
-              <li><strong>Common cause:</strong> Both GDP growth and stock market returns might rise together, not because one causes the other, but because both are driven by technological innovation or favorable demographics.</li>
+              <li><strong>Common cause:</strong> Both GDP growth and stock market returns might rise together, not because one causes the other, but because both are driven by technological innovation or favourable demographics.</li>
               <li><strong>Coincidence:</strong> Some correlations are statistically significant but economically meaningless. The classic example: ice cream sales correlate with drowning deaths, but only because both increase in summer.</li>
             </ul>
             <p className="mt-4 mb-4 text-base leading-relaxed">
@@ -134,7 +134,7 @@ export default function ScenarioAnalysisGuide() {
             <ul className={`list-disc pl-6 space-y-2 text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
               <li><strong>Past is not prologue:</strong> Historical correlations can break down during structural economic shifts, regime changes, or unprecedented events.</li>
               <li><strong>Non-linear effects:</strong> The simulator assumes linear relationships, but in reality, a 1% rate hike may have a different proportional effect than a 5% hike. Extreme scenarios may produce unreliable estimates.</li>
-              <li><strong>Omitted variables:</strong> The model considers pairwise correlations but not the complex interplay of dozens of simultaneous variables that characterize real economies.</li>
+              <li><strong>Omitted variables:</strong> The model considers pairwise correlations but not the complex interplay of dozens of simultaneous variables that characterise real economies.</li>
               <li><strong>Country specificity:</strong> Correlations are computed per country, but structural differences between time periods (pre- vs. post-financial crisis) can affect results.</li>
             </ul>
           </section>

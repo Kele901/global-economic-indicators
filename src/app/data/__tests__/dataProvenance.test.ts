@@ -13,12 +13,14 @@ import {
 // provider. The guard below reads these files and fails if a provider is marked
 // live while its module never makes an outbound call — the exact way the ITU and
 // WIPO entries once claimed to be live while serving hardcoded tables.
+const UPSTREAM_HTTP = 'src/server/upstream/http.ts';
 const PROVIDER_FETCHERS: Partial<Record<DataProvider, string[]>> = {
-  'World Bank': ['src/app/services/worldbank.ts', 'src/app/api/worldbank/route.ts'],
-  FRED: ['src/app/api/fred/route.ts'],
-  'BIS via FRED': ['src/app/api/fred/route.ts'],
+  'World Bank': ['src/app/services/worldbank.ts', 'src/server/upstream/worldbank.ts', UPSTREAM_HTTP],
+  FRED: ['src/server/upstream/fred.ts', UPSTREAM_HTTP],
+  'BIS via FRED': ['src/server/upstream/fred.ts', UPSTREAM_HTTP],
   BIS: ['src/app/api/bis/route.ts', 'src/app/api/_lib/bisClient.ts'],
-  OECD: ['src/app/api/oecd/route.ts'],
+  OECD: ['src/server/upstream/oecd.ts', UPSTREAM_HTTP],
+  UNHCR: ['src/app/services/unhcr.ts'],
   EIA: ['src/app/api/eia/route.ts'],
   Frankfurter: ['src/app/api/frankfurter/route.ts'],
   Eurostat: ['src/app/api/eurostat/route.ts'],
@@ -29,7 +31,7 @@ const PROVIDER_FETCHERS: Partial<Record<DataProvider, string[]>> = {
   UNESCO: ['src/app/api/unesco/route.ts'],
 };
 
-const OUTBOUND_CALL = /(axios\s*\.\s*(get|post|request)\s*\(|await\s+fetch\s*\()/;
+const OUTBOUND_CALL = /(axios\s*\.\s*(get|post|request)\s*(<[^(]*>)?\s*\(|await\s+fetch\s*\()/;
 
 function makesOutboundCall(relPath: string): boolean {
   const full = resolve(process.cwd(), relPath);

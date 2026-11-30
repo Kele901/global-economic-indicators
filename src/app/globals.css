@@ -18,6 +18,10 @@ body {
   min-height: 100vh;
 }
 
+.learn-banner-dismissed .learn-banner {
+  display: none;
+}
+
 /* Mobile-specific improvements */
 @media (max-width: 768px) {
   /* Improve touch targets */

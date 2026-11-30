@@ -30,7 +30,7 @@ export default function TradeNetworksGuide() {
         <h1 className="text-3xl sm:text-4xl font-bold mb-4">Trade Networks &amp; Supply Chains</h1>
         <GuideByline slug="trade-networks" isDarkMode={isDarkMode} />
         <p className={`text-sm mb-8 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-          How international trade connects economies, what trade balances reveal, why supply chain concentration matters, and how to read trade network visualizations.
+          How international trade connects economies, what trade balances reveal, why supply chain concentration matters, and how to read trade network visualisations.
         </p>
 
         <div className="space-y-8">
@@ -83,14 +83,14 @@ export default function TradeNetworksGuide() {
               <li><strong>Chokepoint risks:</strong> Global trade routes pass through narrow straits (Malacca, Suez, Hormuz) where disruptions can affect the entire system. The 2021 Suez Canal blockage by the Ever Given disrupted global trade for weeks.</li>
             </ul>
             <p className="mt-4 mb-4 text-base leading-relaxed">
-              Our <a href="/trade-network" className="text-blue-600 dark:text-blue-400 hover:underline">Trade Network Visualization</a> includes
+              Our <a href="/trade-network" className="text-blue-600 dark:text-blue-400 hover:underline">Trade Network Visualisation</a> includes
               a concentration chart showing which countries have the most concentrated trade partnerships
               and identifying their dominant partner.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold mb-4">Reading Trade Visualizations</h2>
+            <h2 className="text-2xl font-semibold mb-4">Reading Trade Visualisations</h2>
             <p className="mb-4 text-base leading-relaxed">
               On our Trade Network page, selecting a country reveals several views:
             </p>
@@ -124,7 +124,7 @@ export default function TradeNetworksGuide() {
           <section className={`mt-8 p-6 rounded-lg ${isDarkMode ? 'bg-blue-900/20 border border-blue-700' : 'bg-blue-50 border border-blue-200'}`}>
             <h2 className="text-xl font-semibold mb-3">Explore More</h2>
             <ul className="space-y-2">
-              <li><a href="/trade-network" className="text-blue-600 dark:text-blue-400 hover:underline">Trade Network Visualization</a> &mdash; Interactive bilateral trade explorer</li>
+              <li><a href="/trade-network" className="text-blue-600 dark:text-blue-400 hover:underline">Trade Network Visualisation</a> &mdash; Interactive bilateral trade explorer</li>
               <li><a href="/guides/development-inequality" className="text-blue-600 dark:text-blue-400 hover:underline">Human Development &amp; Inequality</a> &mdash; How trade connects to development outcomes</li>
               <li><a href="/guides/scenario-analysis" className="text-blue-600 dark:text-blue-400 hover:underline">Scenario Analysis &amp; Correlations</a> &mdash; Simulate trade shock impacts</li>
             </ul>

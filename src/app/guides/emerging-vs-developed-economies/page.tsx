@@ -56,7 +56,7 @@ export default function EmergingDevelopedGuide() {
                 { name: 'Currency Risk', desc: 'Emerging market currencies are more volatile and prone to sudden depreciation during global risk-off episodes. Many emerging markets borrow in US dollars, creating additional vulnerability when their currency weakens.' },
                 { name: 'Data Quality', desc: 'Developed economies have comprehensive, timely, and reliable statistical agencies. Emerging market data can be less frequent, subject to larger revisions, and sometimes politically influenced. Data gaps are more common.' },
                 { name: 'Institutional Depth', desc: 'Rule of law, property rights, regulatory transparency, and central bank independence tend to be stronger in developed economies. These institutional factors affect everything from investor confidence to inflation management.' },
-                { name: 'Demographics', desc: 'Many emerging markets have younger, growing populations that provide a workforce dividend. Most developed economies face aging populations and shrinking workforces, which constrain long-term growth.' }
+                { name: 'Demographics', desc: 'Many emerging markets have younger, growing populations that provide a workforce dividend. Most developed economies face ageing populations and shrinking workforces, which constrain long-term growth.' }
               ].map(item => (
                 <div key={item.name} className={`p-4 rounded-lg ${isDarkMode ? 'bg-gray-800' : 'bg-gray-100'}`}>
                   <h3 className="font-semibold mb-1">{item.name}</h3>
@@ -70,7 +70,7 @@ export default function EmergingDevelopedGuide() {
             <h2 className="text-2xl font-semibold mb-4">The Middle-Income Trap</h2>
             <p className="mb-4 text-base leading-relaxed">
               Many countries grow rapidly at low income levels by adopting existing technology
-              and moving labor from agriculture to manufacturing, but then stall at middle-income
+              and moving labour from agriculture to manufacturing, but then stall at middle-income
               levels. This &ldquo;middle-income trap&rdquo; affects countries that become too
               expensive for low-cost manufacturing but have not yet developed the innovation
               capacity to compete with advanced economies. Brazil, Mexico, and South Africa

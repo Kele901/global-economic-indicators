@@ -105,7 +105,7 @@ export const AUTO_COMPANIES: TechCompany[] = [
     contributions: ['CATL LFP technology for the Michigan battery plant.', 'Mobileye REM mapping for BlueCruise.'],
     keyProducts: ['F-Series', 'Ford Pro', 'Mustang Mach-E', 'BlueCruise'],
     role: 'US volume brand tying Chinese battery IP to Mobileye ADAS.',
-    sources: [{ label: 'Ford media center', url: 'https://media.ford.com/' }],
+    sources: [{ label: 'Ford media centre', url: 'https://media.ford.com/' }],
   },
   {
     id: 'stellantis', name: 'Stellantis', category: 'autos', hqCountry: 'Netherlands', hqCity: 'Hoofddorp', tier: 'brief',

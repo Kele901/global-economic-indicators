@@ -24,7 +24,7 @@ const EconomicGravityMap = dynamic(
   }
 );
 
-// Historical economic centers of gravity (approximate coordinates and data)
+// Historical economic centres of gravity (approximate coordinates and data)
 // Sources: Maddison Project Database, Angus Maddison's "The World Economy: A Millennial Perspective",
 // Cambridge Economic History series, Wikipedia economic history articles
 const historicalData: HistoricalPoint[] = [
@@ -34,7 +34,7 @@ const historicalData: HistoricalPoint[] = [
     center: 'Mesopotamia', 
     lat: 33.2232, 
     lon: 43.6793, 
-    description: 'Mesopotamia and the Nile Valley formed the twin engines of the ancient economy. Sumerian and Akkadian city-states developed the world\'s first surplus-based economies, enabling specialization in crafts, administration, and long-distance trade across the Fertile Crescent.',
+    description: 'Mesopotamia and the Nile Valley formed the twin engines of the ancient economy. Sumerian and Akkadian city-states developed the world\'s first surplus-based economies, enabling specialisation in crafts, administration, and long-distance trade across the Fertile Crescent.',
     details: {
       mainCities: 'Ur, Babylon, Nineveh, Memphis (Egypt), Mohenjo-daro (Indus)',
       keyTrade: 'Barley, wool textiles, copper, tin, lapis lazuli, timber from Lebanon',
@@ -70,7 +70,7 @@ const historicalData: HistoricalPoint[] = [
     center: 'Persia / Multipolarity', 
     lat: 32.6546, 
     lon: 51.6680, 
-    description: 'The Achaemenid Persian Empire unified the largest contiguous economic zone yet seen, from Egypt to the Indus. Greek city-states pioneered coinage and market economies. India\'s Mahajanapadas developed sophisticated urban trade centers along the Ganges plain.',
+    description: 'The Achaemenid Persian Empire unified the largest contiguous economic zone yet seen, from Egypt to the Indus. Greek city-states pioneered coinage and market economies. India\'s Mahajanapadas developed sophisticated urban trade centres along the Ganges plain.',
     details: {
       mainCities: 'Persepolis, Susa, Athens, Sparta, Varanasi, Pataliputra',
       keyTrade: 'Spices, precious metals, textiles, lapis lazuli, incense, grain tribute, Athenian silver',
@@ -80,7 +80,7 @@ const historicalData: HistoricalPoint[] = [
     population: '~100 million globally (Maddison)',
     estimatedGDP: '~$14.3B (1990 Int$)',
     keyFigures: 'Darius I, Croesus of Lydia, Pericles, Bimbisara of Magadha',
-    historicalContext: 'Darius I introduced the gold daric and silver siglos as imperial currency, established standardized weights and measures, and built infrastructure connecting three continents. Athens funded its golden age through silver mining revenues and the Delian League tribute.'
+    historicalContext: 'Darius I introduced the gold daric and silver siglos as imperial currency, established standardised weights and measures, and built infrastructure connecting three continents. Athens funded its golden age through silver mining revenues and the Delian League tribute.'
   },
   { 
     year: -200, 
@@ -88,12 +88,12 @@ const historicalData: HistoricalPoint[] = [
     center: 'Multipolarity', 
     lat: 35.0, 
     lon: 55.0, 
-    description: 'Three great empires divided global economic output: the Maurya Empire in India, the Qin/Han Dynasty in China, and the Roman Republic in the Mediterranean. Each developed sophisticated fiscal systems, road networks, and standardized currencies spanning vast territories.',
+    description: 'Three great empires divided global economic output: the Maurya Empire in India, the Qin/Han Dynasty in China, and the Roman Republic in the Mediterranean. Each developed sophisticated fiscal systems, road networks, and standardised currencies spanning vast territories.',
     details: {
       mainCities: 'Pataliputra (Maurya capital, pop. ~300K), Rome, Chang\'an, Alexandria, Carthage',
       keyTrade: 'Indian spices and cotton, Chinese silk, Roman glassware, Egyptian grain, Nabataean incense',
       innovations: 'Mauryan state economics (Arthashastra), Qin standardization of currency/weights/script, Roman concrete, Archimedean machines',
-      economicSystem: 'Mauryan centralized bureaucratic economy, Han state monopolies (salt/iron), Roman Republican tax farming (publicani)'
+      economicSystem: 'Mauryan centralised bureaucratic economy, Han state monopolies (salt/iron), Roman Republican tax farming (publicani)'
     },
     population: '~150-200 million globally',
     estimatedGDP: '~$20B (1990 Int$)',
@@ -106,7 +106,7 @@ const historicalData: HistoricalPoint[] = [
     center: 'Rome / Han China', 
     lat: 41.9028, 
     lon: 12.4964, 
-    description: 'The Roman Empire and Han Dynasty together controlled over 60% of global GDP. Rome\'s Mediterranean economy reached peak integration with standardized currency, banking, insurance, and a legal framework for commerce. The Silk Road connected both empires across 6,400 km.',
+    description: 'The Roman Empire and Han Dynasty together controlled over 60% of global GDP. Rome\'s Mediterranean economy reached peak integration with standardised currency, banking, insurance, and a legal framework for commerce. The Silk Road connected both empires across 6,400 km.',
     details: {
       mainCities: 'Rome (pop. ~1 million), Alexandria, Antioch, Chang\'an (pop. ~500K), Luoyang',
       keyTrade: 'Roman wine and glassware east; Chinese silk and spices west; Indian pepper, Egyptian grain, Spanish silver',
@@ -129,7 +129,7 @@ const historicalData: HistoricalPoint[] = [
       mainCities: 'Constantinople (pop. ~500K), Ctesiphon (Sassanid), Kanchipuram (Gupta India), Nanjing (Southern Dynasties)',
       keyTrade: 'Byzantine silk, Sassanid metalwork, Indian cotton and spices, Chinese porcelain, African gold and ivory',
       innovations: 'Greek fire, Justinian\'s Corpus Juris Civilis (legal codex), Indian numeral system (including zero), Chinese printing (woodblock)',
-      economicSystem: 'Byzantine state-controlled guilds and monopolies, Sassanid landlord-based taxation, Gupta decentralized merchant economy'
+      economicSystem: 'Byzantine state-controlled guilds and monopolies, Sassanid landlord-based taxation, Gupta decentralised merchant economy'
     },
     population: '~210 million globally',
     estimatedGDP: '~$22B (1990 Int$)',
@@ -178,7 +178,7 @@ const historicalData: HistoricalPoint[] = [
     center: 'Mongol Eurasia', 
     lat: 47.9077, 
     lon: 106.9172, 
-    description: 'The Mongol Empire created the largest contiguous land empire in history, unifying trade routes from Korea to Hungary under the Pax Mongolica. Merchant caravans traveled safely across Eurasia, dramatically reducing transaction costs. Simultaneously, Italian city-states dominated Mediterranean finance.',
+    description: 'The Mongol Empire created the largest contiguous land empire in history, unifying trade routes from Korea to Hungary under the Pax Mongolica. Merchant caravans travelled safely across Eurasia, dramatically reducing transaction costs. Simultaneously, Italian city-states dominated Mediterranean finance.',
     details: {
       mainCities: 'Karakorum, Beijing (Khanbaliq), Venice, Florence, Hangzhou (Southern Song, pop. ~1.5M), Timbuktu',
       keyTrade: 'Silk, porcelain, spices, horses, precious metals, slaves; Italian banking services; Malian gold',
@@ -224,7 +224,7 @@ const historicalData: HistoricalPoint[] = [
     population: '~603 million globally (Maddison)',
     estimatedGDP: '~$131B (1990 Int$)',
     keyFigures: 'William III of England, Aurangzeb (Mughal), Kangxi Emperor (Qing), Isaac Newton (Master of the Mint)',
-    historicalContext: 'India and China still produced ~47% of global GDP in 1700, but the Great Divergence was beginning. European institutions\u2014property rights, capital markets, scientific societies\u2014were creating compound advantages that would accelerate with industrialization.'
+    historicalContext: 'India and China still produced ~47% of global GDP in 1700, but the Great Divergence was beginning. European institutions\u2014property rights, capital markets, scientific societies\u2014were creating compound advantages that would accelerate with industrialisation.'
   },
   { 
     year: 1800, 
@@ -255,7 +255,7 @@ const historicalData: HistoricalPoint[] = [
       mainCities: 'New York, London, Berlin, Paris, Chicago, Tokyo, Calcutta, Buenos Aires',
       keyTrade: 'Steel, oil, rubber, grain, machinery, financial services, colonial raw materials (diamonds, rubber, palm oil)',
       innovations: 'Electricity grid, internal combustion engine, telephone, radio, assembly line precursors, refrigeration, Bessemer steel process',
-      economicSystem: 'Gold standard, corporate capitalism (trusts and cartels), European colonial extraction economies, Japanese Meiji industrial modernization'
+      economicSystem: 'Gold standard, corporate capitalism (trusts and cartels), European colonial extraction economies, Japanese Meiji industrial modernisation'
     },
     population: '~1.56 billion globally (Maddison)',
     estimatedGDP: '~$725B (1990 Int$)',
@@ -286,12 +286,12 @@ const historicalData: HistoricalPoint[] = [
     center: 'North Atlantic', 
     lat: 42.3601, 
     lon: -71.0589, 
-    description: 'The US-led "Washington Consensus" promoted free markets and globalization. The dot-com boom signaled technology\'s growing economic role. China\'s accession to the WTO (2001) marked the beginning of its integration into global supply chains, while the EU introduced the euro.',
+    description: 'The US-led "Washington Consensus" promoted free markets and globalisation. The dot-com boom signalled technology\'s growing economic role. China\'s accession to the WTO (2001) marked the beginning of its integration into global supply chains, while the EU introduced the euro.',
     details: {
       mainCities: 'New York, London, Tokyo, Frankfurt, Shanghai (emerging), Silicon Valley',
       keyTrade: 'Financial services, software, semiconductors, pharmaceuticals, oil, Chinese manufactured exports beginning',
-      innovations: 'World Wide Web (commercialized 1990s), mobile telecommunications, GPS, fiber optics, genome sequencing',
-      economicSystem: 'Neoliberal globalization, EU single market with euro, Chinese "socialist market economy", WTO multilateral trade framework'
+      innovations: 'World Wide Web (commercialised 1990s), mobile telecommunications, GPS, fibre optics, genome sequencing',
+      economicSystem: 'Neoliberal globalisation, EU single market with euro, Chinese "socialist market economy", WTO multilateral trade framework'
     },
     population: '~6.1 billion globally',
     estimatedGDP: '~$36.5T (1990 Int$, Maddison)',
@@ -304,7 +304,7 @@ const historicalData: HistoricalPoint[] = [
     center: 'East/Southeast Asia', 
     lat: 34.3416, 
     lon: 108.9398, 
-    description: 'The global economic center of gravity has shifted decisively eastward for the first time since 1800. China is now the world\'s largest economy in PPP terms. Asia-Pacific accounts for ~43% of global GDP, surpassing any single region. Digital economies and green energy are reshaping comparative advantage.',
+    description: 'The global economic centre of gravity has shifted decisively eastward for the first time since 1800. China is now the world\'s largest economy in PPP terms. Asia-Pacific accounts for ~43% of global GDP, surpassing any single region. Digital economies and green energy are reshaping comparative advantage.',
     details: {
       mainCities: 'Shanghai, Beijing, Tokyo, New York, London, Mumbai, Singapore, Seoul, Jakarta',
       keyTrade: 'Semiconductors, EVs, LNG, rare earth minerals, cloud services, AI chips, pharmaceutical APIs, lithium-ion batteries',
@@ -398,9 +398,9 @@ const EconomicGravityPage = () => {
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-bold mb-2">Economic Center of Gravity Through History</h1>
+          <h1 className="text-2xl font-bold mb-2">Economic Centre of Gravity Through History</h1>
           <p className={`${themeColors.textSecondary} max-w-xl`}>
-            Tracking the shift of global economic power from ancient civilizations to modern times. Explore how economic dominance has moved across continents and empires throughout human history.
+            Tracking the shift of global economic power from ancient civilisations to modern times. Explore how economic dominance has moved across continents and empires throughout human history.
           </p>
         </div>
         <ThemeToggle isDarkMode={isDarkMode} />
@@ -408,13 +408,13 @@ const EconomicGravityPage = () => {
 
       {/* Static intro content - always visible for SEO */}
       <div className={`rounded-lg p-4 sm:p-6 mb-8 ${isDarkMode ? 'bg-gray-800' : 'bg-blue-50'}`}>
-        <h2 className="text-lg sm:text-xl font-semibold mb-3">The Economic Center of Gravity</h2>
+        <h2 className="text-lg sm:text-xl font-semibold mb-3">The Economic Centre of Gravity</h2>
         <p className={`text-sm sm:text-base mb-3 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-          The economic center of gravity is a geographic point representing the weighted average
+          The economic centre of gravity is a geographic point representing the weighted average
           location of global economic activity. Over the past two millennia, this point has shifted
           dramatically &mdash; from ancient civilizations in Mesopotamia and China, through European
           colonial dominance, to the Atlantic-centered post-war economy, and now eastward as Asia
-          reasserts its economic weight. This visualization tracks that journey using GDP shares,
+          reasserts its economic weight. This visualisation tracks that journey using GDP shares,
           population data, and trade volumes to show how global economic power has migrated across
           continents and empires.
         </p>
@@ -424,8 +424,8 @@ const EconomicGravityPage = () => {
         </p>
       </div>
 
-      {/* World Map Visualization - NEW RESPONSIVE MAP */}
-      <div id={slugify('Global Economic Center of Gravity')} className={`mb-12 p-4 sm:p-6 rounded-2xl relative ${
+      {/* World Map Visualisation - NEW RESPONSIVE MAP */}
+      <div id={slugify('Global Economic Centre of Gravity')} className={`mb-12 p-4 sm:p-6 rounded-2xl relative ${
         isDarkMode 
           ? 'bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700' 
           : 'bg-gradient-to-br from-white via-gray-50 to-white border border-gray-100'
@@ -433,17 +433,17 @@ const EconomicGravityPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
           <h2 className={`text-xl sm:text-2xl font-bold flex items-center ${themeColors.text}`}>
             <span className={`inline-block w-2 h-2 rounded-full mr-3 bg-blue-500`} />
-            Global Economic Center of Gravity
+            Global Economic Centre of Gravity
           </h2>
           <div className="flex items-center gap-2 flex-wrap shrink-0">
-            {/* Info Panel for Economic Center of Gravity */}
+            {/* Info Panel for Economic Centre of Gravity */}
             <InfoPanel
               metric={economicMetrics.economicCenterOfGravity}
               isDarkMode={isDarkMode}
               position="top-right"
               size="small"
             />
-            <SocialShareMenu title="Global Economic Center of Gravity" isDarkMode={isDarkMode} />
+            <SocialShareMenu title="Global Economic Centre of Gravity" isDarkMode={isDarkMode} />
           </div>
         </div>
         
@@ -460,7 +460,7 @@ const EconomicGravityPage = () => {
         </div>
       </div>
 
-      {/* Timeline Visualization */}
+      {/* Timeline Visualisation */}
       <div id={slugify(timelineShareTitle)} className={`p-4 sm:p-8 rounded-2xl mb-12 relative ${themeColors.cardBg} border ${themeColors.border} shadow-lg ${themeColors.shadow} backdrop-blur-sm`}>
         <div className="flex items-start justify-between gap-2 flex-wrap mb-4 sm:mb-6">
           <h2 className={`text-xl sm:text-2xl font-bold flex items-center ${themeColors.text}`}>
@@ -475,7 +475,7 @@ const EconomicGravityPage = () => {
         <p className={`text-sm mb-4 ${themeColors.textSecondary} max-w-2xl`}>
           Track the shifting balance of global economic power across continents and time periods. 
           The chart shows the relative share of global GDP by region, revealing how economic 
-          dominance has moved from ancient civilizations to modern economic powerhouses.
+          dominance has moved from ancient civilisations to modern economic powerhouses.
         </p>
 
         {/* Chart type tabs */}
@@ -692,7 +692,7 @@ const EconomicGravityPage = () => {
               <h4 className={`font-semibold text-sm ${themeColors.text}`}>Ancient Dominance</h4>
             </div>
             <p className={`text-xs ${themeColors.textSecondary}`}>
-              Asia held 68-76% of global GDP from 2000 BCE to 1 CE. Mesopotamian, Indian, and Chinese civilizations drove output through irrigated agriculture, bronze/iron metallurgy, and Silk Road trade.
+              Asia held 68-76% of global GDP from 2000 BCE to 1 CE. Mesopotamian, Indian, and Chinese civilisations drove output through irrigated agriculture, bronze/iron metallurgy, and Silk Road trade.
             </p>
             <div className="mt-2 text-xs text-orange-500 font-medium">
               Asia peak: ~76% of global GDP (1 CE)
@@ -785,7 +785,7 @@ const EconomicGravityPage = () => {
             <div className="text-center">
               <div className={`font-bold ${isDarkMode ? 'text-blue-400' : 'text-blue-600'}`}>1800 CE</div>
               <div className={themeColors.textSecondary}>Europe: 28%</div>
-              <div className={`text-[10px] ${themeColors.textTertiary}`}>Industrialization</div>
+              <div className={`text-[10px] ${themeColors.textTertiary}`}>Industrialisation</div>
             </div>
             <div className="text-center">
               <div className={`font-bold ${isDarkMode ? 'text-blue-400' : 'text-blue-600'}`}>1900 CE</div>
@@ -865,17 +865,17 @@ const EconomicGravityPage = () => {
           {[
             {
               title: 'Ancient Period (3000 BCE - 500 BCE)',
-              content: 'The earliest economies emerged in river valleys where irrigation-based agriculture generated the food surpluses necessary for specialization, urbanization, and trade. Mesopotamian temple complexes functioned as the world\'s first banks, accepting deposits of grain and silver, issuing loans at 20-33% annual interest, and maintaining detailed ledgers in cuneiform. Egypt\'s command economy mobilized enormous labor forces for monumental construction, while the Indus Valley civilization (Harappa, Mohenjo-daro) developed standardized weights and measures for commerce across a territory of 1.25 million km\u00B2. The Late Bronze Age Collapse (c. 1200 BCE) destroyed palace economies from Mycenae to Ugarit, but the ensuing power vacuum enabled Phoenician maritime trade to flourish. By 600 BCE, the Lydians had invented electrum coinage, transforming commerce by creating portable, standardized stores of value.',
+              content: 'The earliest economies emerged in river valleys where irrigation-based agriculture generated the food surpluses necessary for specialisation, urbanisation, and trade. Mesopotamian temple complexes functioned as the world\'s first banks, accepting deposits of grain and silver, issuing loans at 20-33% annual interest, and maintaining detailed ledgers in cuneiform. Egypt\'s command economy mobilised enormous labour forces for monumental construction, while the Indus Valley civilisation (Harappa, Mohenjo-daro) developed standardised weights and measures for commerce across a territory of 1.25 million km\u00B2. The Late Bronze Age Collapse (c. 1200 BCE) destroyed palace economies from Mycenae to Ugarit, but the ensuing power vacuum enabled Phoenician maritime trade to flourish. By 600 BCE, the Lydians had invented electrum coinage, transforming commerce by creating portable, standardised stores of value.',
               events: [
                 'c. 3200 BCE: Cuneiform writing develops in Sumer for accounting and trade records',
                 'c. 3100 BCE: Egyptian unification creates the first large-scale command economy',
-                'c. 2600 BCE: Indus Valley civilization establishes standardized weights for trade across 1,000+ settlements',
-                'c. 2500 BCE: Great Pyramid of Giza construction\u2014evidence of sophisticated labor organization and resource logistics',
+                'c. 2600 BCE: Indus Valley civilisation establishes standardised weights for trade across 1,000+ settlements',
+                'c. 2500 BCE: Great Pyramid of Giza construction\u2014evidence of sophisticated labour organisation and resource logistics',
                 'c. 1750 BCE: Code of Hammurabi codifies commercial law (interest rates, merchant liability, wages)',
                 'c. 1600 BCE: Hittite iron-smelting techniques begin spreading, disrupting bronze trade monopolies',
                 'c. 1200 BCE: Late Bronze Age Collapse destroys Mycenaean and Hittite palace economies',
                 'c. 1000 BCE: Phoenician trade networks span the entire Mediterranean, founding Carthage (814 BCE)',
-                'c. 600 BCE: Lydian electrum coins (Croesus) create the first standardized coinage system',
+                'c. 600 BCE: Lydian electrum coins (Croesus) create the first standardised coinage system',
                 'c. 500 BCE: Darius I issues gold daric and silver siglos, builds Royal Road (2,700 km)'
               ],
               sources: 'Maddison (2007), Cambridge Ancient History Vol. III, Van De Mieroop "The Ancient Mesopotamian City" (1999)'
@@ -899,7 +899,7 @@ const EconomicGravityPage = () => {
             },
             {
               title: 'Early Medieval Period (500 - 1000 CE)',
-              content: 'The fall of Rome fragmented Western Europe into subsistence economies, but three great civilizations maintained advanced commerce. The Byzantine Empire preserved Roman commercial law and its gold solidus served as the international reserve currency for over 700 years, accepted from Scandinavia to Sri Lanka. The Abbasid Caliphate (est. 750 CE) transformed Baghdad into the world\'s largest city and greatest commercial hub, where Muslim merchants developed the cheque (sakk), letter of credit (hawala), and partnership contract (mudaraba)\u2014financial instruments that would later influence Italian banking. Tang Dynasty China (618-907 CE) operated the Grand Canal, the world\'s longest artificial waterway, enabling grain transport that sustained a population of ~50 million. Viking Age Scandinavians connected Baltic silver with Islamic silver dirhams along Volga trade routes, while Charlemagne\'s Carolingian reforms standardized weights and established market regulations across Western Europe.',
+              content: 'The fall of Rome fragmented Western Europe into subsistence economies, but three great civilisations maintained advanced commerce. The Byzantine Empire preserved Roman commercial law and its gold solidus served as the international reserve currency for over 700 years, accepted from Scandinavia to Sri Lanka. The Abbasid Caliphate (est. 750 CE) transformed Baghdad into the world\'s largest city and greatest commercial hub, where Muslim merchants developed the cheque (sakk), letter of credit (hawala), and partnership contract (mudaraba)\u2014financial instruments that would later influence Italian banking. Tang Dynasty China (618-907 CE) operated the Grand Canal, the world\'s longest artificial waterway, enabling grain transport that sustained a population of ~50 million. Viking Age Scandinavians connected Baltic silver with Islamic silver dirhams along Volga trade routes, while Charlemagne\'s Carolingian reforms standardized weights and established market regulations across Western Europe.',
               events: [
                 '527-565 CE: Justinian\'s Corpus Juris Civilis codifies Roman commercial law for posterity',
                 'c. 600 CE: Byzantine gold solidus (nomisma) functions as international reserve currency',
@@ -915,7 +915,7 @@ const EconomicGravityPage = () => {
             },
             {
               title: 'High Medieval & Pre-Modern (1000 - 1500 CE)',
-              content: 'Song Dynasty China experienced an economic revolution: iron output reached 125,000 tonnes annually (not matched in Europe until 1700), paper money (jiaozi) circulated widely, and urbanization reached 20%\u2014the highest in the pre-modern world. The Mongol Empire (1206-1368) unified Eurasian trade under the Pax Mongolica, enabling caravans to travel safely from Korea to Hungary and reducing transaction costs dramatically. In Europe, Italian city-states pioneered modern finance: Florentine banking houses like the Medici managed papal finances across borders, Venice\'s Rialto became the first true commodity exchange, and Fibonacci\'s Liber Abaci (1202) introduced Hindu-Arabic numerals to European commerce. The Hanseatic League dominated Northern European trade with ~200 member cities. In West Africa, the Mali Empire\'s gold production (2/3 of the Old World\'s supply) made Mansa Musa possibly the wealthiest individual in history. The Black Death (1346-1353) killed 30-60% of Europe\'s population, permanently raising real wages for surviving laborers.',
+              content: 'Song Dynasty China experienced an economic revolution: iron output reached 125,000 tonnes annually (not matched in Europe until 1700), paper money (jiaozi) circulated widely, and urbanisation reached 20%\u2014the highest in the pre-modern world. The Mongol Empire (1206-1368) unified Eurasian trade under the Pax Mongolica, enabling caravans to travel safely from Korea to Hungary and reducing transaction costs dramatically. In Europe, Italian city-states pioneered modern finance: Florentine banking houses like the Medici managed papal finances across borders, Venice\'s Rialto became the first true commodity exchange, and Fibonacci\'s Liber Abaci (1202) introduced Hindu-Arabic numerals to European commerce. The Hanseatic League dominated Northern European trade with ~200 member cities. In West Africa, the Mali Empire\'s gold production (2/3 of the Old World\'s supply) made Mansa Musa possibly the wealthiest individual in history. The Black Death (1346-1353) killed 30-60% of Europe\'s population, permanently raising real wages for surviving laborers.',
               events: [
                 'c. 1024 CE: Song China issues jiaozi\u2014world\'s first government-backed paper currency',
                 'c. 1088 CE: Bi Sheng invents movable type printing in Song China',
@@ -945,24 +945,24 @@ const EconomicGravityPage = () => {
                 '1838: First transatlantic steamship crossing; global trade accelerates',
                 '1848: California Gold Rush; Marx and Engels publish Communist Manifesto',
                 '1869: Suez Canal opens, reducing Europe-Asia shipping time by 40%',
-                '1870-1914: First age of globalization\u2014trade/GDP ratios not reached again until 1990s'
+                '1870-1914: First age of globalisation\u2014trade/GDP ratios not reached again until 1990s'
               ],
               sources: 'Pomeranz "The Great Divergence" (2000), Allen "The British Industrial Revolution" (2009), Findlay & O\'Rourke "Power and Plenty" (2007)'
             },
             {
               title: 'Modern Era (1900 CE - Present)',
-              content: 'The 20th century saw economic gravity shift from Europe to America and then begin swinging back toward Asia. World War I destroyed the first globalization era and the gold standard. The Great Depression (1929-1939) demonstrated the catastrophic risks of unregulated capitalism and led to Keynesian economic management. World War II left the US with nearly 50% of global industrial capacity; the Bretton Woods system (1944) established dollar hegemony. Decolonization created dozens of new nations seeking development paths. The Asian Tigers (South Korea, Taiwan, Hong Kong, Singapore) proved that rapid industrialization was possible outside the West. China\'s post-1978 market reforms produced the largest poverty reduction in history\u2014800 million lifted above the poverty line. The 2008 Global Financial Crisis exposed fragilities in deregulated finance, while the COVID-19 pandemic accelerated digitalization and remote work. By 2023, Asia\'s GDP share (43%) exceeded its level in 1700, marking a historic return to the millennial norm.',
+              content: 'The 20th century saw economic gravity shift from Europe to America and then begin swinging back toward Asia. World War I destroyed the first globalisation era and the gold standard. The Great Depression (1929-1939) demonstrated the catastrophic risks of unregulated capitalism and led to Keynesian economic management. World War II left the US with nearly 50% of global industrial capacity; the Bretton Woods system (1944) established dollar hegemony. Decolonization created dozens of new nations seeking development paths. The Asian Tigers (South Korea, Taiwan, Hong Kong, Singapore) proved that rapid industrialisation was possible outside the West. China\'s post-1978 market reforms produced the largest poverty reduction in history\u2014800 million lifted above the poverty line. The 2008 Global Financial Crisis exposed fragilities in deregulated finance, while the COVID-19 pandemic accelerated digitalization and remote work. By 2023, Asia\'s GDP share (43%) exceeded its level in 1700, marking a historic return to the millennial norm.',
               events: [
-                '1913: Federal Reserve established; peak of first globalization era',
+                '1913: Federal Reserve established; peak of first globalisation era',
                 '1914-1918: WWI destroys European economic hegemony and gold standard',
                 '1929: Wall Street Crash triggers Great Depression\u2014global GDP falls 15%',
                 '1944: Bretton Woods Conference establishes IMF, World Bank, and dollar-gold peg',
                 '1947: GATT signed, beginning multilateral tariff reduction; Marshall Plan rebuilds Europe',
-                '1960s-1990s: Asian Tigers achieve 7-10% annual growth through export-oriented industrialization',
+                '1960s-1990s: Asian Tigers achieve 7-10% annual growth through export-oriented industrialisation',
                 '1971: Nixon ends dollar-gold convertibility; Bretton Woods collapses',
                 '1978: Deng Xiaoping launches "Reform and Opening Up"\u2014China\'s GDP grows 40x by 2023',
-                '1991: Soviet Union dissolves; India begins economic liberalization under Narasimha Rao',
-                '1995: WTO established, replacing GATT; internet commercialization begins',
+                '1991: Soviet Union dissolves; India begins economic liberalisation under Narasimha Rao',
+                '1995: WTO established, replacing GATT; internet commercialisation begins',
                 '2001: China joins WTO\u2014becomes "world\'s factory" within a decade',
                 '2008: Global Financial Crisis\u2014$22 trillion in wealth destroyed; leads to quantitative easing',
                 '2020: COVID-19 pandemic accelerates digital economy; global GDP contracts 3.1%',
@@ -1019,7 +1019,7 @@ const EconomicGravityPage = () => {
           Methodology Note
         </h3>
         <p className={`text-sm ${themeColors.textTertiary}`}>
-          This visualization is based on historical economic data and research from various academic sources.
+          This visualisation is based on historical economic data and research from various academic sources.
           GDP shares are approximated for ancient periods where exact data is unavailable.
           Modern period data (1500 CE onwards) is derived from economic historians' estimates and World Bank data.
         </p>

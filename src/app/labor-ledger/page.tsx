@@ -1,6 +1,6 @@
 'use client';
 
-// Labor Ledger — 8 chapters on the global labour market. Mirrors
+// Labour Ledger — 8 chapters on the global labour market. Mirrors
 // the AI/Trade/Migration/Debt/Climate/Defense/Health/Energy Ledger
 // pattern. Live WB (SL.UEM.TOTL.ZS, SL.TLF.CACT.ZS, SL.UEM.1524.ZS)
 // joined with curated ILO wages, OECD/ICTWSS union density, ILOSTAT
@@ -136,11 +136,11 @@ export default function LaborLedgerPage() {
         <Breadcrumbs isDarkMode={isDarkMode} />
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-start sm:justify-between mb-6">
           <div>
-            <div className={`text-[11px] uppercase tracking-[0.2em] mb-2 ${isDarkMode ? 'text-purple-400' : 'text-purple-600'}`}>The Labor Ledger</div>
+            <div className={`text-[11px] uppercase tracking-[0.2em] mb-2 ${isDarkMode ? 'text-purple-400' : 'text-purple-600'}`}>The Labour Ledger</div>
             <h1 className={`text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 ${textPrimary}`}>Wages, Unions, Demographics, AI</h1>
             <p className={`text-base sm:text-lg max-w-3xl ${textSec}`}>
               What people earn, how they organise, whether they even count as
-              "employed", the demographic cliff coming for aging societies, and
+              "employed", the demographic cliff coming for ageing societies, and
               whether AI is coming for their jobs. Live World Bank labour indicators
               joined with curated ILO wages, OECD union density, UN DESA WPP and
               OECD AI-exposure snapshots.
@@ -170,7 +170,7 @@ export default function LaborLedgerPage() {
         </div>
         <PageTakeaways page="labor" isDarkMode={isDarkMode} />
 
-        <div id={slugify('Labor Ledger key figures')} className={`rounded-2xl border p-4 sm:p-6 mb-10 ${heroBg}`}>
+        <div id={slugify('Labour Ledger key figures')} className={`rounded-2xl border p-4 sm:p-6 mb-10 ${heroBg}`}>
           <WageTicker isDarkMode={isDarkMode} />
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
@@ -204,7 +204,7 @@ export default function LaborLedgerPage() {
             <DataDownloadButton
               isDarkMode={isDarkMode}
               filename="labor-ledger-data"
-              shareTitle="Labor Ledger key figures"
+              shareTitle="Labour Ledger key figures"
               label="Data"
               getData={() => {
                 const rows: Record<string, unknown>[] = [];

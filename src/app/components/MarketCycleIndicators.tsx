@@ -212,7 +212,7 @@ export default function MarketCycleIndicators({ isDarkMode }: MarketCycleIndicat
             </AreaChart>
           </ResponsiveContainer>
           <p className={`text-[10px] mt-2 ${isDarkMode ? 'text-gray-600' : 'text-gray-400'}`}>
-            Total US stock market capitalization as a percentage of GDP. Source: Federal Reserve, BEA.
+            Total US stock market capitalisation as a percentage of GDP. Source: Federal Reserve, BEA.
           </p>
         </div>
       )}

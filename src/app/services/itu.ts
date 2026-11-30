@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache } from "./clientCache";
+import { debugLog } from '../lib/log';
 
 /**
  * ITU (International Telecommunication Union) Service
@@ -75,11 +76,11 @@ export async function fetchITUInternetUsers(): Promise<{ [country: string]: ITUD
     const cached = clientCache.get<{ [country: string]: ITUDataPoint[] }>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached ITU internet users data');
+      debugLog('Using cached ITU internet users data');
       return cached;
     }
 
-    console.log('🔬📡 Fetching ITU internet users data...');
+    debugLog('Fetching ITU internet users data...');
     
     const results: { [country: string]: ITUDataPoint[] } = {};
     const countries = Object.keys(ITU_COUNTRY_CODES);
@@ -97,7 +98,7 @@ export async function fetchITUInternetUsers(): Promise<{ [country: string]: ITUD
             year: item.year,
             value: item.value
           }));
-          console.log(`✅ ITU Internet: ${country} - ${response.data.data.length} years`);
+          debugLog(`ITU Internet: ${country} - ${response.data.data.length} years`);
         }
         
         // Small delay to avoid rate limiting
@@ -114,7 +115,7 @@ export async function fetchITUInternetUsers(): Promise<{ [country: string]: ITUD
     
     return results;
   } catch (error: any) {
-    console.error('❌ ITU Internet Users error:', error.message);
+    console.error('ITU Internet Users error:', error.message);
     return {};
   }
 }
@@ -128,11 +129,11 @@ export async function fetchITUMobileSubscriptions(): Promise<{ [country: string]
     const cached = clientCache.get<{ [country: string]: ITUDataPoint[] }>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached ITU mobile subscriptions data');
+      debugLog('Using cached ITU mobile subscriptions data');
       return cached;
     }
 
-    console.log('🔬📡 Fetching ITU mobile subscriptions data...');
+    debugLog('Fetching ITU mobile subscriptions data...');
     
     const results: { [country: string]: ITUDataPoint[] } = {};
     const countries = Object.keys(ITU_COUNTRY_CODES);
@@ -150,7 +151,7 @@ export async function fetchITUMobileSubscriptions(): Promise<{ [country: string]
             year: item.year,
             value: item.value
           }));
-          console.log(`✅ ITU Mobile: ${country} - ${response.data.data.length} years`);
+          debugLog(`ITU Mobile: ${country} - ${response.data.data.length} years`);
         }
         
         await new Promise(resolve => setTimeout(resolve, 50));
@@ -166,7 +167,7 @@ export async function fetchITUMobileSubscriptions(): Promise<{ [country: string]
     
     return results;
   } catch (error: any) {
-    console.error('❌ ITU Mobile Subscriptions error:', error.message);
+    console.error('ITU Mobile Subscriptions error:', error.message);
     return {};
   }
 }
@@ -180,13 +181,13 @@ export async function fetchITUTechnologyData(): Promise<ITUTechData> {
     const cached = clientCache.get<ITUTechData>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached ITU technology data');
+      debugLog('Using cached ITU technology data');
       return cached;
     }
 
-    console.log('🔬📡 ========================================');
-    console.log('🔬📡 ITU: Fetching ICT statistics...');
-    console.log('🔬📡 ========================================');
+    debugLog('========================================');
+    debugLog('ITU: Fetching ICT statistics...');
+    debugLog('========================================');
 
     const [internetUsers, mobileSubscriptions] = await Promise.all([
       fetchITUInternetUsers(),
@@ -202,15 +203,15 @@ export async function fetchITUTechnologyData(): Promise<ITUTechData> {
 
     clientCache.set(cacheKey, results, 1000 * 60 * 60 * 24);
 
-    console.log('🔬📡 ========================================');
-    console.log('🔬📡 ITU Technology Data Summary:');
-    console.log(`   - Internet Users: ${Object.keys(internetUsers).length} countries`);
-    console.log(`   - Mobile Subscriptions: ${Object.keys(mobileSubscriptions).length} countries`);
-    console.log('🔬📡 ========================================');
+    debugLog('========================================');
+    debugLog('ITU Technology Data Summary:');
+    debugLog(`   - Internet Users: ${Object.keys(internetUsers).length} countries`);
+    debugLog(`   - Mobile Subscriptions: ${Object.keys(mobileSubscriptions).length} countries`);
+    debugLog('========================================');
 
     return results;
   } catch (error: any) {
-    console.error('❌ ITU: Error fetching technology data:', error.message);
+    console.error('ITU: Error fetching technology data:', error.message);
     return {
       internetUsers: {},
       mobileSubscriptions: {},
@@ -225,5 +226,5 @@ export function clearITUCache(): void {
   clientCache.delete('itu_tech_data');
   clientCache.delete('itu_internet_users');
   clientCache.delete('itu_mobile_subscriptions');
-  console.log('✅ Cleared ITU cached data');
+  debugLog('Cleared ITU cached data');
 }

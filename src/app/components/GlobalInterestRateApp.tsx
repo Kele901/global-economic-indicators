@@ -1,9 +1,14 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import Link from 'next/link';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, AreaChart, Area, BarChart, Bar, ComposedChart, Brush } from 'recharts';
 import { fetchGlobalData } from '../services/worldbank';
-import type { CountryData } from '../services/worldbank';
+import type { CountryData, GlobalData } from '../services/worldbank';
+import type { AnomalyReading } from '../services/anomalyDetection';
+import { METRIC_GROUPS, type MetricKey } from '../data/dashboardMetrics';
+import { describeSnapshot, type SnapshotMeta } from '../lib/snapshotMeta';
+import { niceTicks } from '../lib/chartTicks';
 import { COUNTRY_FLAGS as countryFlags } from './CountryFlag';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import ThemeToggle from './ThemeToggle';
@@ -21,8 +26,6 @@ import BulkChartDownload from './BulkChartDownload';
 import ChartA11yCaption from './ChartA11yCaption';
 import AnomalyBanner from './AnomalyBanner';
 import MethodologyPopover, { type MethodologyPopoverProps } from './MethodologyPopover';
-import DataStatusIndicator from './DataStatusIndicator';
-import LoadingSpinner from './LoadingSpinner';
 import SocialShareMenu from './SocialShareMenu';
 import { slugify } from '../lib/share';
 
@@ -72,25 +75,19 @@ const CustomTooltip = ({ active, payload, label, isDarkMode }: any) => {
   return null;
 };
 
-const ErrorMessage = ({ message }: { message: string }) => (
-  <div className="flex justify-center items-center h-[300px] sm:h-[400px] text-red-500 text-center px-4">
-    <p className="text-sm sm:text-base">{message}</p>
-  </div>
-);
-
 const InterestRateSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
   <div className={`p-3 sm:p-4 rounded-md mb-4 ${isDarkMode ? 'bg-gray-700 text-white' : 'bg-blue-50 text-gray-800'}`}>
     <h3 className="text-base sm:text-lg font-semibold mb-2">Understanding Interest Rates</h3>
     <div className="space-y-2 sm:space-y-3">
       <p className="text-xs sm:text-sm">
-        Interest rates are crucial economic indicators that influence borrowing costs, investment decisions, and overall economic activity. Our data, sourced from the World Bank, tracks real interest rates from 1960 to present day across major economies.
+        This chart shows each central bank&apos;s policy rate, the rate it sets to steer borrowing costs across the economy, averaged over each calendar year. Rates come from the Bank for International Settlements, with FRED and the OECD covering central banks the BIS does not; euro-area members show the ECB rate from the year they joined the euro.
       </p>
       <div className="bg-white/10 p-2 sm:p-3 rounded">
         <h4 className="font-medium mb-1 text-sm sm:text-base">Key Insights:</h4>
         <ul className="list-disc list-inside text-xs sm:text-sm space-y-1">
-          <li>Real interest rates account for inflation, showing actual borrowing costs</li>
+          <li>These are nominal rates; the real policy rate chart subtracts inflation</li>
           <li>Higher rates typically indicate tighter monetary policy</li>
-          <li>Negative rates suggest accommodative monetary conditions</li>
+          <li>Rates at or below zero signal very loose monetary conditions</li>
           <li>Rates influence currency values and international capital flows</li>
         </ul>
       </div>
@@ -111,7 +108,7 @@ const EmploymentSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
       <div className="bg-white/10 p-2 sm:p-3 rounded">
         <h4 className="font-medium mb-1 text-sm sm:text-base">Employment Indicators:</h4>
         <ul className="list-disc list-inside text-xs sm:text-sm space-y-1">
-          <li>Labor force participation trends</li>
+          <li>Labour force participation trends</li>
           <li>Sectoral employment distribution</li>
           <li>Regional employment variations</li>
           <li>Gender-based employment metrics</li>
@@ -127,7 +124,7 @@ const EmploymentSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
 const UnemploymentSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
   <div className={`p-3 sm:p-4 rounded-md mb-4 ${isDarkMode ? 'bg-gray-700 text-white' : 'bg-blue-50 text-gray-800'}`}>
     <p className="text-xs sm:text-sm">
-      The unemployment rate shows the percentage of the labor force that is actively seeking employment but unable to find work. This metric is a key indicator of labor market health and economic conditions, with lower rates generally indicating a stronger economy. Data shown from 1990 onwards.
+      The unemployment rate shows the percentage of the labour force that is actively seeking employment but unable to find work. This metric is a key indicator of labour market health and economic conditions, with lower rates generally indicating a stronger economy. Data shown from 1990 onwards.
     </p>
   </div>
 );
@@ -135,7 +132,7 @@ const UnemploymentSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
 const DebtSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
   <div className={`p-3 sm:p-4 rounded-md mb-4 ${isDarkMode ? 'bg-gray-700 text-white' : 'bg-blue-50 text-gray-800'}`}>
     <p className="text-xs sm:text-sm">
-      Central government debt shown as a percentage of each country's GDP (Gross Domestic Product). For example, a value of 100% means the government's debt equals one year's GDP. This ratio is a key measure of fiscal sustainability, with lower percentages generally indicating more manageable debt levels relative to the size of the economy. Historical data available from 1989 onwards.
+      General government gross debt (central, state and local government plus social security funds) as a percentage of each country's GDP. A value of 100% means the government's debt equals one year's GDP. This ratio is a key measure of fiscal sustainability, but who holds the debt, in what currency and at what interest rate matter as much as the level. Series come from the IMF World Economic Outlook; the World Bank&apos;s central-government figures are used only for countries the IMF does not cover.
     </p>
   </div>
 );
@@ -170,8 +167,8 @@ const PopulationGrowthSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
   <div className={`p-3 sm:p-4 rounded-md mb-4 ${isDarkMode ? 'bg-gray-700 text-white' : 'bg-blue-50 text-gray-800'}`}>
           <p className="text-xs sm:text-sm">
         Population growth rate shows the annual percentage change in a country&apos;s total population. This metric reflects demographic trends, 
-        labor force availability, and long-term economic potential. Higher growth rates can indicate expanding markets and labor pools, 
-        while lower rates may suggest aging populations and potential labor shortages.
+        labour force availability, and long-term economic potential. Higher growth rates can indicate expanding markets and labour pools, 
+        while lower rates may suggest ageing populations and potential labour shortages.
       </p>
   </div>
 );
@@ -200,7 +197,7 @@ const GovernmentSpendingSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
   <div className={`p-3 sm:p-4 rounded-md mb-4 ${isDarkMode ? 'bg-gray-700 text-white' : 'bg-blue-50 text-gray-800'}`}>
     <p className="text-xs sm:text-sm">
       Government spending represents total public expenditure as a percentage of GDP. This includes infrastructure, 
-      social services, defense, and other public investments. Higher spending can stimulate economic activity 
+      social services, defence, and other public investments. Higher spending can stimulate economic activity 
       but may also indicate fiscal expansion and potential debt concerns.
     </p>
   </div>
@@ -209,8 +206,8 @@ const GovernmentSpendingSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
 const LaborProductivitySummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
   <div className={`p-3 sm:p-4 rounded-md mb-4 ${isDarkMode ? 'bg-gray-700 text-white' : 'bg-blue-50 text-gray-800'}`}>
     <p className="text-xs sm:text-sm">
-      Labor productivity measures economic output per hour worked, indicating efficiency and technological advancement. 
-      Higher productivity suggests better resource utilization, innovation, and competitive advantages. 
+      Labour productivity measures economic output per hour worked, indicating efficiency and technological advancement. 
+      Higher productivity suggests better resource utilisation, innovation, and competitive advantages. 
       This metric is crucial for understanding long-term economic growth potential.
     </p>
   </div>
@@ -245,7 +242,7 @@ const RDSpendingSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
 const EnergyConsumptionSummary = ({ isDarkMode }: { isDarkMode: boolean }) => (
   <div className={`p-3 sm:p-4 rounded-md mb-4 ${isDarkMode ? 'bg-gray-700 text-white' : 'bg-blue-50 text-gray-800'}`}>
     <p className="text-xs sm:text-sm">
-      Energy consumption per capita reflects economic activity levels, industrialization, and living standards. 
+      Energy consumption per capita reflects economic activity levels, industrialisation, and living standards. 
       Higher consumption often indicates more developed economies, though efficiency improvements can reduce 
       this correlation. This metric helps assess economic development and sustainability challenges.
     </p>
@@ -337,7 +334,7 @@ const CountryEconomicSummary = ({
       'FDI': data.fdi.find(d => d.year === year)?.[country] || null,
       'Trade Balance': data.tradeBalance.find(d => d.year === year)?.[country] || null,
       'Govt Spending': data.governmentSpending.find(d => d.year === year)?.[country] || null,
-      'Labor Productivity': data.laborProductivity.find(d => d.year === year)?.[country] || null,
+      'Labour Productivity': data.laborProductivity.find(d => d.year === year)?.[country] || null,
       'Gini Coefficient': data.giniCoefficient.find(d => d.year === year)?.[country] || null,
       'R&D Spending': data.rdSpending.find(d => d.year === year)?.[country] || null,
       'Energy Consumption': data.energyConsumption.find(d => d.year === year)?.[country] || null,
@@ -353,7 +350,7 @@ const CountryEconomicSummary = ({
     d['FDI'] !== null ||
     d['Trade Balance'] !== null ||
     d['Govt Spending'] !== null ||
-    d['Labor Productivity'] !== null ||
+    d['Labour Productivity'] !== null ||
     d['Gini Coefficient'] !== null ||
     d['R&D Spending'] !== null ||
     d['Energy Consumption'] !== null
@@ -459,7 +456,7 @@ const CountryEconomicSummary = ({
     'FDI': '#4ecdc4',
     'Trade Balance': '#45b7d1',
     'Govt Spending': '#96ceb4',
-    'Labor Productivity': '#feca57',
+    'Labour Productivity': '#feca57',
     'Gini Coefficient': '#ff9ff3',
     'R&D Spending': '#54a0ff',
     'Energy Consumption': '#5f27cd'
@@ -535,9 +532,9 @@ const CountryEconomicSummary = ({
           has(metrics.employment) && <p key="emp"><strong>Employment:</strong> {metrics.employment.recent.toFixed(1)}% {getTrendEmoji(metrics.employment.trend)} (Avg: {metrics.employment.avg.toFixed(1)}%)</p>,
           has(metrics.unemployment) && <p key="unemp"><strong>Unemployment:</strong> {metrics.unemployment.recent.toFixed(1)}% {getTrendEmoji(metrics.unemployment.trend)} (Avg: {metrics.unemployment.avg.toFixed(1)}%)</p>,
           has(metrics.youthUnemployment) && <p key="yunemp"><strong>Youth Unemployment:</strong> {metrics.youthUnemployment.recent.toFixed(1)}% {getTrendEmoji(metrics.youthUnemployment.trend)} (Avg: {metrics.youthUnemployment.avg.toFixed(1)}%)</p>,
-          has(metrics.laborForce) && <p key="lf"><strong>Labor Force Participation:</strong> {metrics.laborForce.recent.toFixed(1)}% {getTrendEmoji(metrics.laborForce.trend)} (Avg: {metrics.laborForce.avg.toFixed(1)}%)</p>,
-          has(metrics.femaleLaborForce) && <p key="flf"><strong>Female Labor Force:</strong> {metrics.femaleLaborForce.recent.toFixed(1)}% {getTrendEmoji(metrics.femaleLaborForce.trend)} (Avg: {metrics.femaleLaborForce.avg.toFixed(1)}%)</p>,
-          has(metrics.productivity) && <p key="prod"><strong>Labor Productivity:</strong> {metrics.productivity.recent.toFixed(0)} {getTrendEmoji(metrics.productivity.trend)} (Avg: {metrics.productivity.avg.toFixed(0)})</p>,
+          has(metrics.laborForce) && <p key="lf"><strong>Labour Force Participation:</strong> {metrics.laborForce.recent.toFixed(1)}% {getTrendEmoji(metrics.laborForce.trend)} (Avg: {metrics.laborForce.avg.toFixed(1)}%)</p>,
+          has(metrics.femaleLaborForce) && <p key="flf"><strong>Female Labour Force:</strong> {metrics.femaleLaborForce.recent.toFixed(1)}% {getTrendEmoji(metrics.femaleLaborForce.trend)} (Avg: {metrics.femaleLaborForce.avg.toFixed(1)}%)</p>,
+          has(metrics.productivity) && <p key="prod"><strong>Labour Productivity:</strong> {metrics.productivity.recent.toFixed(0)} {getTrendEmoji(metrics.productivity.trend)} (Avg: {metrics.productivity.avg.toFixed(0)})</p>,
         ].filter(Boolean);
 
         const govItems = [
@@ -581,7 +578,7 @@ const CountryEconomicSummary = ({
           has(metrics.urbanPop) && <p key="urb"><strong>Urbanization:</strong> {metrics.urbanPop.recent.toFixed(1)}% {getTrendEmoji(metrics.urbanPop.trend)} (Avg: {metrics.urbanPop.avg.toFixed(1)}%)</p>,
           has(metrics.poverty) && <p key="pov"><strong>Poverty Rate:</strong> {metrics.poverty.recent.toFixed(1)}% {getTrendEmoji(metrics.poverty.trend)} (Avg: {metrics.poverty.avg.toFixed(1)}%)</p>,
           has(metrics.gini) && <p key="gini"><strong>Income Inequality (Gini):</strong> {metrics.gini.recent.toFixed(3)} {getTrendEmoji(metrics.gini.trend)} (Avg: {metrics.gini.avg.toFixed(3)})</p>,
-          has(metrics.education) && <p key="edu"><strong>Tertiary Education:</strong> {metrics.education.recent.toFixed(1)}% enrollment {getTrendEmoji(metrics.education.trend)} (Avg: {metrics.education.avg.toFixed(1)}%)</p>,
+          has(metrics.education) && <p key="edu"><strong>Tertiary Education:</strong> {metrics.education.recent.toFixed(1)}% enrolment {getTrendEmoji(metrics.education.trend)} (Avg: {metrics.education.avg.toFixed(1)}%)</p>,
           has(metrics.internet) && <p key="net"><strong>Internet Users:</strong> {metrics.internet.recent.toFixed(1)}% of population {getTrendEmoji(metrics.internet.trend)} (Avg: {metrics.internet.avg.toFixed(1)}%)</p>,
           has(metrics.mobile) && <p key="mob"><strong>Mobile Subscriptions:</strong> {metrics.mobile.recent.toFixed(1)} per 100 people {getTrendEmoji(metrics.mobile.trend)} (Avg: {metrics.mobile.avg.toFixed(1)})</p>,
         ].filter(Boolean);
@@ -590,7 +587,7 @@ const CountryEconomicSummary = ({
           has(metrics.rd) && <p key="rd"><strong>R&amp;D Spending:</strong> {metrics.rd.recent.toFixed(2)}% of GDP {getTrendEmoji(metrics.rd.trend)} (Avg: {metrics.rd.avg.toFixed(2)}%)</p>,
           has(metrics.patents) && <p key="pat"><strong>Patent Applications:</strong> {fmt(metrics.patents.recent)} {getTrendEmoji(metrics.patents.trend)} (Avg: {fmt(metrics.patents.avg)})</p>,
           has(metrics.sciPublications) && <p key="sci"><strong>Scientific Publications:</strong> {fmt(metrics.sciPublications.recent)} {getTrendEmoji(metrics.sciPublications.trend)} (Avg: {fmt(metrics.sciPublications.avg)})</p>,
-          has(metrics.energy) && <p key="ener"><strong>Energy Consumption:</strong> {fmt(metrics.energy.recent)} kWh/capita {getTrendEmoji(metrics.energy.trend)} (Avg: {fmt(metrics.energy.avg)} kWh)</p>,
+          has(metrics.energy) && <p key="ener"><strong>Energy Consumption:</strong> {fmt(metrics.energy.recent)} kg oil eq. per person {getTrendEmoji(metrics.energy.trend)} (Avg: {fmt(metrics.energy.avg)})</p>,
           has(metrics.co2) && <p key="co2"><strong>CO2 Emissions:</strong> {metrics.co2.recent.toFixed(1)} tons/capita {getTrendEmoji(metrics.co2.trend)} (Avg: {metrics.co2.avg.toFixed(1)} tons)</p>,
           has(metrics.renewable) && <p key="ren"><strong>Renewable Energy:</strong> {metrics.renewable.recent.toFixed(1)}% of total {getTrendEmoji(metrics.renewable.trend)} (Avg: {metrics.renewable.avg.toFixed(1)}%)</p>,
         ].filter(Boolean);
@@ -615,7 +612,7 @@ const CountryEconomicSummary = ({
         if (has(metrics.tradeOpenness)) overviewParts.push(`with trade openness of ${metrics.tradeOpenness.recent.toFixed(0)}%`);
         if (has(metrics.reserves)) overviewParts.push(`and foreign reserves cover ${metrics.reserves.recent.toFixed(1)} months of imports`);
         if (has(metrics.lifeExpectancy)) overviewParts.push(`Life expectancy is ${metrics.lifeExpectancy.recent.toFixed(0)} years`);
-        if (has(metrics.urbanPop)) overviewParts.push(`${metrics.urbanPop.recent.toFixed(0)}% of the population is urbanized`);
+        if (has(metrics.urbanPop)) overviewParts.push(`${metrics.urbanPop.recent.toFixed(0)}% of the population is urbanised`);
         if (has(metrics.internet)) overviewParts.push(`and ${metrics.internet.recent.toFixed(0)}% have internet access`);
         if (has(metrics.rd)) overviewParts.push(`R&D spending is at ${metrics.rd.recent.toFixed(2)}% of GDP`);
         if (has(metrics.patents)) overviewParts.push(`with ${fmt(metrics.patents.recent)} patent applications`);
@@ -640,7 +637,7 @@ const CountryEconomicSummary = ({
             )}
             {employmentItems.length > 0 && (
               <>
-                <h4 className={`font-semibold text-sm mt-3 mb-1 ${isDarkMode ? 'text-green-300' : 'text-green-700'}`}>Employment &amp; Labor</h4>
+                <h4 className={`font-semibold text-sm mt-3 mb-1 ${isDarkMode ? 'text-green-300' : 'text-green-700'}`}>Employment &amp; Labour</h4>
                 {employmentItems}
               </>
             )}
@@ -695,17 +692,49 @@ const CountryEconomicSummary = ({
   );
 };
 
-const GlobalInterestRateApp = () => {
+export interface GlobalInterestRateAppProps {
+  /** Snapshot series for the charts on this page, read on the server. */
+  initialData: Partial<GlobalData>;
+  /** Charts this page shows, in registry order. */
+  metrics: MetricKey[];
+  /** Namespaces the remembered metric filter so pages don't override each other. */
+  pageKey: string;
+  title: string;
+  intro: string;
+  meta: SnapshotMeta;
+  anomalies?: AnomalyReading[];
+  /** Topic slug of the current page, highlighted in the topic links. */
+  currentTopic?: string;
+}
+
+const GlobalInterestRateApp = ({
+  initialData,
+  metrics,
+  pageKey,
+  title,
+  intro,
+  meta,
+  anomalies = [],
+  currentTopic,
+}: GlobalInterestRateAppProps) => {
   const [selectedPeriod, setSelectedPeriod] = useLocalStorage('selectedPeriod', 'all');
   const [selectedCountries, setSelectedCountries] = useLocalStorage<string[]>('selectedCountries', [...DEFAULT_DASHBOARD_SELECTION]);
   const [maxYAxis, setMaxYAxis] = useLocalStorage('maxYAxis', 20);
   const [isDarkMode] = useLocalStorage('isDarkMode', false);
   const [isGridView, setIsGridView] = useLocalStorage('isGridView', false);
-  const [selectedMetric, setSelectedMetric] = useLocalStorage<'interest' | 'employment' | 'unemployment' | 'debt' | 'inflation' | 'gdp' | 'cpi' | 'population' | 'fdi' | 'trade' | 'spending' | 'productivity' | 'gini' | 'rd' | 'energy' | 'gdpPerCapita' | 'currentAccount' | 'capitalFormation' | 'reserves' | 'exchangeRate' | 'poverty' | 'education' | 'taxRevenue' | 'credit' | 'exports' | 'imports' | 'lifeExpectancy' | 'urbanization' | 'hightech' | 'co2' | 'migration' | 'laborForce' | 'budget' | 'healthcare' | 'eduExpenditure' | 'internet' | 'youthUnemployment' | 'manufacturing' | 'household' | 'renewable' | 'femaleLaborForce' | 'military' | 'marketCap' | 'sciPublications' | 'ictExports' | 'mobile' | 'patents' | 'socialSpending' | 'debtService' | 'services' | 'agriculture' | 'tradeOpen' | 'tariffs' | 'tourism' | 'privateInvest' | 'newBusiness' | 'realPolicy' | 'termSpread' | 'govCorruption' | 'govEffectiveness' | 'govStability' | 'govRegulation' | 'govRuleOfLaw' | 'govVoice' | 'popAge014' | 'popAge1564' | 'popAge65Plus' | 'fertility' | 'dependencyRatio' | 'physicians' | 'hospitalBeds' | 'immunDPT' | 'immunMeasles' | 'under5Mortality' | 'maternalMortality' | 'houseRealPrice' | 'houseNominalPrice' | 'totalRents' | 'oilRents' | 'mineralRents' | 'incomeTop10' | 'incomeBottom40' | 'palma' | 'externalDebt' | 'reer' | 'pm25' | 'all'>('selectedMetric', 'all');
-  
+  const [storedMetric, setSelectedMetric] = useLocalStorage<MetricKey | 'all'>(`selectedMetric:${pageKey}`, 'all');
+
+  const allowedMetrics = useMemo(() => new Set<MetricKey>(metrics), [metrics]);
+  const selectedMetric: MetricKey | 'all' =
+    storedMetric !== 'all' && allowedMetrics.has(storedMetric) ? storedMetric : 'all';
+  const show = (key: MetricKey) => allowedMetrics.has(key) && (selectedMetric === 'all' || selectedMetric === key);
+  const metricGroups = METRIC_GROUPS
+    .map(group => ({ ...group, metrics: group.metrics.filter(metric => allowedMetrics.has(metric.key)) }))
+    .filter(group => group.metrics.length > 0);
+  const hasData = Object.values(initialData).some(series => Array.isArray(series) && series.length > 0);
+
   const [searchTerm, setSearchTerm] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [fullDataLoaded, setFullDataLoaded] = useState(false);
   const [data, setData] = useState<{
     interestRates: CountryData[];
     employmentRates: CountryData[];
@@ -794,7 +823,7 @@ const GlobalInterestRateApp = () => {
     termSpread: CountryData[];
     houseRealPriceIndex: CountryData[];
     houseNominalPriceIndex: CountryData[];
-  }>({
+  }>(() => ({
     interestRates: [],
     employmentRates: [],
     unemploymentRates: [],
@@ -880,36 +909,27 @@ const GlobalInterestRateApp = () => {
     realPolicyRate: [],
     termSpread: [],
     houseRealPriceIndex: [],
-    houseNominalPriceIndex: []
-  });
+    houseNominalPriceIndex: [],
+    ...initialData,
+  }));
   const [selectedCountryForSummary, setSelectedCountryForSummary] = useState<string>('');
 
-  // Data fetching function
-  const loadData = async (forceRefresh: boolean = false) => {
-    try {
-      setLoading(true);
-      setError(null);
-      const result = await fetchGlobalData(forceRefresh);
-      
-      // Debug: Check what countries we have data for
-      console.log('Available countries in interest rates:', 
-        result.interestRates[0] ? Object.keys(result.interestRates[0]).filter(k => k !== 'year') : []
-      );
-      console.log('Selected countries:', selectedCountries);
-      
-      setData(result);
-    } catch (err) {
-      setError('Failed to load data. Please try again later.');
-      console.error('Error loading data:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Initial data load
+  // The page ships only its own charts' series. The country summary spans
+  // every indicator, so the full snapshot is fetched the first time one is shown.
   useEffect(() => {
-    loadData();
-  }, []);
+    if (!selectedCountryForSummary || fullDataLoaded) return;
+    let cancelled = false;
+    fetchGlobalData()
+      .then(result => {
+        if (cancelled) return;
+        setData(prev => ({ ...prev, ...result }));
+        setFullDataLoaded(true);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCountryForSummary, fullDataLoaded]);
 
   // Theme bootstrap and the themeChange broadcast both used to live here.
   // The pre-paint script in layout.tsx now sets the document attributes
@@ -917,7 +937,7 @@ const GlobalInterestRateApp = () => {
   // duplicate copies of that logic are gone.
 
   const filterData = (period: string, data: CountryData[]) => {
-    const referenceYear = 2024; // Set fixed reference year to 2024
+    const referenceYear = data.length > 0 ? data[data.length - 1].year : new Date().getFullYear();
     switch (period) {
       case '20years':
         return data.filter(item => item.year >= referenceYear - 20);
@@ -990,6 +1010,7 @@ const GlobalInterestRateApp = () => {
     methodology?: Omit<MethodologyPopoverProps, 'isDarkMode'>;
   }) => {
     const chartRef = useRef<HTMLDivElement>(null);
+    const yTicks = niceTicks(yDomain);
     const renderChart = () => {
       const filtered = filterData(selectedPeriod, data);
       const commonProps = {
@@ -1029,7 +1050,7 @@ const GlobalInterestRateApp = () => {
               tick={{ fontSize: 10 }}
               width={55}
               tickFormatter={formatYAxisTick}
-              tickCount={6}
+              ticks={yTicks}
             />
             <Tooltip content={<CustomTooltip isDarkMode={isDarkMode} />} />
             <Legend 
@@ -1070,7 +1091,7 @@ const GlobalInterestRateApp = () => {
               tick={{ fontSize: 10 }}
               width={55}
               tickFormatter={formatYAxisTick}
-              tickCount={6}
+              ticks={yTicks}
             />
             <Tooltip content={<CustomTooltip isDarkMode={isDarkMode} />} />
             <Legend 
@@ -1106,7 +1127,7 @@ const GlobalInterestRateApp = () => {
               tick={{ fontSize: 10 }}
               width={55}
               tickFormatter={formatYAxisTick}
-              tickCount={6}
+              ticks={yTicks}
             />
             <Tooltip content={<CustomTooltip isDarkMode={isDarkMode} />} />
             <Legend 
@@ -1121,6 +1142,7 @@ const GlobalInterestRateApp = () => {
                 fill={countryColors[country as keyof typeof countryColors]}
                 fillOpacity={0.1}
                 strokeWidth={2}
+                legendType="none"
               />
             ))}
             {selectedCountries.map(country => (
@@ -1157,7 +1179,7 @@ const GlobalInterestRateApp = () => {
             tick={{ fontSize: 10 }}
             width={55}
             tickFormatter={formatYAxisTick}
-            tickCount={6}
+            ticks={yTicks}
           />
           <Tooltip content={<CustomTooltip isDarkMode={isDarkMode} />} />
           <Legend 
@@ -1214,11 +1236,13 @@ const GlobalInterestRateApp = () => {
          {!isGridView && SummaryComponent && <SummaryComponent isDarkMode={isDarkMode} />}
         {(() => {
           const filtered = filterData(selectedPeriod, data);
-          const last = filtered[filtered.length - 1];
+          const last = [...filtered]
+            .reverse()
+            .find(row => selectedCountries.some(c => typeof row[c] === 'number'));
           if (!last) return null;
           const rows = selectedCountries
             .map(c => ({
-              label: c,
+              label: COUNTRY_DISPLAY_NAMES[c as keyof typeof COUNTRY_DISPLAY_NAMES] ?? c,
               value: typeof last[c] === 'number' ? (last[c] as number) : null,
             }));
           return (
@@ -1238,140 +1262,55 @@ const GlobalInterestRateApp = () => {
     );
   };
 
-  if (loading) {
-    return (
-      <div className="w-full max-w-4xl mx-auto p-4">
-        <h1 className="text-2xl font-bold mb-4">Global Economic Indicators</h1>
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-          Comprehensive economic data for 30+ countries across 50+ indicators
-        </p>
-        
-        {/* Static intro content visible during loading */}
-        <div className="rounded-lg p-4 sm:p-6 mb-6 bg-blue-50 dark:bg-gray-800">
-          <h2 className="text-lg font-semibold mb-3">Explore Global Economic Data</h2>
-          <p className="text-sm mb-4">
-            Our dashboard provides access to key economic indicators including interest rates, GDP growth, 
-            inflation, unemployment, trade balances, and many more metrics. Data is sourced from the 
-            World Bank, IMF, OECD, and Federal Reserve.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div className="p-2 rounded bg-white dark:bg-gray-700">
-              <span className="font-semibold">30+</span> Countries
-            </div>
-            <div className="p-2 rounded bg-white dark:bg-gray-700">
-              <span className="font-semibold">50+</span> Indicators
-            </div>
-            <div className="p-2 rounded bg-white dark:bg-gray-700">
-              <span className="font-semibold">60+</span> Years of Data
-            </div>
-            <div className="p-2 rounded bg-white dark:bg-gray-700">
-              <span className="font-semibold">5</span> Data Sources
-            </div>
-          </div>
-        </div>
-        
-        <LoadingSpinner 
-          message="Loading Economic Indicators"
-          subtitle="Fetching the latest data from World Bank, IMF, OECD, and other trusted sources..."
-        />
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="w-full max-w-4xl mx-auto p-4">
-        <h1 className="text-2xl font-bold mb-4">Global Economic Indicators</h1>
-        <ErrorMessage message={error} />
-      </div>
-    );
-  }
+  const topicLinks = (
+    <nav aria-label="Indicator topics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+      {METRIC_GROUPS.map(group => (
+        <Link
+          key={group.slug}
+          href={`/indicators/${group.slug}`}
+          aria-current={group.slug === currentTopic ? 'page' : undefined}
+          className={`rounded-md border px-3 py-2 text-sm transition-colors ${
+            group.slug === currentTopic
+              ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30'
+              : isDarkMode
+                ? 'border-gray-600 hover:bg-gray-700'
+                : 'border-gray-200 hover:bg-gray-100'
+          }`}
+        >
+          <span className="font-medium">{group.label}</span>
+          <span className="text-gray-600 dark:text-gray-400"> · {group.metrics.length} charts</span>
+        </Link>
+      ))}
+    </nav>
+  );
 
   return (
     <div className="w-full max-w-4xl mx-auto p-3 sm:p-4">
-      <AnomalyBanner isDarkMode={isDarkMode} />
+      <AnomalyBanner isDarkMode={isDarkMode} anomalies={anomalies} />
       <div className="mb-4 sm:mb-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
-          <h1 className="text-lg sm:text-xl md:text-2xl font-bold">Global Economic Indicators</h1>
+          <h1 className="text-lg sm:text-xl md:text-2xl font-bold">{title}</h1>
           <div className="flex items-center space-x-2">
             <BulkChartDownload variant="primary" size="sm" />
             <ThemeToggle isDarkMode={isDarkMode} />
           </div>
         </div>
-        <div className="space-y-2 sm:space-y-3">
-          <p className="text-xs sm:text-sm md:text-base text-gray-500 dark:text-gray-300">
-            Powered by World Bank Economic Data
-          </p>
-          <DataStatusIndicator 
-            isDarkMode={isDarkMode} 
-            onRefresh={() => loadData(true)}
-          />
+        <div className="space-y-2 sm:space-y-3 mb-6">
+          <p className="text-sm sm:text-base text-gray-700 dark:text-gray-200">{intro}</p>
           <p className="text-xs text-gray-500 dark:text-gray-300">
-            Available data ranges: Interest Rates (1960-2024), Employment & Unemployment (1990-2024), Government Debt (1989-2023), 
-            Population Growth (1960-2024), FDI & Trade (1960-2024), Government Spending (1960-2023), Labor Productivity (1990-2024), 
-            Income Inequality (1960-2023), R&D Spending (1996-2023), Energy Consumption (1960-2023), GDP per Capita (1990-2024),
-            Current Account & Reserves (1960-2024), Education & Life Expectancy (1970-2024), Tax Revenue & Credit (1990-2024),
-            CO2 Emissions (1960-2024), Trade Flows & High-tech (1960-2024), Urbanization & Migration (1960-2024)
+            {describeSnapshot(meta)}.{' '}
+            <Link href="/methodology" className="underline hover:no-underline">
+              How the data is collected
+            </Link>
           </p>
         </div>
 
-        {/* Enhanced Introduction Section */}
-        <div className="mb-6 sm:mb-8 space-y-3 sm:space-y-4">
-          <div className={`p-3 sm:p-4 rounded-lg ${isDarkMode ? 'bg-gray-700' : 'bg-blue-50'}`}>
-            <h2 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Comprehensive Economic Analysis Platform</h2>
-            <p className="text-xs sm:text-sm mb-2 sm:mb-3">
-              Welcome to our advanced economic data visualization platform. We provide in-depth analysis of key economic indicators across {COUNTRY_KEYS.length} major economies, leveraging official World Bank data to deliver accurate, timely insights into global economic trends.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
-              <div className="bg-white/10 p-2 sm:p-3 rounded">
-                <h3 className="font-medium mb-1 sm:mb-2 text-sm">Key Features:</h3>
-                <ul className="list-disc list-inside text-xs sm:text-sm space-y-1">
-                  <li>Real-time economic data visualization</li>
-                  <li>Cross-country comparative analysis</li>
-                  <li>Historical trend examination</li>
-                  <li>Multiple indicator correlation</li>
-                </ul>
-              </div>
-              <div className="bg-white/10 p-2 sm:p-3 rounded">
-                <h3 className="font-medium mb-1 sm:mb-2 text-sm">Available Metrics (58 Indicators):</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
-                  <ul className="list-disc list-inside text-xs sm:text-sm space-y-1">
-                    <li>Interest & Inflation Rates</li>
-                    <li>Employment Statistics</li>
-                    <li>GDP Growth & Per Capita</li>
-                    <li>Government Debt & Tax Revenue</li>
-                    <li>Population & Migration</li>
-                    <li>Foreign Direct Investment</li>
-                    <li>Trade Balance & Flows</li>
-                    <li>Government Spending</li>
-                    <li>Labor Productivity</li>
-                    <li>Income Inequality</li>
-                    <li>R&D Investment</li>
-                    <li>Energy & CO2 Emissions</li>
-                  </ul>
-                  <ul className="list-disc list-inside text-xs sm:text-sm space-y-1">
-                    <li>Current Account Balance</li>
-                    <li>Capital Formation</li>
-                    <li>Reserves & Exchange Rates</li>
-                    <li>Poverty Rates</li>
-                    <li>Education Enrollment</li>
-                    <li>Domestic Credit</li>
-                    <li>Export & Import Analysis</li>
-                    <li>Life Expectancy</li>
-                    <li>Urbanization Trends</li>
-                    <li>High-tech Exports</li>
-                    <li>Net Migration Patterns</li>
-                    <li>Consumer Price Index</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <p className="text-xs sm:text-sm italic">
-              Updated regularly with the latest World Bank economic data releases. Most indicators include data through 2024, 
-              while some specialized metrics (Government Debt, Government Spending, Income Inequality, R&D, Energy) are available through 2023.
-            </p>
-          </div>
-        </div>
+        {!currentTopic && (
+          <section className="mb-6 sm:mb-8">
+            <h2 className="text-base sm:text-lg font-semibold mb-2">Browse every indicator by topic</h2>
+            {topicLinks}
+          </section>
+        )}
       </div>
 
       <div className="mb-4 space-y-3 sm:space-y-4">
@@ -1394,117 +1333,14 @@ const GlobalInterestRateApp = () => {
             className={`w-full p-2 sm:p-2.5 rounded-md border text-sm ${isDarkMode ? 'bg-gray-700 text-white border-gray-600' : 'bg-white border-gray-300'}`}
             aria-label="Select economic metric"
           >
-            <option value="all">All Metrics (88 Indicators)</option>
-            <optgroup label="Core Economic Indicators">
-              <option value="interest">Interest Rates</option>
-              <option value="inflation">Inflation Rates</option>
-              <option value="gdp">GDP Growth</option>
-              <option value="gdpPerCapita">GDP per Capita (PPP)</option>
-              <option value="cpi">Consumer Price Index</option>
-              <option value="realPolicy">Real Policy Rate</option>
-              <option value="termSpread">Term Spread (10Y - Policy)</option>
-            </optgroup>
-            <optgroup label="Employment & Labor">
-              <option value="employment">Employment Rates</option>
-              <option value="unemployment">Unemployment Rates</option>
-              <option value="productivity">Labor Productivity</option>
-              <option value="laborForce">Labor Force Participation</option>
-              <option value="youthUnemployment">Youth Unemployment</option>
-              <option value="femaleLaborForce">Female Labor Force Participation</option>
-            </optgroup>
-            <optgroup label="Government & Fiscal">
-              <option value="debt">Government Debt</option>
-              <option value="spending">Government Spending</option>
-              <option value="taxRevenue">Tax Revenue</option>
-              <option value="budget">Budget Balance</option>
-              <option value="healthcare">Healthcare Expenditure</option>
-              <option value="eduExpenditure">Education Expenditure</option>
-              <option value="military">Military Expenditure</option>
-              <option value="debtService">Public Debt Service</option>
-              <option value="socialSpending">Social Spending</option>
-              <option value="externalDebt">External Debt (% GNI)</option>
-            </optgroup>
-            <optgroup label="International Trade & Investment">
-              <option value="fdi">Foreign Direct Investment</option>
-              <option value="trade">Trade Balance</option>
-              <option value="exports">Exports</option>
-              <option value="imports">Imports</option>
-              <option value="currentAccount">Current Account Balance</option>
-              <option value="hightech">High-tech Exports</option>
-              <option value="manufacturing">Manufacturing Value Added</option>
-              <option value="ictExports">ICT Exports</option>
-              <option value="tradeOpen">Trade Openness</option>
-              <option value="tariffs">Tariff Rate</option>
-              <option value="tourism">Tourism Receipts</option>
-            </optgroup>
-            <optgroup label="Financial & Monetary">
-              <option value="credit">Domestic Credit</option>
-              <option value="reserves">Foreign Reserves</option>
-              <option value="exchangeRate">Exchange Rates</option>
-              <option value="capitalFormation">Capital Formation</option>
-              <option value="household">Household Consumption</option>
-              <option value="marketCap">Market Capitalization</option>
-              <option value="privateInvest">Private Investment</option>
-              <option value="reer">Real Effective Exchange Rate</option>
-            </optgroup>
-            <optgroup label="Social & Development">
-              <option value="population">Population Growth</option>
-              <option value="migration">Net Migration</option>
-              <option value="gini">Income Inequality (Gini)</option>
-              <option value="poverty">Poverty Rate</option>
-              <option value="lifeExpectancy">Life Expectancy</option>
-              <option value="education">Tertiary Education</option>
-              <option value="urbanization">Urbanization</option>
-              <option value="internet">Internet Users</option>
-              <option value="mobile">Mobile Subscriptions</option>
-              <option value="incomeTop10">Income Share Top 10%</option>
-              <option value="incomeBottom40">Income Share Bottom 40%</option>
-              <option value="palma">Palma Ratio (Top10 / Bottom40)</option>
-            </optgroup>
-            <optgroup label="Innovation & Environment">
-              <option value="rd">R&D Spending</option>
-              <option value="energy">Energy Consumption</option>
-              <option value="co2">CO2 Emissions</option>
-              <option value="renewable">Renewable Energy</option>
-              <option value="sciPublications">Scientific Publications</option>
-              <option value="patents">Patent Applications</option>
-              <option value="totalRents">Total Resource Rents</option>
-              <option value="oilRents">Oil Rents</option>
-              <option value="mineralRents">Mineral Rents</option>
-              <option value="pm25">PM2.5 Air Pollution</option>
-            </optgroup>
-            <optgroup label="Governance & Institutions">
-              <option value="govCorruption">Control of Corruption</option>
-              <option value="govEffectiveness">Government Effectiveness</option>
-              <option value="govStability">Political Stability</option>
-              <option value="govRegulation">Regulatory Quality</option>
-              <option value="govRuleOfLaw">Rule of Law</option>
-              <option value="govVoice">Voice & Accountability</option>
-            </optgroup>
-            <optgroup label="Demographics">
-              <option value="popAge014">Population 0-14 (%)</option>
-              <option value="popAge1564">Population 15-64 (%)</option>
-              <option value="popAge65Plus">Population 65+ (%)</option>
-              <option value="fertility">Fertility Rate</option>
-              <option value="dependencyRatio">Old-age Dependency Ratio</option>
-            </optgroup>
-            <optgroup label="Health Systems">
-              <option value="physicians">Physicians (per 1,000)</option>
-              <option value="hospitalBeds">Hospital Beds (per 1,000)</option>
-              <option value="immunDPT">DPT Immunization (%)</option>
-              <option value="immunMeasles">Measles Immunization (%)</option>
-              <option value="under5Mortality">Under-5 Mortality</option>
-              <option value="maternalMortality">Maternal Mortality</option>
-            </optgroup>
-            <optgroup label="Housing">
-              <option value="houseRealPrice">Real House Price Index (BIS)</option>
-              <option value="houseNominalPrice">Nominal House Price Index (BIS)</option>
-            </optgroup>
-            <optgroup label="Economic Structure">
-              <option value="services">Services Value Added</option>
-              <option value="agriculture">Agricultural Value Added</option>
-              <option value="newBusiness">New Business Density</option>
-            </optgroup>
+            <option value="all">All {metrics.length} charts on this page</option>
+            {metricGroups.map(group => (
+              <optgroup key={group.slug} label={group.label}>
+                {group.metrics.map(metric => (
+                  <option key={metric.key} value={metric.key}>{metric.label}</option>
+                ))}
+              </optgroup>
+            ))}
           </select>
           <button
             onClick={() => setIsGridView(!isGridView)}
@@ -1534,14 +1370,14 @@ const GlobalInterestRateApp = () => {
           />
         </div>
 
-        {/* Y-Axis Control - Mobile Optimized */}
+        {allowedMetrics.has('interest') && (
         <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 p-3 sm:p-4 rounded-lg border ${
           isDarkMode 
             ? 'bg-gray-800 border-gray-600' 
             : 'bg-gray-50 border-gray-200'
         }`}>
           <label htmlFor="maxYAxis" className={`${isDarkMode ? 'text-gray-100' : 'text-gray-700'} text-sm font-medium whitespace-nowrap`}>
-            Max Y-Axis Value (Interest Rate):
+            Max Y-Axis Value (Policy Rates):
           </label>
           <input
             id="maxYAxis"
@@ -1555,6 +1391,7 @@ const GlobalInterestRateApp = () => {
             }`}
           />
         </div>
+        )}
 
         {/* Country Selection - Improved Mobile Layout */}
         <div className={`rounded-lg p-3 sm:p-4 border ${
@@ -1563,11 +1400,11 @@ const GlobalInterestRateApp = () => {
             : 'bg-gray-50 border-gray-200'
         }`}>
           <div className="flex justify-between items-center mb-3">
-            <h3 className={`text-sm sm:text-base font-medium ${
+            <h2 className={`text-sm sm:text-base font-medium ${
               isDarkMode ? 'text-gray-100' : 'text-gray-700'
             }`}>
               Select Countries to Display:
-            </h3>
+            </h2>
             <button
               onClick={() => setSelectedCountries([...DEFAULT_DASHBOARD_SELECTION])}
               className={`text-xs px-2 py-1 rounded ${
@@ -1588,9 +1425,9 @@ const GlobalInterestRateApp = () => {
               return (
                 <div key={region}>
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className={`text-xs font-semibold uppercase tracking-wide ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                    <h3 className={`text-xs font-semibold uppercase tracking-wide ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                       {region}
-                    </h4>
+                    </h3>
                     <button
                       onClick={() =>
                         setSelectedCountries(prev =>
@@ -1656,25 +1493,25 @@ const GlobalInterestRateApp = () => {
             />
             {/* Middle Ad Placement - only show when data is loaded */}
             <div className="my-8">
-              <AdSense show={!loading && data.interestRates.length > 0} />
+              <AdSense show={hasData} />
             </div>
           </>
         )}
       </div>
 
       <div className={`${isGridView ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8' : 'space-y-12 sm:space-y-16'} mt-8 sm:mt-12`}>
-        {(selectedMetric === 'interest' || selectedMetric === 'all') && (
+        {show('interest') && (
           <Chart
-            title="Interest Rates (%)"
+            title="Central Bank Policy Rates (%)"
             data={data.interestRates}
             yDomain={[0, maxYAxis]}
-            subtitle="Vertical axis shows interest rates as a percentage, where 5 = 5% interest rate"
+            subtitle="Annual average of each central bank's policy rate, where 5 = 5%. Sources: BIS, FRED, OECD."
             summary={InterestRateSummary}
             chartType="line"
           />
         )}
 
-        {(selectedMetric === 'employment' || selectedMetric === 'all') && (
+        {show('employment') && (
           <Chart
             title="Employment Rates (%)"
             data={data.employmentRates}
@@ -1685,29 +1522,29 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'unemployment' || selectedMetric === 'all') && (
+        {show('unemployment') && (
           <Chart
             title="Unemployment Rates (%)"
             data={data.unemploymentRates}
             yDomain={[0, 30]}
-            subtitle="Vertical axis shows percentage of labor force unemployed, where 10 = 10% of labor force is seeking work"
+            subtitle="Vertical axis shows percentage of labour force unemployed, where 10 = 10% of labour force is seeking work"
             summary={UnemploymentSummary}
             chartType="line"
           />
         )}
 
-        {(selectedMetric === 'debt' || selectedMetric === 'all') && (
+        {show('debt') && (
           <Chart
-            title="Central Government Debt (% of GDP)"
+            title="Government Debt (% of GDP)"
             data={data.governmentDebt}
             yDomain={[0, 250]}
-            subtitle="Vertical axis shows debt as a percentage of GDP, where 100 = debt equals one year's GDP"
+            subtitle="General government gross debt (IMF World Economic Outlook) as a percentage of GDP, where 100 = debt equals one year's GDP"
             summary={DebtSummary}
             chartType="area"
           />
         )}
 
-        {(selectedMetric === 'inflation' || selectedMetric === 'all') && (
+        {show('inflation') && (
           <Chart
             title="Inflation Rates (%)"
             data={data.inflationRates}
@@ -1718,7 +1555,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'gdp' || selectedMetric === 'all') && (
+        {show('gdp') && (
           <Chart
             title="GDP Growth (%)"
             data={data.gdpGrowth}
@@ -1729,7 +1566,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'cpi' || selectedMetric === 'all') && (
+        {show('cpi') && (
           <Chart
             title="Consumer Price Index"
             data={data.cpiData}
@@ -1740,7 +1577,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'population' || selectedMetric === 'all') && (
+        {show('population') && (
           <Chart
             title="Population Growth Rate (%)"
             data={data.populationGrowth}
@@ -1751,7 +1588,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'fdi' || selectedMetric === 'all') && (
+        {show('fdi') && (
           <Chart
             title="Foreign Direct Investment (% of GDP)"
             data={data.fdi}
@@ -1762,51 +1599,51 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'trade' || selectedMetric === 'all') && (
+        {show('trade') && (
           <Chart
             title="Trade Balance (% of GDP)"
             data={data.tradeBalance}
-            yDomain={[-15, 15]}
-            subtitle="Trade surplus (positive) or deficit (negative) as a percentage of GDP."
+            yDomain={[-20, 40]}
+            subtitle="Exports minus imports of goods and services as a percentage of GDP: positive is a surplus, negative a deficit."
             summary={TradeBalanceSummary}
             chartType="composed"
           />
         )}
 
-        {(selectedMetric === 'spending' || selectedMetric === 'all') && (
+        {show('spending') && (
           <Chart
-            title="Government Spending (% of GDP)"
+            title="Government Consumption (% of GDP)"
             data={data.governmentSpending}
-            yDomain={[0, 60]}
-            subtitle="Total government expenditure as a percentage of GDP, including all public sector spending."
+            yDomain={[0, 50]}
+            subtitle="General government final consumption: public-sector wages and purchases of goods and services. Excludes transfers such as pensions and debt interest."
             summary={GovernmentSpendingSummary}
             chartType="area"
           />
         )}
 
-        {(selectedMetric === 'productivity' || selectedMetric === 'all') && (
+        {show('productivity') && (
           <Chart
-            title="Labor Productivity (Output per Hour)"
+            title="Labour Productivity (GDP per Person Employed, PPP $)"
             data={data.laborProductivity}
-            yDomain={[0, 100]}
-            subtitle="Economic output per hour worked, indicating efficiency and technological advancement."
+            yDomain={[0, 250000]}
+            subtitle="GDP per person employed in constant purchasing-power-parity dollars: how much each worker produces on average."
             summary={LaborProductivitySummary}
             chartType="bar"
           />
         )}
 
-        {(selectedMetric === 'gini' || selectedMetric === 'all') && (
+        {show('gini') && (
           <Chart
             title="Income Inequality (Gini Coefficient)"
             data={data.giniCoefficient}
-            yDomain={[0, 1]}
-            subtitle="Income distribution measure: 0 = perfect equality, 1 = perfect inequality."
+            yDomain={[20, 70]}
+            subtitle="World Bank Gini index: 0 = everyone has the same income, 100 = one person has all of it."
             summary={GiniCoefficientSummary}
             chartType="line"
           />
         )}
 
-        {(selectedMetric === 'rd' || selectedMetric === 'all') && (
+        {show('rd') && (
           <Chart
             title="Research & Development Spending (% of GDP)"
             data={data.rdSpending}
@@ -1817,18 +1654,18 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'energy' || selectedMetric === 'all') && (
+        {show('energy') && (
           <Chart
-            title="Energy Consumption per Capita (kWh)"
+            title="Energy Use per Person (kg of Oil Equivalent)"
             data={data.energyConsumption}
-            yDomain={[0, 20000]}
-            subtitle="Annual energy consumption per person, reflecting economic activity and living standards."
+            yDomain={[0, 22000]}
+            subtitle="Primary energy use per person, in kilograms of oil equivalent per year. Reflects industrial structure, climate and living standards."
             summary={EnergyConsumptionSummary}
             chartType="bar"
           />
         )}
 
-        {(selectedMetric === 'gdpPerCapita' || selectedMetric === 'all') && (
+        {show('gdpPerCapita') && (
           <Chart
             title="GDP per Capita (PPP, current international $)"
             data={data.gdpPerCapitaPPP}
@@ -1838,7 +1675,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'currentAccount' || selectedMetric === 'all') && (
+        {show('currentAccount') && (
           <Chart
             title="Current Account Balance (% of GDP)"
             data={data.currentAccount}
@@ -1848,7 +1685,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'capitalFormation' || selectedMetric === 'all') && (
+        {show('capitalFormation') && (
           <Chart
             title="Gross Capital Formation (% of GDP)"
             data={data.grossCapitalFormation}
@@ -1858,7 +1695,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'reserves' || selectedMetric === 'all') && (
+        {show('reserves') && (
           <Chart
             title="Total Reserves (Months of Imports)"
             data={data.reservesMonthsImports}
@@ -1868,7 +1705,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'exchangeRate' || selectedMetric === 'all') && (
+        {show('exchangeRate') && (
           <Chart
             title="Exchange Rate (LCU per USD)"
             data={data.exchangeRate}
@@ -1878,7 +1715,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'poverty' || selectedMetric === 'all') && (
+        {show('poverty') && (
           <Chart
             title="Poverty Rate (% below $2.15/day, 2017 PPP)"
             data={data.povertyRate}
@@ -1888,17 +1725,17 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'education' || selectedMetric === 'all') && (
+        {show('education') && (
           <Chart
-            title="Tertiary Education Enrollment (% gross)"
+            title="Tertiary Education Enrolment (% gross)"
             data={data.tertiaryEnrollment}
             yDomain={[0, 120]}
-            subtitle="University/college enrollment rate, indicating human capital development."
+            subtitle="University/college enrolment rate, indicating human capital development."
             chartType="area"
           />
         )}
 
-        {(selectedMetric === 'taxRevenue' || selectedMetric === 'all') && (
+        {show('taxRevenue') && (
           <Chart
             title="Tax Revenue (% of GDP)"
             data={data.taxRevenue}
@@ -1908,7 +1745,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'credit' || selectedMetric === 'all') && (
+        {show('credit') && (
           <Chart
             title="Domestic Credit to Private Sector (% of GDP)"
             data={data.domesticCredit}
@@ -1918,7 +1755,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'exports' || selectedMetric === 'all') && (
+        {show('exports') && (
           <Chart
             title="Exports of Goods & Services (% of GDP)"
             data={data.exports}
@@ -1928,7 +1765,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'imports' || selectedMetric === 'all') && (
+        {show('imports') && (
           <Chart
             title="Imports of Goods & Services (% of GDP)"
             data={data.imports}
@@ -1938,7 +1775,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'lifeExpectancy' || selectedMetric === 'all') && (
+        {show('lifeExpectancy') && (
           <Chart
             title="Life Expectancy at Birth (years)"
             data={data.lifeExpectancy}
@@ -1948,7 +1785,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'urbanization' || selectedMetric === 'all') && (
+        {show('urbanization') && (
           <Chart
             title="Urban Population (% of total)"
             data={data.urbanPopulation}
@@ -1958,7 +1795,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'hightech' || selectedMetric === 'all') && (
+        {show('hightech') && (
           <Chart
             title="High-technology Exports (% of manufactured exports)"
             data={data.hightechExports}
@@ -1968,7 +1805,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'co2' || selectedMetric === 'all') && (
+        {show('co2') && (
           <Chart
             title="CO2 Emissions (metric tons per capita)"
             data={data.co2Emissions}
@@ -1978,7 +1815,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'migration' || selectedMetric === 'all') && (
+        {show('migration') && (
           <Chart
             title="Net Migration"
             data={data.netMigration}
@@ -1988,9 +1825,9 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'laborForce' || selectedMetric === 'all') && (
+        {show('laborForce') && (
           <Chart
-            title="Labor Force Participation Rate"
+            title="Labour Force Participation Rate"
             data={data.laborForceParticipation}
             yDomain={[30, 90]}
             subtitle="Percentage of the working-age population (15+) that is economically active."
@@ -1998,7 +1835,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'budget' || selectedMetric === 'all') && (
+        {show('budget') && (
           <Chart
             title="Budget Balance (Fiscal Surplus/Deficit)"
             data={data.budgetBalance}
@@ -2008,7 +1845,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'healthcare' || selectedMetric === 'all') && (
+        {show('healthcare') && (
           <Chart
             title="Healthcare Expenditure"
             data={data.healthcareExpenditure}
@@ -2018,7 +1855,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'eduExpenditure' || selectedMetric === 'all') && (
+        {show('eduExpenditure') && (
           <Chart
             title="Education Expenditure"
             data={data.educationExpenditure}
@@ -2028,7 +1865,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'internet' || selectedMetric === 'all') && (
+        {show('internet') && (
           <Chart
             title="Internet Users"
             data={data.internetUsers}
@@ -2038,17 +1875,17 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'youthUnemployment' || selectedMetric === 'all') && (
+        {show('youthUnemployment') && (
           <Chart
             title="Youth Unemployment Rate"
             data={data.youthUnemployment}
             yDomain={[0, 60]}
-            subtitle="Unemployment rate among youth aged 15-24, a key indicator of labor market health and future economic prospects."
+            subtitle="Unemployment rate among youth aged 15-24, a key indicator of labour market health and future economic prospects."
             chartType="line"
           />
         )}
 
-        {(selectedMetric === 'manufacturing' || selectedMetric === 'all') && (
+        {show('manufacturing') && (
           <Chart
             title="Manufacturing Value Added"
             data={data.manufacturingValueAdded}
@@ -2058,7 +1895,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'household' || selectedMetric === 'all') && (
+        {show('household') && (
           <Chart
             title="Household Consumption"
             data={data.householdConsumption}
@@ -2068,7 +1905,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'renewable' || selectedMetric === 'all') && (
+        {show('renewable') && (
           <Chart
             title="Renewable Energy Consumption"
             data={data.renewableEnergy}
@@ -2078,37 +1915,37 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'femaleLaborForce' || selectedMetric === 'all') && (
+        {show('femaleLaborForce') && (
           <Chart
-            title="Female Labor Force Participation Rate"
+            title="Female Labour Force Participation Rate"
             data={data.femaleLaborForce}
             yDomain={[20, 80]}
-            subtitle="Percentage of female working-age population (15+) that is economically active, reflecting gender equality in labor markets."
+            subtitle="Percentage of female working-age population (15+) that is economically active, reflecting gender equality in labour markets."
             chartType="line"
           />
         )}
 
-        {(selectedMetric === 'military' || selectedMetric === 'all') && (
+        {show('military') && (
           <Chart
             title="Military Expenditure"
             data={data.militaryExpenditure}
             yDomain={[0, 10]}
-            subtitle="Military expenditure as a percentage of GDP, indicating defense spending priorities."
+            subtitle="Military expenditure as a percentage of GDP, indicating defence spending priorities."
             chartType="area"
           />
         )}
 
-        {(selectedMetric === 'marketCap' || selectedMetric === 'all') && (
+        {show('marketCap') && (
           <Chart
-            title="Market Capitalization"
+            title="Market Capitalisation"
             data={data.marketCapitalization}
             yDomain={[0, 300]}
-            subtitle="Market capitalization of listed domestic companies as a percentage of GDP, reflecting stock market depth."
+            subtitle="Market capitalisation of listed domestic companies as a percentage of GDP, reflecting stock market depth."
             chartType="line"
           />
         )}
 
-        {(selectedMetric === 'sciPublications' || selectedMetric === 'all') && (
+        {show('sciPublications') && (
           <Chart
             title="Scientific and Technical Publications"
             data={data.scientificPublications}
@@ -2118,7 +1955,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'ictExports' || selectedMetric === 'all') && (
+        {show('ictExports') && (
           <Chart
             title="ICT Goods Exports"
             data={data.ictExports}
@@ -2128,7 +1965,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'mobile' || selectedMetric === 'all') && (
+        {show('mobile') && (
           <Chart
             title="Mobile Cellular Subscriptions"
             data={data.mobileSubscriptions}
@@ -2138,7 +1975,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'patents' || selectedMetric === 'all') && (
+        {show('patents') && (
           <Chart
             title="Patent Applications (Residents)"
             data={data.patentApplications}
@@ -2148,7 +1985,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'socialSpending' || selectedMetric === 'all') && (
+        {show('socialSpending') && (
           <Chart
             title="Social Protection Coverage"
             data={data.socialSpending}
@@ -2158,7 +1995,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'debtService' || selectedMetric === 'all') && (
+        {show('debtService') && (
           <Chart
             title="Public Debt Service (Interest Payments)"
             data={data.publicDebtService}
@@ -2168,7 +2005,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'services' || selectedMetric === 'all') && (
+        {show('services') && (
           <Chart
             title="Services Sector Value Added"
             data={data.servicesValueAdded}
@@ -2178,7 +2015,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'agriculture' || selectedMetric === 'all') && (
+        {show('agriculture') && (
           <Chart
             title="Agricultural Sector Value Added"
             data={data.agriculturalValueAdded}
@@ -2188,7 +2025,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'tradeOpen' || selectedMetric === 'all') && (
+        {show('tradeOpen') && (
           <Chart
             title="Trade Openness"
             data={data.tradeOpenness}
@@ -2198,7 +2035,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'tariffs' || selectedMetric === 'all') && (
+        {show('tariffs') && (
           <Chart
             title="Average Tariff Rate"
             data={data.tariffRate}
@@ -2208,7 +2045,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'tourism' || selectedMetric === 'all') && (
+        {show('tourism') && (
           <Chart
             title="Tourism Receipts"
             data={data.tourismReceipts}
@@ -2218,7 +2055,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'privateInvest' || selectedMetric === 'all') && (
+        {show('privateInvest') && (
           <Chart
             title="Private Sector Investment"
             data={data.privateInvestment}
@@ -2228,7 +2065,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'newBusiness' || selectedMetric === 'all') && (
+        {show('newBusiness') && (
           <Chart
             title="New Business Density"
             data={data.newBusinessDensity}
@@ -2238,7 +2075,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'realPolicy' || selectedMetric === 'all') && (
+        {show('realPolicy') && (
           <Chart
             title="Real Policy Rate (%)"
             data={data.realPolicyRate}
@@ -2259,7 +2096,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'termSpread' || selectedMetric === 'all') && (
+        {show('termSpread') && (
           <Chart
             title="Term Spread (10Y - Policy Rate, %)"
             data={data.termSpread}
@@ -2280,7 +2117,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'govCorruption' || selectedMetric === 'all') && (
+        {show('govCorruption') && (
           <Chart
             title="Control of Corruption (WGI Estimate)"
             data={data.governanceCorruption}
@@ -2290,7 +2127,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'govEffectiveness' || selectedMetric === 'all') && (
+        {show('govEffectiveness') && (
           <Chart
             title="Government Effectiveness (WGI Estimate)"
             data={data.governanceEffectiveness}
@@ -2300,7 +2137,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'govStability' || selectedMetric === 'all') && (
+        {show('govStability') && (
           <Chart
             title="Political Stability & Absence of Violence (WGI)"
             data={data.governanceStability}
@@ -2310,7 +2147,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'govRegulation' || selectedMetric === 'all') && (
+        {show('govRegulation') && (
           <Chart
             title="Regulatory Quality (WGI Estimate)"
             data={data.governanceRegulation}
@@ -2320,7 +2157,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'govRuleOfLaw' || selectedMetric === 'all') && (
+        {show('govRuleOfLaw') && (
           <Chart
             title="Rule of Law (WGI Estimate)"
             data={data.governanceRuleOfLaw}
@@ -2330,7 +2167,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'govVoice' || selectedMetric === 'all') && (
+        {show('govVoice') && (
           <Chart
             title="Voice & Accountability (WGI Estimate)"
             data={data.governanceVoice}
@@ -2340,7 +2177,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'popAge014' || selectedMetric === 'all') && (
+        {show('popAge014') && (
           <Chart
             title="Population Aged 0-14 (% of Total)"
             data={data.popAge014}
@@ -2350,17 +2187,17 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'popAge1564' || selectedMetric === 'all') && (
+        {show('popAge1564') && (
           <Chart
             title="Population Aged 15-64 (% of Total)"
             data={data.popAge1564}
             yDomain={[40, 80]}
-            subtitle="Share of total population in the working-age bracket. Higher = larger labor pool relative to dependents."
+            subtitle="Share of total population in the working-age bracket. Higher = larger labour pool relative to dependents."
             chartType="area"
           />
         )}
 
-        {(selectedMetric === 'popAge65Plus' || selectedMetric === 'all') && (
+        {show('popAge65Plus') && (
           <Chart
             title="Population Aged 65+ (% of Total)"
             data={data.popAge65Plus}
@@ -2370,7 +2207,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'fertility' || selectedMetric === 'all') && (
+        {show('fertility') && (
           <Chart
             title="Fertility Rate (births per woman)"
             data={data.fertilityRate}
@@ -2380,7 +2217,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'dependencyRatio' || selectedMetric === 'all') && (
+        {show('dependencyRatio') && (
           <Chart
             title="Old-age Dependency Ratio (%)"
             data={data.dependencyRatio}
@@ -2390,7 +2227,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'physicians' || selectedMetric === 'all') && (
+        {show('physicians') && (
           <Chart
             title="Physicians (per 1,000 people)"
             data={data.physiciansPer1000}
@@ -2400,7 +2237,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'hospitalBeds' || selectedMetric === 'all') && (
+        {show('hospitalBeds') && (
           <Chart
             title="Hospital Beds (per 1,000 people)"
             data={data.hospitalBeds}
@@ -2410,7 +2247,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'immunDPT' || selectedMetric === 'all') && (
+        {show('immunDPT') && (
           <Chart
             title="DPT Immunization (% of children 12-23 mo)"
             data={data.immunizationDPT}
@@ -2420,7 +2257,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'immunMeasles' || selectedMetric === 'all') && (
+        {show('immunMeasles') && (
           <Chart
             title="Measles Immunization (% of children 12-23 mo)"
             data={data.immunizationMeasles}
@@ -2430,7 +2267,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'under5Mortality' || selectedMetric === 'all') && (
+        {show('under5Mortality') && (
           <Chart
             title="Under-5 Mortality (per 1,000 live births)"
             data={data.under5Mortality}
@@ -2440,7 +2277,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'maternalMortality' || selectedMetric === 'all') && (
+        {show('maternalMortality') && (
           <Chart
             title="Maternal Mortality (per 100,000 live births)"
             data={data.maternalMortality}
@@ -2450,7 +2287,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'totalRents' || selectedMetric === 'all') && (
+        {show('totalRents') && (
           <Chart
             title="Total Natural Resource Rents (% of GDP)"
             data={data.totalResourceRents}
@@ -2460,7 +2297,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'oilRents' || selectedMetric === 'all') && (
+        {show('oilRents') && (
           <Chart
             title="Oil Rents (% of GDP)"
             data={data.oilRents}
@@ -2470,7 +2307,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'mineralRents' || selectedMetric === 'all') && (
+        {show('mineralRents') && (
           <Chart
             title="Mineral Rents (% of GDP)"
             data={data.mineralRents}
@@ -2480,7 +2317,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'incomeTop10' || selectedMetric === 'all') && (
+        {show('incomeTop10') && (
           <Chart
             title="Income Share Held by Top 10% (%)"
             data={data.incomeShareTop10}
@@ -2490,7 +2327,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'incomeBottom40' || selectedMetric === 'all') && (
+        {show('incomeBottom40') && (
           <Chart
             title="Income Share Held by Bottom 40% (%)"
             data={data.incomeShareBottom40}
@@ -2511,7 +2348,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'palma' || selectedMetric === 'all') && (
+        {show('palma') && (
           <Chart
             title="Palma Ratio (Top 10% / Bottom 40%)"
             data={data.palmaRatio}
@@ -2532,7 +2369,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'externalDebt' || selectedMetric === 'all') && (
+        {show('externalDebt') && (
           <Chart
             title="External Debt Stocks (% of GNI)"
             data={data.externalDebt}
@@ -2542,7 +2379,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'reer' || selectedMetric === 'all') && (
+        {show('reer') && (
           <Chart
             title="Real Effective Exchange Rate (Index, 2010 = 100)"
             data={data.reer}
@@ -2552,7 +2389,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'pm25' || selectedMetric === 'all') && (
+        {show('pm25') && (
           <Chart
             title="PM2.5 Air Pollution (µg/m³)"
             data={data.pm25}
@@ -2562,7 +2399,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'houseRealPrice' || selectedMetric === 'all') && (
+        {show('houseRealPrice') && (
           <Chart
             title="Real House Price Index (BIS, 2010 = 100)"
             data={data.houseRealPriceIndex}
@@ -2572,7 +2409,7 @@ const GlobalInterestRateApp = () => {
           />
         )}
 
-        {(selectedMetric === 'houseNominalPrice' || selectedMetric === 'all') && (
+        {show('houseNominalPrice') && (
           <Chart
             title="Nominal House Price Index (BIS, 2010 = 100)"
             data={data.houseNominalPriceIndex}
@@ -2583,40 +2420,41 @@ const GlobalInterestRateApp = () => {
         )}
       </div>
 
-      {/* Bottom Ad Placement - Enhanced with methodology and sources */}
-      <div className="mt-6 sm:mt-8 mb-4">
-        <div className={`mb-4 sm:mb-6 p-4 sm:p-6 rounded-lg ${
-          isDarkMode 
-            ? 'bg-gray-900 border border-gray-700 shadow-lg' 
-            : 'bg-white border border-gray-200'
-        }`}>
-          <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-3 sm:mb-4 dark:text-gray-100">Data Sources & Methodology</h2>
-          <div className="space-y-3 sm:space-y-4">
-            <p className="text-sm sm:text-base md:text-lg dark:text-gray-200 text-gray-700">
-              All economic indicators are sourced from the World Bank's official database, ensuring reliable 
-              and consistent data across all countries. Our methodology includes:
+      <div className="mt-6 sm:mt-8 mb-4 space-y-4 sm:space-y-6">
+        {currentTopic && (
+          <section>
+            <h2 className="text-base sm:text-lg font-semibold mb-2">Other indicator topics</h2>
+            {topicLinks}
+          </section>
+        )}
+        <section
+          className={`p-4 sm:p-6 rounded-lg border ${
+            isDarkMode ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'
+          }`}
+        >
+          <h2 className="text-lg sm:text-xl font-bold mb-3">Where these numbers come from</h2>
+          <div className="space-y-3 text-sm sm:text-base text-gray-700 dark:text-gray-200">
+            <p>
+              Most series are annual figures from the World Bank&apos;s World Development Indicators. Policy rates
+              come from the Bank for International Settlements (euro-area members use the ECB rate from the year
+              they joined the euro), long-term rates from the OECD, government debt gaps are filled from the IMF
+              World Economic Outlook, and US gaps from the Federal Reserve Bank of St. Louis (FRED).
             </p>
-            <ul className="list-disc list-inside text-sm sm:text-base md:text-lg dark:text-gray-200 text-gray-700 ml-4 space-y-2 sm:space-y-3">
-              <li>Regular data updates from official World Bank APIs</li>
-              <li>Standardized data processing and normalization</li>
-              <li>Quality checks and validation procedures</li>
-              <li>Historical data preservation and versioning</li>
-            </ul>
+            <p>
+              A scheduled job downloads every series once a day and publishes it as a fixed snapshot, so each
+              page shows the same numbers to every reader. Official statistics are released with a lag: the
+              latest year shown for a series is the latest year its publisher has released, not the current
+              year.
+            </p>
+            <p>
+              <Link href="/methodology" className="text-blue-600 dark:text-blue-400 underline hover:no-underline">
+                Read the full methodology
+              </Link>{' '}
+              for indicator definitions, transformations and known gaps.
+            </p>
           </div>
-        </div>
-        {/* Bottom ad - only show when data is loaded */}
-        <AdSense show={!loading && data.interestRates.length > 0} />
-        <div className={`mt-4 sm:mt-6 p-4 sm:p-6 rounded-lg ${isDarkMode ? 'bg-gray-800 border border-gray-700 shadow-lg' : 'bg-white border border-gray-200'}`}>
-          <h3 className="text-base sm:text-lg md:text-xl font-bold mb-2 sm:mb-3 dark:text-white">Updates and Maintenance</h3>
-          <p className="text-sm sm:text-base md:text-lg dark:text-white text-gray-700">
-            Our platform is regularly updated to ensure accuracy and reliability of economic data. 
-            Updates are performed automatically when new data becomes available from the World Bank.
-            Latest data includes 2024 economic indicators for most metrics, with specialized indicators available through 2023.
-          </p>
-          <p className="text-sm sm:text-base md:text-lg dark:text-white text-gray-700 mt-3 sm:mt-4">
-            © {new Date().getFullYear()} Global Economic Indicators. Data provided by the World Bank, most indicators updated through 2024.
-          </p>
-        </div>
+        </section>
+        <AdSense show={hasData} />
       </div>
     </div>
   );

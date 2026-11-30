@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache } from "./clientCache";
+import { debugLog, debugWarn } from '../lib/log';
 
 // FRED-hosted BIS Residential Property Price series.
 // Pattern: Q{ISO2}R628BIS = Real (CPI-deflated), Q{ISO2}N628BIS = Nominal.
@@ -82,17 +83,17 @@ async function fetchSeries(
     const cacheKey = `${cachePrefix}_${country}`;
     const cached = clientCache.get<HousePricePoint[]>(cacheKey);
     if (cached) {
-      console.log(`✅ Using cached ${cachePrefix} for ${country}`);
+      debugLog(`Using cached ${cachePrefix} for ${country}`);
       return cached;
     }
 
     const url = `/api/fred?series_id=${seriesId}&observation_start=${startDate}&observation_end=${endDate}`;
-    console.log(`🏠 Fetching ${cachePrefix} for ${country} (${seriesId})...`);
+    debugLog(`Fetching ${cachePrefix} for ${country} (${seriesId})...`);
 
     const response = await axios.get(url, { timeout: 10000 });
 
     if (!response.data?.observations) {
-      console.warn(`⚠️ No ${cachePrefix} data found for ${country}`);
+      debugWarn(`No ${cachePrefix} data found for ${country}`);
       return [];
     }
 
@@ -114,11 +115,11 @@ async function fetchSeries(
       .sort((a, b) => a.year - b.year);
 
     clientCache.set(cacheKey, result, 1000 * 60 * 60 * 24);
-    console.log(`✅ ${cachePrefix} for ${country}: ${result.length} years (latest: ${result[result.length - 1]?.year})`);
+    debugLog(`${cachePrefix} for ${country}: ${result.length} years (latest: ${result[result.length - 1]?.year})`);
     return result;
   } catch (error: any) {
     if (error.response?.status !== 404) {
-      console.error(`❌ Error fetching ${cachePrefix} for ${country}:`, error.message);
+      console.error(`Error fetching ${cachePrefix} for ${country}:`, error.message);
     }
     return [];
   }
@@ -129,9 +130,9 @@ export async function fetchHousePrices(): Promise<{
   real: { [country: string]: HousePricePoint[] };
   nominal: { [country: string]: HousePricePoint[] };
 }> {
-  console.log('🏠 ========================================');
-  console.log('🏠 Fetching House Prices (FRED-hosted BIS)...');
-  console.log('🏠 ========================================');
+  debugLog('========================================');
+  debugLog('Fetching House Prices (FRED-hosted BIS)...');
+  debugLog('========================================');
 
   const realPromises = Object.entries(REAL_HOUSE_PRICE_SERIES).map(async ([country, seriesId]) => ({
     country,
@@ -161,12 +162,12 @@ export async function fetchHousePrices(): Promise<{
     }
   });
 
-  console.log(`🏠 House prices fetched: real=${Object.keys(real).length} countries, nominal=${Object.keys(nominal).length} countries`);
+  debugLog(`House prices fetched: real=${Object.keys(real).length} countries, nominal=${Object.keys(nominal).length} countries`);
   return { real, nominal };
 }
 
 export function clearHousePricesCache(): void {
   Object.keys(REAL_HOUSE_PRICE_SERIES).forEach(c => clientCache.delete(`house_real_${c}`));
   Object.keys(NOMINAL_HOUSE_PRICE_SERIES).forEach(c => clientCache.delete(`house_nominal_${c}`));
-  console.log('✅ Cleared house prices cached data');
+  debugLog('Cleared house prices cached data');
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
+import { debugLog } from '../../lib/log';
 
 /**
  * ITU API Route
@@ -440,7 +441,7 @@ export async function GET(request: NextRequest) {
       );
     }
     
-    console.log(`[ITU API Route] Fetching ${indicator} for ${country}...`);
+    debugLog(`[ITU API Route] Fetching ${indicator} for ${country}...`);
     
     let data: { year: number; value: number }[] = [];
     
@@ -451,9 +452,9 @@ export async function GET(request: NextRequest) {
     }
     
     if (data.length > 0) {
-      console.log(`[ITU API Route] Found ${data.length} years of ${indicator} data for ${country}`);
+      debugLog(`[ITU API Route] Found ${data.length} years of ${indicator} data for ${country}`);
     } else {
-      console.log(`[ITU API Route] No ${indicator} data for ${country}`);
+      debugLog(`[ITU API Route] No ${indicator} data for ${country}`);
     }
     
     return NextResponse.json({ data });

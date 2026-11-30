@@ -11,21 +11,16 @@ import {
   ResponsiveContainer,
   ReferenceLine
 } from 'recharts';
-import {
-  HISTORICAL_RATES,
-  getHistoricalRates,
-  type HistoricalRate
-} from '../data/currencyHierarchyData';
 import SocialShareMenu from './SocialShareMenu';
 import { slugify } from '../lib/share';
+import { useFxDaily } from '../lib/fxDaily';
+import { formatRefreshDate } from '../lib/snapshotMeta';
 
 interface HistoricalRateChartProps {
   isDarkMode: boolean;
 }
 
 type TimePeriod = '1W' | '1M' | '3M' | '6M' | '1Y' | '5Y';
-
-const AVAILABLE_PAIRS = Object.keys(HISTORICAL_RATES);
 
 const PAIR_COLORS: Record<string, string> = {
   'EUR/USD': '#3b82f6',
@@ -40,10 +35,13 @@ const PAIR_COLORS: Record<string, string> = {
   'GBP/JPY': '#14b8a6'
 };
 
+const AVAILABLE_PAIRS = Object.keys(PAIR_COLORS);
+
 const HistoricalRateChart: React.FC<HistoricalRateChartProps> = ({ isDarkMode }) => {
   const [selectedPair, setSelectedPair] = useState<string>('EUR/USD');
   const [selectedPeriod, setSelectedPeriod] = useState<TimePeriod>('1Y');
   const [showSMA, setShowSMA] = useState<boolean>(false);
+  const { data: fx, error: fxError } = useFxDaily();
 
   const themeColors = {
     cardBg: isDarkMode ? 'bg-gray-800/50' : 'bg-white',
@@ -66,12 +64,14 @@ const HistoricalRateChart: React.FC<HistoricalRateChartProps> = ({ isDarkMode })
   };
 
   const filteredData = useMemo(() => {
-    const allRates = getHistoricalRates(selectedPair);
-    if (!allRates) return [];
-    
-    const days = getDaysForPeriod(selectedPeriod);
-    return allRates.slice(-days);
-  }, [selectedPair, selectedPeriod]);
+    const allRates = fx?.pairs[selectedPair];
+    if (!allRates?.length) return [];
+
+    const cutoff = new Date(allRates[allRates.length - 1].date);
+    cutoff.setDate(cutoff.getDate() - getDaysForPeriod(selectedPeriod));
+    const from = cutoff.toISOString().slice(0, 10);
+    return allRates.filter(r => r.date >= from);
+  }, [fx, selectedPair, selectedPeriod]);
 
   // Calculate SMA (20-day)
   const dataWithSMA = useMemo(() => {
@@ -138,12 +138,12 @@ const HistoricalRateChart: React.FC<HistoricalRateChartProps> = ({ isDarkMode })
   const formatXAxis = (dateStr: string) => {
     const date = new Date(dateStr);
     if (selectedPeriod === '1W') {
-      return date.toLocaleDateString('en-US', { weekday: 'short' });
+      return date.toLocaleDateString('en-GB', { weekday: 'short' });
     }
     if (selectedPeriod === '1M' || selectedPeriod === '3M') {
-      return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      return date.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
     }
-    return date.toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
+    return date.toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
   };
 
   return (
@@ -155,7 +155,7 @@ const HistoricalRateChart: React.FC<HistoricalRateChartProps> = ({ isDarkMode })
               Historical Exchange Rates
             </h3>
             <p className={`text-sm ${themeColors.textSecondary}`}>
-              Exchange rate trends over time
+              Daily rates for major currency pairs over the last five years
             </p>
           </div>
           <SocialShareMenu title="Historical Exchange Rates" isDarkMode={isDarkMode} className="shrink-0" />
@@ -279,6 +279,12 @@ const HistoricalRateChart: React.FC<HistoricalRateChartProps> = ({ isDarkMode })
         )}
 
         {/* Chart */}
+        {!fx && (
+          <div className={`h-80 flex items-center justify-center text-sm ${themeColors.textTertiary}`}>
+            {fxError ? 'Exchange rate data is unavailable right now.' : 'Loading exchange rates…'}
+          </div>
+        )}
+        {fx && (
         <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={dataWithSMA}>
@@ -333,6 +339,7 @@ const HistoricalRateChart: React.FC<HistoricalRateChartProps> = ({ isDarkMode })
             </LineChart>
           </ResponsiveContainer>
         </div>
+        )}
 
         {/* Legend */}
         <div className={`mt-4 p-3 rounded-lg border ${isDarkMode ? 'bg-gray-900/50 border-gray-700' : 'bg-gray-50 border-gray-200'}`}>
@@ -359,8 +366,9 @@ const HistoricalRateChart: React.FC<HistoricalRateChartProps> = ({ isDarkMode })
 
         {/* Note */}
         <div className={`mt-4 text-xs ${themeColors.textTertiary}`}>
-          Note: Historical data is simulated for demonstration purposes. In production, 
-          this would connect to real exchange rate data feeds.
+          Source: Federal Reserve H.10 noon buying rates in New York, via FRED. EUR/GBP, EUR/JPY and
+          GBP/JPY are derived from the dollar rates on the same day.
+          {fx && <> Latest rate: {formatRefreshDate(fx.asOf)}.</>}
         </div>
       </div>
     </div>

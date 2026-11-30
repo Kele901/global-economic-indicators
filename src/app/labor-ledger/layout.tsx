@@ -4,7 +4,7 @@ import { withOgImage } from '../lib/og';
 export const revalidate = 3600;
 
 export const metadata: Metadata = withOgImage('/labor-ledger', {
-  title: 'Labor Ledger | Global Economic Indicators',
+  title: 'Labour Ledger | Global Economic Indicators',
   description:
     'Wages, unions, informal work, working-age demographic cliff, AI displacement risk, gender labour-force gap and youth unemployment — live WB + curated ILO / OECD / UN DESA snapshots.',
   keywords:
@@ -12,7 +12,7 @@ export const metadata: Metadata = withOgImage('/labor-ledger', {
   alternates: { canonical: '/labor-ledger' },
   openGraph: {
     type: 'article',
-    title: 'The Labor Ledger — wages, unions, demographics, AI',
+    title: 'The Labour Ledger — wages, unions, demographics, AI',
     description:
       'Eight chapters on the global labour market: wages, unions, informal work, working-age trajectory, AI risk, gender gap, youth unemployment.',
   },

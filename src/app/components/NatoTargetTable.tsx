@@ -63,7 +63,7 @@ export default function NatoTargetTable({ isDarkMode }: Props) {
             NATO · The 2% Target
           </div>
           <p className={`text-sm ${textSec}`}>
-            32 members ranked by estimated 2025 defense spending as a share of GDP. Line marks the 2% Wales-summit commitment.
+            32 members ranked by estimated 2025 defence spending as a share of GDP. Line marks the 2% Wales-summit commitment.
           </p>
         </div>
         <div className={`text-sm font-medium ${isDarkMode ? 'text-emerald-300' : 'text-emerald-700'}`}>

@@ -1,7 +1,7 @@
 'use client';
 
 // Two-axis line chart of Baltic Dry Index (dry-bulk shipping cost) and
-// Drewry World Container Index (USD/40ft box) 2020-2025. Highlights the
+// Drewry World Container Index (USD/40ft box) since 2020. Highlights the
 // covid supply-chain bull run (BDI 500 → 5100, WCI $1400 → $10k) and the
 // 2024 Red Sea / Suez disruption bump.
 
@@ -67,11 +67,15 @@ export default function ShippingIndexChart({ isDarkMode }: Props) {
             <ReferenceArea x1="2023-11" x2="2024-07" yAxisId="left" fill={isDarkMode ? '#3b82f6' : '#bfdbfe'} fillOpacity={0.15} />
             <Tooltip contentStyle={tooltipStyle} />
             {!isMobile && <Legend wrapperStyle={{ fontSize: 11 }} />}
-            <Line yAxisId="left" type="monotone" dataKey="bdi" name="Baltic Dry Index" stroke="#f59e0b" strokeWidth={2} dot={false} />
-            <Line yAxisId="right" type="monotone" dataKey="wci" name="Drewry WCI ($/40ft)" stroke="#3b82f6" strokeWidth={2} dot={false} />
+            <Line yAxisId="left" type="monotone" dataKey="bdi" name="Baltic Dry Index" stroke="#f59e0b" strokeWidth={2} dot={{ r: 2 }} />
+            <Line yAxisId="right" type="monotone" dataKey="wci" name="Drewry WCI ($/40ft)" stroke="#3b82f6" strokeWidth={2} dot={{ r: 2 }} />
           </LineChart>
         </ResponsiveContainer>
       </div>
+      <p className={`mt-2 text-[11px] ${textMuted}`}>
+        Sources: Baltic Exchange (BDI) and Drewry World Container Index, end-of-month readings at uneven intervals;
+        the latest point is {data[data.length - 1].date}.
+      </p>
     </div>
   );
 }

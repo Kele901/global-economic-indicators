@@ -396,7 +396,7 @@ const TechHeatmapChart: React.FC<TechHeatmapChartProps> = ({
       {/* Footer */}
       <div className={`mt-4 p-3 rounded-lg ${isDarkMode ? 'bg-gray-700/50' : 'bg-gray-50'}`}>
         <p className={`text-xs ${themeColors.textTertiary}`}>
-          <strong>Score:</strong> Composite score (0-100) based on normalized performance across all metrics. 
+          <strong>Score:</strong> Composite score (0-100) based on normalised performance across all metrics. 
           Click on column headers to sort. Click on rows to filter/compare specific countries.
         </p>
       </div>

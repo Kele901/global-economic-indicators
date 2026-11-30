@@ -226,7 +226,7 @@ const currentConditions = {
     'High government debt levels',
     'Elevated interest rates after rapid hikes',
     'Inflation moderating but above target',
-    'Tight labor market',
+    'Tight labour market',
     'High equity valuations',
     'Commercial real estate stress',
     'Reserve currency issuer (safe haven)',

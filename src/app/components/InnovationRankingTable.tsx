@@ -51,30 +51,30 @@ const InnovationRankingTable: React.FC<InnovationRankingTableProps> = ({
     return null;
   };
 
-  // Calculate innovation score (normalized composite)
+  // Calculate innovation score (normalised composite)
   const calculateScore = (ranking: Omit<CountryRanking, 'score'>): number => {
     let score = 0;
     let factors = 0;
 
-    // Patents (normalized to 0-25 scale, max ~1.5M for China)
+    // Patents (normalised to 0-25 scale, max ~1.5M for China)
     if (ranking.patents !== null) {
       score += Math.min((ranking.patents / 1500000) * 25, 25);
       factors++;
     }
 
-    // R&D Spending (normalized to 0-25 scale, max ~5%)
+    // R&D Spending (normalised to 0-25 scale, max ~5%)
     if (ranking.rdSpending !== null) {
       score += Math.min((ranking.rdSpending / 5) * 25, 25);
       factors++;
     }
 
-    // High-tech exports (normalized to 0-25 scale, max ~50%)
+    // High-tech exports (normalised to 0-25 scale, max ~50%)
     if (ranking.hightechExports !== null) {
       score += Math.min((ranking.hightechExports / 50) * 25, 25);
       factors++;
     }
 
-    // Researchers (normalized to 0-25 scale, max ~8000 per million)
+    // Researchers (normalised to 0-25 scale, max ~8000 per million)
     if (ranking.researchers !== null) {
       score += Math.min((ranking.researchers / 8000) * 25, 25);
       factors++;

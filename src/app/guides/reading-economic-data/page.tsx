@@ -89,7 +89,7 @@ export default function ReadingEconomicDataGuide() {
             <div className="space-y-4">
               {[
                 { name: 'GDP Growth', desc: 'Gross Domestic Product growth measures how fast an economy is expanding. Positive growth means the economy is producing more goods and services. Negative growth (recession) means output is shrinking. Most healthy economies grow between two and four percent annually.' },
-                { name: 'Unemployment Rate', desc: 'The percentage of the labor force actively seeking but unable to find work. Low unemployment (below five percent) generally indicates a strong economy, while high rates suggest economic distress. The definition varies slightly by country.' },
+                { name: 'Unemployment Rate', desc: 'The percentage of the labour force actively seeking but unable to find work. Low unemployment (below five percent) generally indicates a strong economy, while high rates suggest economic distress. The definition varies slightly by country.' },
                 { name: 'Inflation Rate', desc: 'The annual rate of change in consumer prices. Most central banks target around two percent. Higher rates erode purchasing power; deflation (negative inflation) can be equally damaging. See our detailed inflation guide for more.' },
                 { name: 'Government Debt (% of GDP)', desc: 'Total public debt expressed relative to the size of the economy. Japan exceeds 250 percent while others maintain below 60 percent. Context matters: high debt is more sustainable in countries with strong institutions and low borrowing costs.' },
                 { name: 'Trade Balance', desc: 'Exports minus imports. A surplus means the country sells more abroad than it buys; a deficit means the opposite. Neither is inherently good or bad, as the implications depend on the underlying economic structure.' },
@@ -116,8 +116,8 @@ export default function ReadingEconomicDataGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Navigating Our Platform</h2>
             <p className="mb-4 text-base leading-relaxed">
-              Each page on Global Economic Indicators is organized around a theme. The main
-              Dashboard provides a broad overview. Specialized pages dive deeper into specific
+              Each page on Global Economic Indicators is organised around a theme. The main
+              Dashboard provides a broad overview. Specialised pages dive deeper into specific
               topics. Most pages include interactive charts where you can select countries, switch
               metrics, and adjust time ranges. Hover over any data point for exact values.
             </p>

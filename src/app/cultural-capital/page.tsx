@@ -925,7 +925,7 @@ const CulturalCapitalPage = () => {
                 <div>
                   <h2 className="text-xl font-bold">Passport Power World Map</h2>
                   <p className={`text-sm ${themeColors.textSecondary}`}>
-                    Switch metrics to visualize mobility, length of stay, eVisa exposure, or destination safety.
+                    Switch metrics to visualise mobility, length of stay, eVisa exposure, or destination safety.
                   </p>
                 </div>
                 <div className="flex items-center gap-2 flex-wrap shrink-0">

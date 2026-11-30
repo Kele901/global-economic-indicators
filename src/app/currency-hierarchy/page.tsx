@@ -76,7 +76,7 @@ const currencyData: { [key: string]: CurrencyInfo } = {
   CNH: { code: 'CNH', name: 'Offshore Chinese Yuan', symbol: '¥', country: 'China (Offshore)', dailyVolume: '$526B', description: 'Offshore trading version of the Chinese Yuan, increasingly important in global trade.', tier: 2 },
   CHF: { code: 'CHF', name: 'Swiss Franc', symbol: 'Fr', country: 'Switzerland', dailyVolume: '$390B', description: 'Traditional safe-haven currency, known for stability.', tier: 2 },
   CNY: { code: 'CNY', name: 'Chinese Yuan', symbol: '¥', country: 'China', dailyVolume: '$526B', description: 'Growing international currency, backed by world\'s second-largest economy.', tier: 3 },
-  HKD: { code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK$', country: 'Hong Kong', dailyVolume: '$219B', description: 'Major Asian financial center currency, pegged to USD.', tier: 3 },
+  HKD: { code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK$', country: 'Hong Kong', dailyVolume: '$219B', description: 'Major Asian financial centre currency, pegged to USD.', tier: 3 },
   SEK: { code: 'SEK', name: 'Swedish Krona', symbol: 'kr', country: 'Sweden', dailyVolume: '$134B', description: 'Important Scandinavian currency, highly traded in Europe.', tier: 3 },
   NOK: { code: 'NOK', name: 'Norwegian Krone', symbol: 'kr', country: 'Norway', dailyVolume: '$119B', description: 'Major oil currency, closely tied to petroleum exports.', tier: 3 },
   NZD: { code: 'NZD', name: 'New Zealand Dollar', symbol: 'NZ$', country: 'New Zealand', dailyVolume: '$107B', description: 'Major commodity currency, known as the Kiwi dollar.', tier: 3 },
@@ -661,7 +661,7 @@ const CurrencyHierarchyPage = () => {
             <text x="195" y="9" fontFamily="system-ui, -apple-system, sans-serif" fontSize="9.5" fill={isDarkMode ? "#e5e7eb" : "#374151"}>Local</text>
           </g>
 
-          {/* Tier 1: USD - top center with double-ring */}
+          {/* Tier 1: USD - top centre with double-ring */}
           <g
             style={getCurrencyStyle('USD')}
             onClick={() => handleCurrencyClick('USD')}

@@ -411,7 +411,7 @@ export const CURRENCY_REGIMES: CurrencyRegime[] = [
     description: 'Managed Float',
     peggedTo: null,
     flexibility: 3,
-    details: 'RBI manages rupee to prevent excessive volatility. Gradual capital account liberalization.'
+    details: 'RBI manages rupee to prevent excessive volatility. Gradual capital account liberalisation.'
   },
   {
     currency: 'ZAR',
@@ -925,54 +925,8 @@ export const ECONOMIC_CALENDAR: EconomicEvent[] = [
   }
 ];
 
-// ============================================
-// HISTORICAL EXCHANGE RATE DATA (Sample)
-// ============================================
-
-const generateHistoricalData = (
-  base: CurrencyCode,
-  quote: CurrencyCode,
-  startRate: number,
-  volatility: number,
-  years: number
-): CurrencyHistoricalData => {
-  const rates: HistoricalRate[] = [];
-  let currentRate = startRate;
-  const today = new Date();
-  
-  for (let i = years * 365; i >= 0; i--) {
-    const date = new Date(today);
-    date.setDate(date.getDate() - i);
-    
-    // Skip weekends
-    if (date.getDay() === 0 || date.getDay() === 6) continue;
-    
-    // Random walk with mean reversion
-    const change = (Math.random() - 0.5) * volatility;
-    const meanReversion = (startRate - currentRate) * 0.001;
-    currentRate = currentRate * (1 + change + meanReversion);
-    
-    rates.push({
-      date: date.toISOString().split('T')[0],
-      rate: parseFloat(currentRate.toFixed(4))
-    });
-  }
-  
-  return { baseCurrency: base, quoteCurrency: quote, rates };
-};
-
-export const HISTORICAL_RATES: { [key: string]: CurrencyHistoricalData } = {
-  'EUR/USD': generateHistoricalData('EUR', 'USD', 1.08, 0.005, 5),
-  'GBP/USD': generateHistoricalData('GBP', 'USD', 1.26, 0.006, 5),
-  'USD/JPY': generateHistoricalData('USD', 'JPY', 148, 0.007, 5),
-  'USD/CHF': generateHistoricalData('USD', 'CHF', 0.88, 0.005, 5),
-  'AUD/USD': generateHistoricalData('AUD', 'USD', 0.65, 0.008, 5),
-  'USD/CAD': generateHistoricalData('USD', 'CAD', 1.36, 0.005, 5),
-  'NZD/USD': generateHistoricalData('NZD', 'USD', 0.61, 0.008, 5),
-  'EUR/GBP': generateHistoricalData('EUR', 'GBP', 0.86, 0.004, 5),
-  'EUR/JPY': generateHistoricalData('EUR', 'JPY', 160, 0.007, 5),
-  'GBP/JPY': generateHistoricalData('GBP', 'JPY', 186, 0.008, 5)
-};
+// Daily exchange rates for the historical and strength charts are published
+// by scripts/build-fx-snapshot.ts and loaded with useFxDaily (lib/fxDaily.ts).
 
 // ============================================
 // CURRENCY CORRELATIONS
@@ -1059,10 +1013,6 @@ export const getCorrelation = (currency1: CurrencyCode, currency2: CurrencyCode)
   return correlation.correlation;
 };
 
-export const getHistoricalRates = (pair: string): HistoricalRate[] | undefined => {
-  return HISTORICAL_RATES[pair]?.rates;
-};
-
 export const getLatestReserveShares = (): ReserveShare => {
   return RESERVE_SHARES[RESERVE_SHARES.length - 1];
 };
@@ -1075,7 +1025,6 @@ export default {
   SAFE_HAVEN_CURRENCIES,
   REER_DATA,
   ECONOMIC_CALENDAR,
-  HISTORICAL_RATES,
   CURRENCY_CORRELATIONS,
   getCentralBankRate,
   getCurrencyRegime,
@@ -1083,6 +1032,5 @@ export default {
   getREERData,
   getUpcomingEvents,
   getCorrelation,
-  getHistoricalRates,
   getLatestReserveShares
 };

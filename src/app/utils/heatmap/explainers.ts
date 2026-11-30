@@ -77,7 +77,7 @@ const CATEGORY: Record<string, MetricExplainer> = {
     high: 'High shares of GDP usually reflect active conflict or a tense neighbourhood.',
     low: 'Low readings are common among countries sheltered by alliances.',
     caveat: 'Arms trade figures use SIPRI trend-indicator values, which measure volume rather than sale prices.',
-    link: { href: '/defense-ledger', label: 'Defense Ledger' },
+    link: { href: '/defense-ledger', label: 'Defence Ledger' },
   },
   resources: {
     what: 'How much an economy earns from oil, gas, minerals and forests, and its energy independence.',
@@ -123,7 +123,7 @@ const METRIC: Record<string, Partial<MetricExplainer>> = {
   },
   governmentDebt: {
     what: 'What the government owes, as a percentage of a year of national output.',
-    caveat: 'The World Bank series covers central government only, so it can differ from the general government figures often quoted in the news.',
+    caveat: 'This is IMF general government gross debt. Level alone does not determine sustainability: who holds the debt, in what currency and at what interest rate matter as much.',
   },
   budgetBalance: {
     what: 'Government revenue minus spending, as a share of GDP. Negative values are deficits.',
@@ -156,7 +156,7 @@ const METRIC: Record<string, Partial<MetricExplainer>> = {
   militaryExpenditure: {
     what: 'Military spending as a percentage of GDP.',
     high: 'NATO members commit to at least 2%; countries in active conflict spend far more.',
-    link: { href: '/defense-ledger', label: 'Defense Ledger' },
+    link: { href: '/defense-ledger', label: 'Defence Ledger' },
   },
   internetUsers: {
     what: 'The share of the population that used the internet in the past three months.',

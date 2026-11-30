@@ -1,30 +1,28 @@
 'use client';
 
-// Small dismissable banner shown at the top of the dashboard the
-// first time a visitor lands, directing them to the /learn starter
-// guide. Persists dismissal in localStorage so it doesn't nag
-// returning users. Rendered client-side (localStorage guard).
+// Small dismissable banner shown at the top of the dashboard,
+// directing visitors to the /learn starter guide. Server-rendered so
+// it takes its space before first paint; readers who dismissed it are
+// hidden by the `learn-banner-dismissed` class the root layout's head
+// script sets from localStorage.
 
 import { useEffect, useState } from 'react';
-
-const KEY = 'learn_banner_dismissed_v1';
+import { LEARN_BANNER_KEY } from '../lib/learnBanner';
 
 export default function LearnBanner() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
     try {
-      const dismissed = window.localStorage.getItem(KEY);
-      if (!dismissed) setVisible(true);
+      if (window.localStorage.getItem(LEARN_BANNER_KEY)) setVisible(false);
     } catch {
-      // Ignore storage failures — banner just stays hidden.
+      // Storage unavailable: keep showing the banner.
     }
   }, []);
 
   const dismiss = () => {
     setVisible(false);
-    try { window.localStorage.setItem(KEY, '1'); } catch { /* ignore */ }
+    try { window.localStorage.setItem(LEARN_BANNER_KEY, '1'); } catch { /* ignore */ }
   };
 
   if (!visible) return null;
@@ -33,7 +31,7 @@ export default function LearnBanner() {
     <div
       role="region"
       aria-label="Beginner\u2019s guide callout"
-      className="max-w-7xl mx-auto mb-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/20 px-4 py-3 flex items-start sm:items-center gap-3"
+      className="learn-banner max-w-7xl mx-auto mb-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/20 px-4 py-3 flex items-start sm:items-center gap-3"
     >
       <span className="text-2xl shrink-0" aria-hidden>🎓</span>
       <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">

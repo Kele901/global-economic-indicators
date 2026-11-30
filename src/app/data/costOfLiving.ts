@@ -253,7 +253,7 @@ export const transportationData = [
 
 export const transportationList = [
   { key: 'ticket', label: 'One-way Ticket (Local Transport)', color: '#6366f1' },
-  { key: 'gasoline', label: 'Gasoline (1 liter)', color: '#10b981' },
+  { key: 'gasoline', label: 'Gasoline (1 litre)', color: '#10b981' },
 ];
 
 export const restaurantList = [
@@ -263,10 +263,10 @@ export const restaurantList = [
 ];
 
 export const beveragesList = [
-  { key: 'domesticBeer', label: 'Domestic Beer (0.5 liter draught)', color: '#6366f1' },
-  { key: 'importedBeer', label: 'Imported Beer (0.33 liter bottle)', color: '#10b981' },
-  { key: 'coke', label: 'Coke/Pepsi (0.33 liter bottle)', color: '#f59e42' },
-  { key: 'water', label: 'Water (0.33 liter bottle)', color: '#8b5cf6' },
+  { key: 'domesticBeer', label: 'Domestic Beer (0.5 litre draught)', color: '#6366f1' },
+  { key: 'importedBeer', label: 'Imported Beer (0.33 litre bottle)', color: '#10b981' },
+  { key: 'coke', label: 'Coke/Pepsi (0.33 litre bottle)', color: '#f59e42' },
+  { key: 'water', label: 'Water (0.33 litre bottle)', color: '#8b5cf6' },
   { key: 'cappuccino', label: 'Cappuccino (regular)', color: '#ef4444' },
 ];
 

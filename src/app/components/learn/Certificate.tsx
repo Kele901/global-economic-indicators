@@ -110,7 +110,7 @@ export default function Certificate({ isDarkMode, studentName, completionDate, o
             &ldquo;A Beginner&apos;s Guide to the Global Economy&rdquo;
           </text>
           <text x="400" y="380" textAnchor="middle" fontFamily="Georgia, serif" fontSize="13" fill="#6b7280">
-            covering money, prices, trade, debt, climate, defense, resources and AI.
+            covering money, prices, trade, debt, climate, defence, resources and AI.
           </text>
           <text x="400" y="450" textAnchor="middle" fontFamily="Georgia, serif" fontSize="12" fill="#78350f" letterSpacing="4">
             AWARDED {dateStr.toUpperCase()}

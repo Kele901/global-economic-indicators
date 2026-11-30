@@ -370,7 +370,7 @@ const ReserveCurrencyChart: React.FC<ReserveCurrencyChartProps> = ({ isDarkMode 
           <div className={`text-sm ${themeColors.textSecondary} space-y-1`}>
             <p>• USD dominance has declined from 71.1% (2000) to {latestData.USD}% ({latestData.year})</p>
             <p>• CNY entered IMF SDR basket in 2016, now at {latestData.CNY}% of reserves</p>
-            <p>• EUR share stabilized around 20% after eurozone debt crisis</p>
+            <p>• EUR share stabilised around 20% after eurozone debt crisis</p>
             <p>• AUD and CAD emerged as reserve currencies post-2012</p>
           </div>
         </div>

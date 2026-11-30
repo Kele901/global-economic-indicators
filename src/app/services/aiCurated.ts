@@ -9,7 +9,7 @@ export const CURATED_LAST_UPDATED = '2025-10-15';
 
 // Roster of AI-relevant economies (Stanford AI Index Chapter 4 leaders +
 // EU + notable emerging). Colour palette avoids collisions with the
-// trade / climate / defense / debt palettes.
+// trade / climate / defence / debt palettes.
 export interface AiCountryMeta {
   iso3: string;
   wbKey: string;    // matches worldbank.ts COUNTRY_NAMES

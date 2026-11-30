@@ -7,6 +7,8 @@ export const metadata: Metadata = withOgImage('/politics-ledger/match', {
     'Answer twelve statements on the economy and society, see where you sit on the ideological map, and find your nearest parties and governments across 47 countries.',
   keywords: 'political quiz, political compass, which party am I, political match, ideology test, left right quiz',
   alternates: { canonical: '/politics-ledger/match' },
+  // A quiz with little standing text; kept reachable but out of the index.
+  robots: { index: false, follow: true },
   openGraph: {
     type: 'website',
     title: 'Find your political match across 47 countries',

@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import type { fetchGlobalData } from '../../services/worldbank';
+import type { GlobalData as FullGlobalData } from '../../services/worldbank';
 import { COUNTRY_KEYS, type CountryKey } from '../../utils/countryMappings';
 import { countryName, theme as devTheme, type Theme } from '../development/ui';
 
 export { Panel, Stat, ChapterMeta, ChartLoading, EmptyNote, countryName, fmt } from '../development/ui';
 
-export type GlobalData = Awaited<ReturnType<typeof fetchGlobalData>>;
+// The snapshot series the inflation page reads; the page server-renders them.
+export type GlobalData = Pick<FullGlobalData, 'inflationRates' | 'unemploymentRates' | 'exchangeRate' | 'cpiData' | 'interestRates'>;
 
 export interface InflationChapterProps {
   isDarkMode: boolean;

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache } from "./clientCache";
+import { debugLog } from '../lib/log';
 
 // FX rate service backed by two sources:
 //   - FRED daily H.10 series → historical depth (annual averages back to 1990, YTD start,
@@ -186,7 +187,7 @@ async function fetchFredUsdHistory(meta: CurrencyRateMeta): Promise<CurrencyRate
     if (history) clientCache.set(cacheKey, history, 1000 * 60 * 60 * 24);
     return history;
   } catch (error: any) {
-    console.error(`❌ Error fetching FRED FX ${meta.pair}:`, error.message);
+    console.error(`Error fetching FRED FX ${meta.pair}:`, error.message);
     return null;
   }
 }
@@ -239,7 +240,7 @@ async function fetchFrankfurterSnapshot(): Promise<FrankfurterSnapshot | null> {
     clientCache.set(cacheKey, snapshot, 1000 * 60 * 60);
     return snapshot;
   } catch (error: any) {
-    console.warn(`⚠️ Frankfurter fetch failed: ${error.message}`);
+    console.warn(`Frankfurter fetch failed: ${error.message}`);
     return null;
   }
 }
@@ -382,9 +383,9 @@ async function chunkedParallel<T, R>(
 }
 
 export async function fetchAllCurrencyRates(): Promise<{ [id: string]: CurrencyRateHistory }> {
-  console.log('💱 ========================================');
-  console.log('💱 Fetching FX Rates (FRED + Frankfurter)...');
-  console.log('💱 ========================================');
+  debugLog('========================================');
+  debugLog('Fetching FX Rates (FRED + Frankfurter)...');
+  debugLog('========================================');
 
   // Frankfurter is a separate origin (not Akamai), so it can go in parallel with
   // the batched FRED fetches — one HTTP call regardless of pair count.
@@ -483,12 +484,12 @@ export async function fetchAllCurrencyRates(): Promise<{ [id: string]: CurrencyR
 
   const usdCount = USD_FX_PAIRS.filter(m => out[m.id]).length;
   const liveCount = Object.values(out).filter(h => h.liveSource === 'Frankfurter').length;
-  console.log(`💱 Fetched ${Object.keys(out).length} pairs (${usdCount} USD + ${crossesBuilt} crosses; ${liveCount} live via Frankfurter)`);
+  debugLog(`Fetched ${Object.keys(out).length} pairs (${usdCount} USD + ${crossesBuilt} crosses; ${liveCount} live via Frankfurter)`);
   return out;
 }
 
 export function clearCurrencyRatesCache(): void {
   USD_FX_PAIRS.forEach(m => clientCache.delete(`currency_rate_${m.id}`));
   clientCache.delete('frankfurter_snapshot_v1');
-  console.log('✅ Cleared FX rates cached data (FRED + Frankfurter)');
+  debugLog('Cleared FX rates cached data (FRED + Frankfurter)');
 }

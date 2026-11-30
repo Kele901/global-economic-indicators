@@ -4,7 +4,7 @@
 
 export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = {
   '/politics-ledger': [
-    { href: '/defense-ledger',   label: 'Defense Ledger' },
+    { href: '/defense-ledger',   label: 'Defence Ledger' },
     { href: '/development',      label: 'Development Ledger' },
     { href: '/inequality',       label: 'Inequality Ledger' },
     { href: '/cultural-capital', label: 'Cultural Capital' },
@@ -25,11 +25,11 @@ export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = 
   '/trade-ledger': [
     { href: '/trade-network',    label: 'Trade Network' },
     { href: '/economic-gravity', label: 'Economic Gravity' },
-    { href: '/defense-ledger',   label: 'Defense Ledger' },
+    { href: '/defense-ledger',   label: 'Defence Ledger' },
     { href: '/resources',        label: 'Resource Atlas' },
   ],
   '/migration-ledger': [
-    { href: '/labor-ledger',     label: 'Labor Ledger' },
+    { href: '/labor-ledger',     label: 'Labour Ledger' },
     { href: '/climate-ledger',   label: 'Climate Ledger' },
     { href: '/inequality',       label: 'Inequality Ledger' },
     { href: '/cultural-capital', label: 'Cultural Capital' },
@@ -41,13 +41,13 @@ export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = 
     { href: '/outlook',          label: 'Forecasts & Outlook' },
   ],
   '/ai-ledger': [
-    { href: '/labor-ledger',     label: 'Labor Ledger' },
+    { href: '/labor-ledger',     label: 'Labour Ledger' },
     { href: '/technology',       label: 'Technology' },
     { href: '/energy-ledger',    label: 'Energy Ledger' },
-    { href: '/defense-ledger',   label: 'Defense Ledger' },
+    { href: '/defense-ledger',   label: 'Defence Ledger' },
   ],
   '/health-ledger': [
-    { href: '/labor-ledger',     label: 'Labor Ledger' },
+    { href: '/labor-ledger',     label: 'Labour Ledger' },
     { href: '/climate-ledger',   label: 'Climate Ledger' },
     { href: '/inequality',       label: 'Inequality Ledger' },
     { href: '/development',      label: 'Development Ledger' },
@@ -55,7 +55,7 @@ export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = 
   '/energy-ledger': [
     { href: '/climate-ledger',   label: 'Climate Ledger' },
     { href: '/resources',        label: 'Resource Atlas' },
-    { href: '/defense-ledger',   label: 'Defense Ledger' },
+    { href: '/defense-ledger',   label: 'Defence Ledger' },
     { href: '/trade-ledger',     label: 'Trade Ledger' },
   ],
   '/labor-ledger': [
@@ -66,7 +66,7 @@ export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = 
   ],
   '/inequality': [
     { href: '/development',      label: 'Development Ledger' },
-    { href: '/labor-ledger',     label: 'Labor Ledger' },
+    { href: '/labor-ledger',     label: 'Labour Ledger' },
     { href: '/health-ledger',    label: 'Health Ledger' },
     { href: '/migration-ledger', label: 'Migration Ledger' },
   ],
@@ -74,14 +74,14 @@ export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = 
     { href: '/inequality',       label: 'Inequality Ledger' },
     { href: '/health-ledger',    label: 'Health Ledger' },
     { href: '/climate-ledger',   label: 'Climate Ledger' },
-    { href: '/labor-ledger',     label: 'Labor Ledger' },
+    { href: '/labor-ledger',     label: 'Labour Ledger' },
     { href: '/development/where-do-you-stand', label: 'Global Income Calculator' },
   ],
   '/inflation': [
     { href: '/inflation-calculator', label: 'Inflation Calculator' },
     { href: '/monetary-policy',  label: 'Monetary Policy' },
     { href: '/outlook',          label: 'Economic Outlook' },
-    { href: '/labor-ledger',     label: 'Labor Ledger' },
+    { href: '/labor-ledger',     label: 'Labour Ledger' },
     { href: '/currency-hierarchy', label: 'Currency Hierarchy' },
     { href: '/global-heatmap?metric=inflationRates&view=choropleth', label: 'Global Heatmap' },
   ],

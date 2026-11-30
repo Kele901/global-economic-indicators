@@ -4,6 +4,9 @@ import { GUIDES } from './data/guides';
 import { INSIGHTS } from './data/insights';
 import { COUNTRY_KEY_TO_SLUG } from './utils/countryMappings';
 import { isCountryIndexed } from './lib/indexing';
+import { METRIC_GROUPS } from './data/dashboardMetrics';
+import { getSnapshotMeta } from '../server/snapshot';
+import { NAV_GROUPS } from './lib/navigation';
 
 type Freq = MetadataRoute.Sitemap[number]['changeFrequency'];
 
@@ -15,11 +18,11 @@ interface Route {
 }
 
 // Bump the matching date when a section's written content or curated data
-// changes. Only CORE, which renders live API data, uses the build time.
+// changes. CORE and the indicator pages use the data snapshot's refresh time.
 const TOPICS_UPDATED = '2026-10-30';
 const TOOLS_UPDATED = '2026-10-01';
 const LEARN_UPDATED = '2026-10-30';
-const SITE_UPDATED = '2026-10-30';
+const SITE_UPDATED = '2026-11-30';
 
 // Hub pages and the live dashboards that change most often.
 const CORE: Route[] = [
@@ -43,11 +46,7 @@ const TOPICS: Route[] = [
   { path: '/economic-cycles', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/currency-hierarchy', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/economic-gravity', changeFrequency: 'weekly', priority: 0.7 },
-  { path: '/trading-places', changeFrequency: 'weekly', priority: 0.8 },
-  { path: '/trade-network', changeFrequency: 'weekly', priority: 0.8 },
-  { path: '/cultural-capital', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/politics-ledger', changeFrequency: 'weekly', priority: 0.8 },
-  { path: '/politics-ledger/match', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/defense-ledger', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/climate-ledger', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/trade-ledger', changeFrequency: 'weekly', priority: 0.8 },
@@ -90,7 +89,8 @@ const dated = (routes: Route[], lastModified: string): Route[] =>
 
 // /embed/[type] is intentionally excluded: those are iframe payloads, not pages.
 // Tool-only pages (watchlist, embed builder and gallery) carry little text and
-// are left out too; they stay reachable from the navigation.
+// are left out too, as are the noindexed pages (political match quiz, trading
+// places, trade network, cultural capital); all stay reachable from the navigation.
 export default function sitemap(): MetadataRoute.Sitemap {
   const guideRoutes: Route[] = GUIDES.map((g) => ({
     path: `/guides/${g.slug}`,
@@ -113,14 +113,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: `/development/${slug}`, changeFrequency: 'monthly' as Freq, priority: 0.6 },
   ]);
 
-  const buildTime = new Date().toISOString();
+  const indicatorRoutes: Route[] = [
+    { path: '/indicators', changeFrequency: 'daily', priority: 0.8 },
+    ...METRIC_GROUPS.map((group) => ({
+      path: `/indicators/${group.slug}`,
+      changeFrequency: 'daily' as Freq,
+      priority: 0.8,
+    })),
+  ];
+
+  const hubRoutes: Route[] = NAV_GROUPS.flatMap((group) =>
+    group.hub ? [{ path: group.hub.href, changeFrequency: 'monthly' as Freq, priority: 0.6 }] : [],
+  );
+
+  const dataRefreshed = getSnapshotMeta().generatedAt;
 
   return [
-    ...dated(CORE, buildTime),
+    ...dated(CORE, dataRefreshed),
+    ...dated(indicatorRoutes, dataRefreshed),
     ...dated(TOPICS, TOPICS_UPDATED),
     ...dated(TOOLS, TOOLS_UPDATED),
     ...dated(LEARN, LEARN_UPDATED),
     ...dated(SITE, SITE_UPDATED),
+    ...dated(hubRoutes, SITE_UPDATED),
     ...guideRoutes,
     ...dated([{ path: '/insights', changeFrequency: 'weekly', priority: 0.8, lastModified: INSIGHTS[0]?.date }], SITE_UPDATED),
     ...insightRoutes,

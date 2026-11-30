@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache } from "./clientCache";
+import { debugLog, debugWarn } from '../lib/log';
 
 // Timestamp for the curated era annotations that ride alongside the live
 // commodity data on /resources (super-cycle break-points, petrostate labels,
@@ -111,15 +112,15 @@ async function fetchCommodityHistory(meta: CommoditySeriesMeta): Promise<Commodi
     const cacheKey = `commodity_${meta.id}`;
     const cached = clientCache.get<CommodityHistory>(cacheKey);
     if (cached) {
-      console.log(`✅ Using cached commodity data for ${meta.label}`);
+      debugLog(`Using cached commodity data for ${meta.label}`);
       return cached;
     }
 
-    console.log(`🛢️ Fetching commodity ${meta.label} (${meta.seriesId})...`);
+    debugLog(`Fetching commodity ${meta.label} (${meta.seriesId})...`);
     const obs = await fetchRawObservations(meta.seriesId);
 
     if (obs.length === 0) {
-      console.warn(`⚠️ No commodity data for ${meta.label}`);
+      debugWarn(`No commodity data for ${meta.label}`);
       return null;
     }
 
@@ -153,10 +154,10 @@ async function fetchCommodityHistory(meta: CommoditySeriesMeta): Promise<Commodi
     };
 
     clientCache.set(cacheKey, history, 1000 * 60 * 60 * 24);
-    console.log(`✅ ${meta.label}: ${annual.length} years, latest ${latest?.date} = ${latest?.value.toFixed(2)}`);
+    debugLog(`${meta.label}: ${annual.length} years, latest ${latest?.date} = ${latest?.value.toFixed(2)}`);
     return history;
   } catch (error: any) {
-    console.error(`❌ Error fetching commodity ${meta.label}:`, error.message);
+    console.error(`Error fetching commodity ${meta.label}:`, error.message);
     return null;
   }
 }
@@ -165,9 +166,9 @@ async function fetchCommodityHistory(meta: CommoditySeriesMeta): Promise<Commodi
 // Fetches are chunked (3 concurrent) with a small pause between chunks to avoid
 // tripping FRED's Akamai edge protection.
 export async function fetchAllCommodityPrices(): Promise<{ [id: string]: CommodityHistory }> {
-  console.log('🛢️ ========================================');
-  console.log('🛢️ Fetching Commodity Prices (FRED)...');
-  console.log('🛢️ ========================================');
+  debugLog('========================================');
+  debugLog('Fetching Commodity Prices (FRED)...');
+  debugLog('========================================');
 
   const results = await chunkedParallel(COMMODITY_SERIES, 3, fetchCommodityHistory, 200);
 
@@ -178,11 +179,11 @@ export async function fetchAllCommodityPrices(): Promise<{ [id: string]: Commodi
     }
   });
 
-  console.log(`🛢️ Commodity prices fetched: ${Object.keys(out).length}/${COMMODITY_SERIES.length} series`);
+  debugLog(`Commodity prices fetched: ${Object.keys(out).length}/${COMMODITY_SERIES.length} series`);
   return out;
 }
 
 export function clearCommodityCache(): void {
   COMMODITY_SERIES.forEach(m => clientCache.delete(`commodity_${m.id}`));
-  console.log('✅ Cleared commodity cached data');
+  debugLog('Cleared commodity cached data');
 }

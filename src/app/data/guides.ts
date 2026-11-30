@@ -90,7 +90,7 @@ const GUIDE_ENTRIES: Omit<Guide, 'published' | 'updated'>[] = [
     slug: 'understanding-employment-data',
     title: 'Understanding Employment Data',
     blurb:
-      'What unemployment and employment metrics really measure, their limitations, and how to interpret labor market data across countries.',
+      'What unemployment and employment metrics really measure, their limitations, and how to interpret labour market data across countries.',
     topic: 'Foundations',
     level: 'Beginner',
     minutes: 6,

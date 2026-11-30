@@ -126,7 +126,7 @@ const CulturalHeatmapChart: React.FC<CulturalHeatmapChartProps> = ({
         </div>
       </div>
       <p className={`text-sm mb-4 ${themeColors.textSecondary}`}>
-        Normalized scores across cultural metrics (darker = stronger)
+        Normalised scores across cultural metrics (darker = stronger)
       </p>
 
       <div className="overflow-x-auto">

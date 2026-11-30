@@ -1,7 +1,7 @@
 'use client';
 
 // Health Ledger — 8 chapters on global health. Mirrors the AI /
-// Trade / Migration / Debt / Climate / Defense Ledger pattern.
+// Trade / Migration / Debt / Climate / Defence Ledger pattern.
 // Live WB indicators (SH.XPD.CHEX.GD.ZS, SP.DYN.LE00.IN,
 // SH.DYN.MORT) joined with curated WHO GHED, GBD, JHU GHS Index,
 // Pharma R&D and WHO Mental Health Atlas snapshots.

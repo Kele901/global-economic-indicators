@@ -94,17 +94,17 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
 
   unemploymentRate: {
     title: 'Unemployment Rate',
-    description: 'The percentage of the labor force that is jobless and actively seeking employment.',
-    formula: 'Unemployment Rate = (Unemployed People / Labor Force) × 100',
+    description: 'The percentage of the labour force that is jobless and actively seeking employment.',
+    formula: 'Unemployment Rate = (Unemployed People / Labour Force) × 100',
     interpretation: 'Lower rates indicate a stronger job market and economy. Very low rates may lead to wage inflation, while high rates suggest economic weakness.',
     implications: [
-      'Indicates labor market health and economic strength',
+      'Indicates labour market health and economic strength',
       'Affects consumer spending and economic growth',
       'Influences wage levels and inflation',
       'Impacts government social spending and tax revenue',
       'Affects political stability and social cohesion'
     ],
-    dataSource: 'National Labor Offices, World Bank',
+    dataSource: 'National Labour Offices, World Bank',
     frequency: 'Monthly',
     units: 'Percentage (%)',
     relatedMetrics: ['GDP Growth', 'Interest Rate', 'Wage Growth', 'Consumer Confidence']
@@ -116,16 +116,16 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     formula: 'Employment Rate = (Employed People / Working-Age Population) × 100',
     interpretation: 'Higher rates indicate more people are working and contributing to economic output. This metric complements the unemployment rate.',
     implications: [
-      'Shows labor force participation and economic activity',
+      'Shows labour force participation and economic activity',
       'Indicates productive capacity of the economy',
       'Affects tax revenue and social security contributions',
       'Influences consumer spending and economic growth',
       'Reflects demographic and social trends'
     ],
-    dataSource: 'National Labor Offices, World Bank',
+    dataSource: 'National Labour Offices, World Bank',
     frequency: 'Monthly',
     units: 'Percentage (%)',
-    relatedMetrics: ['Unemployment Rate', 'Labor Force Participation', 'GDP Growth', 'Wage Growth']
+    relatedMetrics: ['Unemployment Rate', 'Labour Force Participation', 'GDP Growth', 'Wage Growth']
   },
 
   employmentRates: {
@@ -134,16 +134,16 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     formula: 'Employment Rate = (Employed People / Working-Age Population) × 100',
     interpretation: 'Higher rates indicate more people are working and contributing to economic output. This metric complements the unemployment rate.',
     implications: [
-      'Shows labor force participation and economic activity',
+      'Shows labour force participation and economic activity',
       'Indicates productive capacity of the economy',
       'Affects tax revenue and social security contributions',
       'Influences consumer spending and economic growth',
       'Reflects demographic and social trends'
     ],
-    dataSource: 'National Labor Offices, World Bank',
+    dataSource: 'National Labour Offices, World Bank',
     frequency: 'Monthly',
     units: 'Percentage (%)',
-    relatedMetrics: ['Unemployment Rate', 'Labor Force Participation', 'GDP Growth', 'Wage Growth']
+    relatedMetrics: ['Unemployment Rate', 'Labour Force Participation', 'GDP Growth', 'Wage Growth']
   },
 
   governmentDebt: {
@@ -242,7 +242,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     formula: 'Population Growth = ((Current Population - Previous Population) / Previous Population) × 100',
     interpretation: 'Positive growth indicates population increase, negative growth indicates population decline. Growth rates affect economic potential and demand.',
     implications: [
-      'Affects labor supply and economic growth potential',
+      'Affects labour supply and economic growth potential',
       'Influences housing demand and real estate markets',
       'Impacts government services and infrastructure needs',
       'Affects consumer spending and market size',
@@ -255,9 +255,9 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
   },
 
   laborProductivity: {
-    title: 'Labor Productivity',
-    description: 'The amount of economic output produced per hour of labor, measuring economic efficiency.',
-    formula: 'Labor Productivity = GDP / Total Hours Worked',
+    title: 'Labour Productivity',
+    description: 'The amount of economic output produced per hour of labour, measuring economic efficiency.',
+    formula: 'Labour Productivity = GDP / Total Hours Worked',
     interpretation: 'Higher productivity indicates more efficient production and higher living standards. Growth in productivity drives long-term economic growth.',
     implications: [
       'Drives long-term economic growth and living standards',
@@ -305,7 +305,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     dataSource: 'National Statistical Offices, OECD, UNESCO',
     frequency: 'Annually',
     units: 'Percentage of GDP (%)',
-    relatedMetrics: ['Labor Productivity', 'GDP Growth', 'Technology Investment', 'Trade Balance']
+    relatedMetrics: ['Labour Productivity', 'GDP Growth', 'Technology Investment', 'Trade Balance']
   },
 
   energyConsumption: {
@@ -328,8 +328,8 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
 
   // Economic Gravity Specific Metrics
   economicCenterOfGravity: {
-    title: 'Economic Center of Gravity',
-    description: 'The geographic center point where global economic activity is concentrated, calculated based on GDP distribution across regions.',
+    title: 'Economic Centre of Gravity',
+    description: 'The geographic centre point where global economic activity is concentrated, calculated based on GDP distribution across regions.',
     formula: 'Center = Σ(Region GDP × Geographic Coordinates) / Total Global GDP',
     interpretation: 'Shows how economic power has shifted geographically over time. Movement indicates changing patterns of global economic dominance.',
     implications: [
@@ -360,15 +360,15 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     dataSource: 'Historical Economic Research, World Bank, IMF',
     frequency: 'Historical Analysis',
     units: 'Percentage of global GDP (%)',
-    relatedMetrics: ['Economic Center of Gravity', 'GDP Growth', 'Trade Balance', 'Population Growth']
+    relatedMetrics: ['Economic Centre of Gravity', 'GDP Growth', 'Trade Balance', 'Population Growth']
   },
 
   // Currency Hierarchy Metrics
   currencyStrength: {
     title: 'Currency Strength Index',
-    description: 'A composite measure of a currency\'s value relative to other major currencies, considering trade, investment, and economic factors.',
-    formula: 'Strength = Weighted average of exchange rates + Economic fundamentals + Trade factors',
-    interpretation: 'Higher values indicate stronger currency. Influenced by interest rates, economic growth, political stability, and trade balance.',
+    description: 'How much a major currency has gained or lost against the US dollar over a chosen period (one week to one year), on a -100 to +100 scale. Each currency is compared with the dollar only; there is no trade weighting.',
+    formula: 'Strength = % change vs USD over the period × 10 × period factor (5 for one week, 2 for one month, 1 otherwise), capped at ±100; USD = 0',
+    interpretation: 'Positive values mean the currency appreciated against the dollar over the period; negative values mean it depreciated. For a trade-weighted view, see the real effective exchange rate chart on the Currency Hierarchy page.',
     implications: [
       'Affects international trade competitiveness',
       'Influences inflation and import costs',
@@ -376,9 +376,9 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
       'Affects tourism and cross-border spending',
       'Influences central bank policy decisions'
     ],
-    dataSource: 'Central Banks, Forex Markets, IMF',
-    frequency: 'Real-time',
-    units: 'Index value',
+    dataSource: 'Federal Reserve H.10 daily exchange rates (FRED)',
+    frequency: 'Daily',
+    units: 'Index, -100 to +100',
     relatedMetrics: ['Interest Rate', 'Trade Balance', 'GDP Growth', 'Inflation Rate']
   },
 
@@ -403,7 +403,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
   economicSimilarityAnalysis: {
     title: 'Economic Similarity Analysis',
     description: 'A multi-dimensional analysis that compares countries based on multiple economic indicators to determine their economic similarity and clustering patterns.',
-    formula: 'Similarity Score = Weighted average of normalized differences across GDP, inflation, FDI, trade balance, government spending, labor productivity, and Gini coefficient',
+    formula: 'Similarity Score = Weighted average of normalised differences across GDP, inflation, FDI, trade balance, government spending, labour productivity, and Gini coefficient',
     interpretation: 'Lower similarity scores indicate more similar economies. Countries closer together on the scatter plot have more similar economic characteristics and may be suitable for similar policy approaches.',
     implications: [
       'Helps identify economic clusters and regional patterns',
@@ -415,14 +415,14 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     dataSource: 'World Bank, IMF, National Statistical Offices',
     frequency: 'Quarterly',
     units: 'Similarity Index (0-100)',
-    relatedMetrics: ['GDP Growth', 'Inflation Rate', 'FDI', 'Trade Balance', 'Government Spending', 'Labor Productivity', 'Gini Coefficient']
+    relatedMetrics: ['GDP Growth', 'Inflation Rate', 'FDI', 'Trade Balance', 'Government Spending', 'Labour Productivity', 'Gini Coefficient']
   },
 
-  // Labor Market Indicators
+  // Labour Market Indicators
   laborForceParticipation: {
-    title: 'Labor Force Participation Rate',
+    title: 'Labour Force Participation Rate',
     description: 'The percentage of the working-age population (15+) that is economically active, either employed or actively seeking employment.',
-    formula: 'Labor Force Participation = (Labor Force / Working-Age Population) × 100',
+    formula: 'Labour Force Participation = (Labour Force / Working-Age Population) × 100',
     interpretation: 'Higher rates indicate greater economic activity and productive capacity. Rates vary by demographics, culture, and economic development level.',
     implications: [
       'Affects overall economic output and tax revenue',
@@ -431,7 +431,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
       'Reflects gender equality and social policies',
       'Affects long-term economic growth potential'
     ],
-    dataSource: 'National Labor Offices, World Bank',
+    dataSource: 'National Labour Offices, World Bank',
     frequency: 'Quarterly',
     units: 'Percentage (%)',
     relatedMetrics: ['Employment Rate', 'Unemployment Rate', 'GDP Growth', 'Population Growth']
@@ -439,8 +439,8 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
 
   youthUnemployment: {
     title: 'Youth Unemployment Rate',
-    description: 'The unemployment rate among youth aged 15-24, a key indicator of labor market health and future economic prospects.',
-    formula: 'Youth Unemployment = (Unemployed Youth / Youth Labor Force) × 100',
+    description: 'The unemployment rate among youth aged 15-24, a key indicator of labour market health and future economic prospects.',
+    formula: 'Youth Unemployment = (Unemployed Youth / Youth Labour Force) × 100',
     interpretation: 'Youth unemployment is typically 2-3 times higher than overall unemployment. High levels can indicate education-job mismatches and future economic challenges.',
     implications: [
       'Affects long-term career prospects and earnings',
@@ -449,17 +449,17 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
       'Affects education and training policy',
       'Influences migration patterns'
     ],
-    dataSource: 'National Labor Offices, ILO, World Bank',
+    dataSource: 'National Labour Offices, ILO, World Bank',
     frequency: 'Quarterly',
     units: 'Percentage (%)',
-    relatedMetrics: ['Unemployment Rate', 'Education Expenditure', 'GDP Growth', 'Labor Force Participation']
+    relatedMetrics: ['Unemployment Rate', 'Education Expenditure', 'GDP Growth', 'Labour Force Participation']
   },
 
   femaleLaborForce: {
-    title: 'Female Labor Force Participation Rate',
-    description: 'The percentage of female working-age population (15+) that is economically active, reflecting gender equality in labor markets.',
-    formula: 'Female Participation = (Female Labor Force / Female Working-Age Population) × 100',
-    interpretation: 'Higher rates indicate better gender equality and economic utilization of human capital. OECD average is around 65%.',
+    title: 'Female Labour Force Participation Rate',
+    description: 'The percentage of female working-age population (15+) that is economically active, reflecting gender equality in labour markets.',
+    formula: 'Female Participation = (Female Labour Force / Female Working-Age Population) × 100',
+    interpretation: 'Higher rates indicate better gender equality and economic utilisation of human capital. OECD average is around 65%.',
     implications: [
       'Reflects gender equality and social development',
       'Affects household income and consumer spending',
@@ -467,10 +467,10 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
       'Impacts family structure and birth rates',
       'Affects policy on childcare and parental leave'
     ],
-    dataSource: 'National Labor Offices, World Bank, ILO',
+    dataSource: 'National Labour Offices, World Bank, ILO',
     frequency: 'Quarterly',
     units: 'Percentage (%)',
-    relatedMetrics: ['Labor Force Participation', 'GDP Growth', 'Education Expenditure', 'Social Spending']
+    relatedMetrics: ['Labour Force Participation', 'GDP Growth', 'Education Expenditure', 'Social Spending']
   },
 
   // Fiscal Indicators
@@ -500,7 +500,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     implications: [
       'Affects public health and life expectancy',
       'Influences government budget and fiscal policy',
-      'Impacts economic productivity and labor supply',
+      'Impacts economic productivity and labour supply',
       'Affects insurance markets and private sector',
       'Influences pharmaceutical and healthcare industries'
     ],
@@ -525,22 +525,22 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     dataSource: 'UNESCO, OECD, World Bank',
     frequency: 'Annually',
     units: 'Percentage of GDP (%)',
-    relatedMetrics: ['Labor Productivity', 'GDP Growth', 'Unemployment Rate', 'R&D Spending']
+    relatedMetrics: ['Labour Productivity', 'GDP Growth', 'Unemployment Rate', 'R&D Spending']
   },
 
   militaryExpenditure: {
     title: 'Military Expenditure',
-    description: 'Military expenditure as a percentage of GDP, indicating defense spending priorities.',
-    formula: 'Military Expenditure = (Defense Spending / GDP) × 100',
-    interpretation: 'Global average is around 2% of GDP. Higher levels reflect security concerns, geopolitical tensions, or defense industry presence.',
+    description: 'Military expenditure as a percentage of GDP, indicating defence spending priorities.',
+    formula: 'Military Expenditure = (Defence Spending / GDP) × 100',
+    interpretation: 'Global average is around 2% of GDP. Higher levels reflect security concerns, geopolitical tensions, or defence industry presence.',
     implications: [
       'Affects fiscal space for other government priorities',
       'Influences geopolitical relationships and alliances',
-      'Impacts defense industry and employment',
+      'Impacts defence industry and employment',
       'Affects government debt and fiscal sustainability',
       'Influences international security dynamics'
     ],
-    dataSource: 'SIPRI, World Bank, National Defense Ministries',
+    dataSource: 'SIPRI, World Bank, National Defence Ministries',
     frequency: 'Annually',
     units: 'Percentage of GDP (%)',
     relatedMetrics: ['Government Spending', 'Budget Balance', 'GDP Growth', 'Government Debt']
@@ -589,7 +589,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     interpretation: 'OECD average is around 34% of GDP. Higher levels indicate greater public sector role and service provision capacity.',
     implications: [
       'Determines government spending capacity',
-      'Affects economic incentives and behavior',
+      'Affects economic incentives and behaviour',
       'Influences income distribution',
       'Impacts business investment decisions',
       'Affects fiscal sustainability'
@@ -748,8 +748,8 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
 
   // Financial & Investment
   marketCapitalization: {
-    title: 'Market Capitalization',
-    description: 'Market capitalization of listed domestic companies as a percentage of GDP, reflecting stock market depth.',
+    title: 'Market Capitalisation',
+    description: 'Market capitalisation of listed domestic companies as a percentage of GDP, reflecting stock market depth.',
     formula: 'Market Cap = (Total Listed Company Value / GDP) × 100',
     interpretation: 'Higher values indicate developed capital markets. Developed markets often exceed 100% of GDP.',
     implications: [
@@ -780,7 +780,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     dataSource: 'National Statistical Offices, World Bank',
     frequency: 'Quarterly',
     units: 'Percentage of GDP (%)',
-    relatedMetrics: ['GDP Growth', 'Interest Rate', 'Market Capitalization', 'FDI']
+    relatedMetrics: ['GDP Growth', 'Interest Rate', 'Market Capitalisation', 'FDI']
   },
 
   // Economic Structure
@@ -812,7 +812,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
       'Affects food security and rural livelihoods',
       'Influences environmental sustainability',
       'Impacts trade patterns',
-      'Affects urbanization trends'
+      'Affects urbanisation trends'
     ],
     dataSource: 'National Statistical Offices, World Bank, FAO',
     frequency: 'Quarterly',
@@ -824,9 +824,9 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     title: 'Manufacturing Value Added',
     description: 'Manufacturing sector\'s contribution to GDP as a percentage, indicating industrial capacity.',
     formula: 'Manufacturing = (Manufacturing Sector Output / GDP) × 100',
-    interpretation: 'Typically 10-25% in industrialized economies. Higher levels indicate strong industrial base.',
+    interpretation: 'Typically 10-25% in industrialised economies. Higher levels indicate strong industrial base.',
     implications: [
-      'Reflects industrialization and development level',
+      'Reflects industrialisation and development level',
       'Affects employment and wage levels',
       'Influences export competitiveness',
       'Impacts technological advancement',
@@ -835,7 +835,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     dataSource: 'National Statistical Offices, World Bank, UNIDO',
     frequency: 'Quarterly',
     units: 'Percentage of GDP (%)',
-    relatedMetrics: ['Services Value Added', 'Agriculture Value Added', 'Exports', 'Labor Productivity']
+    relatedMetrics: ['Services Value Added', 'Agriculture Value Added', 'Exports', 'Labour Productivity']
   },
 
   householdConsumption: {
@@ -859,7 +859,7 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
   newBusinessDensity: {
     title: 'New Business Density',
     description: 'New businesses registered per 1,000 people ages 15-64, indicating entrepreneurial activity.',
-    formula: 'Business Density = (New Business Registrations / Working-Age Population in thousands)',
+    formula: 'New Business Density = (New Limited-Liability Company Registrations / Population aged 15-64) × 1,000',
     interpretation: 'Higher values indicate entrepreneurial dynamism. Developed economies typically have 5-15 per 1,000.',
     implications: [
       'Reflects entrepreneurial ecosystem strength',
@@ -913,17 +913,17 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
 
   unemploymentRates: {
     title: 'Unemployment Rate',
-    description: 'The percentage of the labor force that is jobless and actively seeking employment.',
-    formula: 'Unemployment Rate = (Unemployed People / Labor Force) × 100',
+    description: 'The percentage of the labour force that is jobless and actively seeking employment.',
+    formula: 'Unemployment Rate = (Unemployed People / Labour Force) × 100',
     interpretation: 'Lower rates indicate a stronger job market and economy. Very low rates may lead to wage inflation, while high rates suggest economic weakness.',
     implications: [
-      'Indicates labor market health and economic strength',
+      'Indicates labour market health and economic strength',
       'Affects consumer spending and economic growth',
       'Influences wage levels and inflation',
       'Impacts government social spending and tax revenue',
       'Affects political stability and social cohesion'
     ],
-    dataSource: 'National Labor Offices, World Bank',
+    dataSource: 'National Labour Offices, World Bank',
     frequency: 'Monthly',
     units: 'Percentage (%)',
     relatedMetrics: ['GDP Growth', 'Interest Rate', 'Wage Growth', 'Consumer Confidence']

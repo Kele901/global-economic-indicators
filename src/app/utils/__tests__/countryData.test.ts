@@ -101,12 +101,19 @@ describe('countryData helpers', () => {
   });
 
   describe('worldYoY', () => {
-    it('computes year-over-year change of the world total', () => {
-      // 2023 total (USA+China): 215. 2022 total (USA+China+India): 255. India 2023 is 0.
-      // Since India 2023 is 0, latest year total is 215 vs prior 2022 total 255 = -15.68%.
+    it('skips a thinly reported latest year', () => {
+      // 2023 has 2 of 3 countries (below 80% coverage), so 2022 (255) is compared with 2021 (230).
       const yoy = worldYoY(series);
       expect(yoy).not.toBeNull();
-      expect(yoy!).toBeCloseTo(((215 - 255) / 255) * 100, 2);
+      expect(yoy!).toBeCloseTo(((255 - 230) / 230) * 100, 2);
+    });
+
+    it('compares only countries reported in both years', () => {
+      const rows: CountryData[] = [
+        { year: 2022, USA: 100, China: 50, Brazil: 10, India: 40, UK: 20 },
+        { year: 2023, USA: 110, China: 55, Brazil: 11, India: 44 },
+      ];
+      expect(worldYoY(rows)!).toBeCloseTo(10, 6);
     });
 
     it('returns null when only one year of data', () => {

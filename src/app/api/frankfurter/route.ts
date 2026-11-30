@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
 import { memoizeUpstream } from '../_lib/upstreamCache';
+import { debugLog } from '../../lib/log';
 
 // Frankfurter API proxy — free, no auth required, ECB-backed FX reference rates.
 // Docs: https://frankfurter.dev/
@@ -45,7 +46,7 @@ export async function GET(request: NextRequest) {
       url += `&symbols=${encodeURIComponent(symbols)}`;
     }
 
-    console.log(`[Frankfurter API Route] ${endpoint} ${base} ${symbols ?? '(all)'}${start ? ` ${start}..${end ?? ''}` : ''}`);
+    debugLog(`[Frankfurter API Route] ${endpoint} ${base} ${symbols ?? '(all)'}${start ? ` ${start}..${end ?? ''}` : ''}`);
 
     const data = await memoizeUpstream(
       `frankfurter:${endpoint}:${base}:${symbols ?? ''}:${start ?? ''}:${end ?? ''}`,

@@ -10,6 +10,7 @@ import {
   culturalEmploymentByCountry,
   featureFilmsByCountry,
 } from "../data/culturalMetrics";
+import { debugLog } from '../lib/log';
 
 export interface HeritageSite {
   name: string;
@@ -64,7 +65,7 @@ export async function fetchHeritageSitesList(): Promise<HeritageSite[]> {
     const cacheKey = 'unesco_heritage_sites_list';
     const cached = clientCache.get<HeritageSite[]>(cacheKey);
     if (cached) {
-      console.log('Using cached heritage sites list');
+      debugLog('Using cached heritage sites list');
       return cached;
     }
 
@@ -93,7 +94,7 @@ export async function fetchCulturalStaticData(): Promise<CulturalStaticData> {
     const cacheKey = 'cultural_static_data_v1';
     const cached = clientCache.get<CulturalStaticData>(cacheKey);
     if (cached) {
-      console.log('Using cached cultural static data');
+      debugLog('Using cached cultural static data');
       return cached;
     }
 
@@ -137,5 +138,5 @@ export async function fetchCulturalStaticData(): Promise<CulturalStaticData> {
 export function clearCulturalCache(): void {
   clientCache.delete('cultural_static_data_v1');
   clientCache.delete('unesco_heritage_sites_list');
-  console.log('Cleared cultural cached data');
+  debugLog('Cleared cultural cached data');
 }

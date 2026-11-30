@@ -36,7 +36,7 @@ export default function MonetaryPolicyRegimesGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">What Is a Monetary Regime?</h2>
             <p className="mb-4 text-base leading-relaxed">
-              A monetary regime is the institutional framework that governs how money is created, how exchange rates are anchored (or left to float), and how central banks relate to governments and markets. It is not just a policy stance on a given day but the set of constraints and expectations that shape behavior over years or decades. Each regime tends to leave a signature on inflation dynamics, growth volatility, and the way financial crises unfold.
+              A monetary regime is the institutional framework that governs how money is created, how exchange rates are anchored (or left to float), and how central banks relate to governments and markets. It is not just a policy stance on a given day but the set of constraints and expectations that shape behaviour over years or decades. Each regime tends to leave a signature on inflation dynamics, growth volatility, and the way financial crises unfold.
             </p>
             <div className={`p-4 rounded-lg ${isDarkMode ? 'bg-gray-800' : 'bg-gray-100'}`}>
               <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
@@ -84,7 +84,7 @@ export default function MonetaryPolicyRegimesGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">The Great Inflation (1971&ndash;1982)</h2>
             <p className="mb-4 text-base leading-relaxed">
-              Floating exchange rates removed an external anchor just as oil shocks and wage-price spirals hit. Many central banks struggled to anchor expectations; political pressure sometimes favored short-run growth over price stability. Federal Reserve Chair Arthur Burns is often associated with insufficiently tight policy relative to rising inflation, illustrating how credibility can erode when the public doubts the central bank&apos;s commitment.
+              Floating exchange rates removed an external anchor just as oil shocks and wage-price spirals hit. Many central banks struggled to anchor expectations; political pressure sometimes favoured short-run growth over price stability. Federal Reserve Chair Arthur Burns is often associated with insufficiently tight policy relative to rising inflation, illustrating how credibility can erode when the public doubts the central bank&apos;s commitment.
             </p>
             <p className="mb-4 text-base leading-relaxed">
               Paul Volcker&apos;s tenure brought &ldquo;shock therapy&rdquo;: the federal funds rate reached roughly twenty percent as the Fed squeezed demand to break inflation psychology. The cost included a deep recession, but it also restored the idea that the central bank could and would prioritize stable money over immediate popularity.
@@ -116,7 +116,7 @@ export default function MonetaryPolicyRegimesGuide() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold mb-4">Current Normalization</h2>
+            <h2 className="text-2xl font-semibold mb-4">Current Normalisation</h2>
             <p className="mb-4 text-base leading-relaxed">
               Post-pandemic supply disruptions and demand recovery brought the highest inflation in decades across many economies. Central banks embarked on one of the fastest hiking cycles since the Volcker years. Financial stress reappeared in episodes such as the March 2023 failure of Silicon Valley Bank, highlighting how rapid rate increases can destabilize institutions that relied on cheap funding and long-duration assets.
             </p>
@@ -130,10 +130,10 @@ export default function MonetaryPolicyRegimesGuide() {
               <h2 className={`text-sm font-semibold uppercase tracking-wide mb-2 ${isDarkMode ? 'text-emerald-400' : 'text-emerald-700'}`}>Key Takeaways</h2>
               <ul className={`text-sm space-y-1.5 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
                 <li>&bull; A monetary regime is the durable rulebook for money creation, exchange rates, and central bank power&mdash;not just the level of interest rates today.</li>
-                <li>&bull; Hard anchors (gold, dollar-gold) can stabilize prices but create adjustment strains and, under Bretton Woods, internal contradictions like the Triffin dilemma.</li>
+                <li>&bull; Hard anchors (gold, dollar-gold) can stabilise prices but create adjustment strains and, under Bretton Woods, internal contradictions like the Triffin dilemma.</li>
                 <li>&bull; Losing credibility is costly to regain; Volcker-style tightening showed recessions can be the price of restoring trust in low inflation.</li>
                 <li>&bull; The Great Moderation combined credible targets with financial innovation that also built fragility; the QE era expanded tools and balance sheets in ways markets still digest.</li>
-                <li>&bull; Normalization after shocks is inherently bumpy: rapid hikes stress banks and markets, while shrinking large balance sheets remains an unfinished experiment.</li>
+                <li>&bull; Normalisation after shocks is inherently bumpy: rapid hikes stress banks and markets, while shrinking large balance sheets remains an unfinished experiment.</li>
               </ul>
             </div>
           </section>

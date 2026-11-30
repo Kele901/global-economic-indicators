@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache, CacheKeys } from "./clientCache";
+import { debugLog, debugWarn } from '../lib/log';
 
 // FRED Series IDs for US Economic Indicators
 const FRED_SERIES = {
@@ -18,8 +19,9 @@ const FRED_SERIES = {
   LABOR_PRODUCTIVITY: 'OPHNFB', // Nonfarm Business Sector: Real Output Per Hour
   GOVERNMENT_SPENDING: 'GCEC1', // Government Consumption Expenditures
   RD_SPENDING: 'Y694RC1Q027SBEA', // Research and Development Expenditures
-  ENERGY_CONSUMPTION: 'TOTALENUSA', // Total Energy Consumption (Quadrillion BTU)
-  
+  // No energy-use series: FRED discontinued TOTALENUSA (HTTP 400), and its
+  // unit (quadrillion BTU) never matched World Bank EG.USE.PCAP.KG.OE.
+
   // Additional Economic Indicators
   GDP_PER_CAPITA: 'A939RC0Q052SBEA', // Real gross domestic product per capita
   CURRENT_ACCOUNT: 'NETFI', // Net Capital Account, Flow (USD)
@@ -35,18 +37,18 @@ const FRED_SERIES = {
   CO2_EMISSIONS: 'EMISSCO2TOTVTTTOUSA', // Total CO2 Emissions From All Sectors, All Fuels (Million Metric Tons)
   
   // Top 10 High-Impact Additional Indicators
-  LABOR_FORCE_PARTICIPATION: 'CIVPART', // Labor Force Participation Rate
+  LABOR_FORCE_PARTICIPATION: 'CIVPART', // Labour Force Participation Rate
   BUDGET_BALANCE: 'FYFSGDA188S', // Federal Surplus or Deficit as Percent of GDP
   HEALTHCARE_EXPENDITURE: 'DHLCRG3Q086SBEA', // Personal consumption expenditures: Health care (chain-type quantity index)
   EDUCATION_EXPENDITURE: 'G160191A027NBEA', // Government total expenditures: Education
   YOUTH_UNEMPLOYMENT: 'LNS14000012', // Unemployment Rate - 16-19 yrs.
   MANUFACTURING_VALUE_ADDED: 'VAPGDPMA', // Value Added by Private Industries: Manufacturing as a Percentage of GDP
   HOUSEHOLD_CONSUMPTION: 'DPCERG3A086NBEA', // Personal Consumption Expenditures
-  FEMALE_LABOR_FORCE: 'LNS11300002', // Labor Force Participation Rate - Women
+  FEMALE_LABOR_FORCE: 'LNS11300002', // Labour Force Participation Rate - Women
   
   // Advanced Economic & Development Indicators
   MILITARY_EXPENDITURE: 'FDEFX', // Federal Defense Consumption Expenditures
-  MARKET_CAPITALIZATION: 'DDDM01USA156NWDB', // Market capitalization of listed domestic companies (% of GDP) for United States
+  MARKET_CAPITALIZATION: 'DDDM01USA156NWDB', // Market capitalisation of listed domestic companies (% of GDP) for United States
   PUBLIC_DEBT_SERVICE: 'A091RC1Q027SBEA', // Federal government: Interest payments
   SERVICES_VALUE_ADDED: 'VAPGDPSPI', // Value Added by Private Services-Producing Industries as a Percentage of GDP
   AGRICULTURAL_VALUE_ADDED: 'VAPGDPAFH', // Value Added by Agriculture, Forestry, Fishing, and Hunting as a Percentage of GDP
@@ -92,23 +94,23 @@ async function fetchFREDSeries(
       const cached = clientCache.get<USADataPoint[]>(cacheKey);
       
       if (cached) {
-        console.log(`Using cached FRED data for ${seriesId}`);
+        debugLog(`Using cached FRED data for ${seriesId}`);
         return cached;
       }
 
       // Use Next.js API route to avoid CORS issues
       const url = `/api/fred?series_id=${seriesId}&observation_start=${startDate}&observation_end=${endDate}`;
       
-      console.log(`🔍 FRED: Fetching ${seriesId} via API route...`);
+      debugLog(`FRED: Fetching ${seriesId} via API route...`);
       
       const response = await axios.get<FREDResponse>(url, { 
         timeout: 10000
       });
       
-      console.log(`✅ FRED: Received response for ${seriesId}, status: ${response.status}`);
+      debugLog(`FRED: Received response for ${seriesId}, status: ${response.status}`);
       
       if (!response.data || !response.data.observations) {
-        console.warn(`No FRED data found for series ${seriesId}`);
+        debugWarn(`No FRED data found for series ${seriesId}`);
         return [];
       }
 
@@ -137,26 +139,20 @@ async function fetchFREDSeries(
       // Cache for 24 hours
       clientCache.set(cacheKey, result, 1000 * 60 * 60 * 24);
       
-      console.log(`FRED: Found ${result.length} years of data for ${seriesId}`);
+      debugLog(`FRED: Found ${result.length} years of data for ${seriesId}`);
       return result;
       
     } catch (error: any) {
-      const isLastAttempt = attempt === retries - 1;
-      
-      console.error(`❌ FRED Error for ${seriesId} (attempt ${attempt + 1}/${retries}):`, {
-        message: error.message,
-        response: error.response?.data,
-        status: error.response?.status
-      });
-      
-      if (isLastAttempt) {
-        console.error(`💥 FRED FAILED for ${seriesId} after ${retries} attempts`);
+      const status: number | undefined = error.response?.status;
+      // A 4xx (other than rate limiting) means a bad or discontinued series;
+      // retrying only repeats the failure.
+      const isClientError = status !== undefined && status >= 400 && status < 500 && status !== 429;
+      if (isClientError || attempt === retries - 1) {
+        console.warn(`FRED: ${seriesId} unavailable (${status ?? error.message})`);
         return [];
       }
-      
-      // Wait before retry with exponential backoff
+
       const waitTime = 1000 * Math.pow(2, attempt);
-      console.warn(`Retry attempt ${attempt + 1}/${retries} for ${seriesId} after ${waitTime}ms`);
       await new Promise(resolve => setTimeout(resolve, waitTime));
     }
   }
@@ -208,11 +204,17 @@ export async function fetchUSADataFromFRED(): Promise<{
   privateInvestment: USADataPoint[];
 }> {
   try {
-    console.log('🇺🇸 ========================================');
-    console.log('🇺🇸 FRED API: Fetching comprehensive US data via API route');
-    console.log('🇺🇸 ========================================');
+    debugLog('========================================');
+    debugLog('FRED API: Fetching comprehensive US data via API route');
+    debugLog('========================================');
     const startTime = Date.now();
     
+    // These values fill gaps in World Bank series for the USA, so only series
+    // in the World Bank's unit are used. The rest (dollar totals and indices
+    // standing in for % of GDP, for example) would plot as impossible values
+    // in the latest years, so they are skipped.
+    const notComparable = (): Promise<USADataPoint[]> => Promise.resolve([]);
+
     const results = await Promise.allSettled([
       fetchFREDSeries(FRED_SERIES.INTEREST_RATE),
       fetchFREDSeries(FRED_SERIES.EMPLOYMENT_RATE),
@@ -222,38 +224,37 @@ export async function fetchUSADataFromFRED(): Promise<{
       fetchFREDSeries(FRED_SERIES.GDP_GROWTH),
       fetchFREDSeries(FRED_SERIES.CPI),
       fetchFREDSeries(FRED_SERIES.POPULATION_GROWTH),
-      fetchFREDSeries(FRED_SERIES.FDI),
-      fetchFREDSeries(FRED_SERIES.TRADE_BALANCE),
-      fetchFREDSeries(FRED_SERIES.GOVERNMENT_SPENDING),
-      fetchFREDSeries(FRED_SERIES.LABOR_PRODUCTIVITY),
-      fetchFREDSeries(FRED_SERIES.RD_SPENDING),
-      fetchFREDSeries(FRED_SERIES.ENERGY_CONSUMPTION),
+      notComparable(), // FDI: US$ millions vs % of GDP
+      notComparable(), // Trade balance: US$ millions vs trade % of GDP
+      notComparable(), // Government spending: US$ billions vs % of GDP
+      notComparable(), // Labour productivity: index vs constant PPP $
+      notComparable(), // R&D: US$ millions vs % of GDP
       fetchFREDSeries(FRED_SERIES.GDP_PER_CAPITA),
-      fetchFREDSeries(FRED_SERIES.CURRENT_ACCOUNT),
-      fetchFREDSeries(FRED_SERIES.GROSS_CAPITAL_FORMATION),
-      fetchFREDSeries(FRED_SERIES.RESERVES),
-      fetchFREDSeries(FRED_SERIES.EXCHANGE_RATE_INDEX),
-      fetchFREDSeries(FRED_SERIES.TERTIARY_ENROLLMENT),
-      fetchFREDSeries(FRED_SERIES.TAX_REVENUE),
-      fetchFREDSeries(FRED_SERIES.DOMESTIC_CREDIT),
-      fetchFREDSeries(FRED_SERIES.EXPORTS),
-      fetchFREDSeries(FRED_SERIES.IMPORTS),
-      fetchFREDSeries(FRED_SERIES.HIGHTECH_EXPORTS),
-      fetchFREDSeries(FRED_SERIES.CO2_EMISSIONS),
+      notComparable(), // Current account: US$ billions vs % of GDP
+      notComparable(), // Gross capital formation: US$ billions vs % of GDP
+      notComparable(), // Reserves: US$ millions vs months of imports
+      notComparable(), // Exchange rate: dollar index vs LCU per US$
+      notComparable(), // Tertiary: attainment share vs gross enrolment
+      notComparable(), // Tax revenue: US$ billions vs % of GDP
+      notComparable(), // Domestic credit: US$ billions vs % of GDP
+      notComparable(), // Exports: US$ billions vs % of GDP
+      notComparable(), // Imports: US$ billions vs % of GDP
+      notComparable(), // High-tech exports: production index vs % of manufactured exports
+      notComparable(), // CO2: million tonnes total vs tonnes per capita
       fetchFREDSeries(FRED_SERIES.LABOR_FORCE_PARTICIPATION),
       fetchFREDSeries(FRED_SERIES.BUDGET_BALANCE),
-      fetchFREDSeries(FRED_SERIES.HEALTHCARE_EXPENDITURE),
-      fetchFREDSeries(FRED_SERIES.EDUCATION_EXPENDITURE),
+      notComparable(), // Health spending: quantity index vs % of GDP
+      notComparable(), // Education spending: US$ billions vs % of GDP
       fetchFREDSeries(FRED_SERIES.YOUTH_UNEMPLOYMENT),
       fetchFREDSeries(FRED_SERIES.MANUFACTURING_VALUE_ADDED),
-      fetchFREDSeries(FRED_SERIES.HOUSEHOLD_CONSUMPTION),
+      notComparable(), // Household consumption: price index vs % of GDP
       fetchFREDSeries(FRED_SERIES.FEMALE_LABOR_FORCE),
       fetchFREDSeries(FRED_SERIES.MILITARY_EXPENDITURE),
       fetchFREDSeries(FRED_SERIES.MARKET_CAPITALIZATION),
-      fetchFREDSeries(FRED_SERIES.PUBLIC_DEBT_SERVICE),
+      notComparable(), // Interest payments: US$ billions vs % of revenue
       fetchFREDSeries(FRED_SERIES.SERVICES_VALUE_ADDED),
       fetchFREDSeries(FRED_SERIES.AGRICULTURAL_VALUE_ADDED),
-      fetchFREDSeries(FRED_SERIES.PRIVATE_INVESTMENT)
+      notComparable(), // Private investment: US$ billions vs % of GDP
     ]);
 
     const [
@@ -270,7 +271,6 @@ export async function fetchUSADataFromFRED(): Promise<{
       governmentSpending,
       laborProductivity,
       rdSpending,
-      energyConsumption,
       gdpPerCapitaPPP,
       currentAccount,
       grossCapitalFormation,
@@ -298,11 +298,12 @@ export async function fetchUSADataFromFRED(): Promise<{
       agriculturalValueAdded,
       privateInvestment
     ] = results.map(result => result.status === 'fulfilled' ? result.value : []);
+    const energyConsumption: USADataPoint[] = [];
 
     const elapsedTime = Date.now() - startTime;
     const failedCount = results.filter(r => r.status === 'rejected').length;
     
-    console.log(`FRED: Fetched US data in ${elapsedTime}ms (${failedCount} failures)`);
+    debugLog(`FRED: Fetched US data in ${elapsedTime}ms (${failedCount} failures)`);
 
     return {
       interestRates,
@@ -398,7 +399,7 @@ export function clearFREDCache(): void {
   Object.values(FRED_SERIES).forEach(seriesId => {
     clientCache.delete(`fred_${seriesId}`);
   });
-  console.log('Cleared all FRED cached data');
+  debugLog('Cleared all FRED cached data');
 }
 
 // US Technology Data from FRED
@@ -418,9 +419,9 @@ export interface USATechData {
 // Fetch US Technology data from FRED
 export async function fetchUSATechDataFromFRED(): Promise<USATechData> {
   try {
-    console.log('🔬🇺🇸 ========================================');
-    console.log('🔬🇺🇸 FRED API: Fetching US Technology Data');
-    console.log('🔬🇺🇸 ========================================');
+    debugLog('========================================');
+    debugLog('FRED API: Fetching US Technology Data');
+    debugLog('========================================');
     const startTime = Date.now();
     
     const results = await Promise.allSettled([
@@ -453,20 +454,20 @@ export async function fetchUSATechDataFromFRED(): Promise<USATechData> {
     const failedCount = results.filter(r => r.status === 'rejected').length;
     const successCount = results.filter(r => r.status === 'fulfilled').length;
     
-    console.log(`🔬🇺🇸 FRED Tech: Fetched in ${elapsedTime}ms (${successCount} success, ${failedCount} failures)`);
+    debugLog(`FRED Tech: Fetched in ${elapsedTime}ms (${successCount} success, ${failedCount} failures)`);
     
     // Log data availability
-    console.log('🔬🇺🇸 Data availability:');
-    console.log(`   - Patents (US): ${patentsGranted.length} years`);
-    console.log(`   - Patents (All): ${patentsTotal.length} years`);
-    console.log(`   - R&D Spending: ${rdSpending.length} years`);
-    console.log(`   - R&D Private: ${rdPrivate.length} years`);
-    console.log(`   - R&D Government: ${rdGovernment.length} years`);
-    console.log(`   - Advanced Tech Exports: ${advancedTechExports.length} years`);
-    console.log(`   - ICT Services Exports: ${ictServicesExports.length} years`);
-    console.log(`   - STEM Employment: ${stemEmployment.length} years`);
-    console.log(`   - Computer Employment: ${computerEmployment.length} years`);
-    console.log(`   - Internet Users: ${internetUsers.length} years`);
+    debugLog('Data availability:');
+    debugLog(`   - Patents (US): ${patentsGranted.length} years`);
+    debugLog(`   - Patents (All): ${patentsTotal.length} years`);
+    debugLog(`   - R&D Spending: ${rdSpending.length} years`);
+    debugLog(`   - R&D Private: ${rdPrivate.length} years`);
+    debugLog(`   - R&D Government: ${rdGovernment.length} years`);
+    debugLog(`   - Advanced Tech Exports: ${advancedTechExports.length} years`);
+    debugLog(`   - ICT Services Exports: ${ictServicesExports.length} years`);
+    debugLog(`   - STEM Employment: ${stemEmployment.length} years`);
+    debugLog(`   - Computer Employment: ${computerEmployment.length} years`);
+    debugLog(`   - Internet Users: ${internetUsers.length} years`);
 
     return {
       patentsGranted,

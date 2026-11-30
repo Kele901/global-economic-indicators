@@ -100,8 +100,8 @@ export default function DebtBuildupWaterfall({ isDarkMode, governmentDebt }: Pro
       steps={steps}
       title={`How ${meta?.name ?? 'This Country'} Built Its Debt Ratio`}
       subtitle={span
-        ? `Annual change in central government debt as a share of GDP, ${span.from} to ${span.to}. Red bars added to the ratio, green bars reduced it.`
-        : 'Annual change in central government debt as a share of GDP.'}
+        ? `Annual change in general government gross debt as a share of GDP, ${span.from} to ${span.to}. Red bars added to the ratio, green bars reduced it.`
+        : 'Annual change in general government gross debt as a share of GDP.'}
       provenance={<ChartMeta sourceId="wb-government-debt" isDarkMode={isDarkMode} />}
       valueFormat={v => `${v.toFixed(0)}%`}
       yLabel="Debt, % of GDP"

@@ -187,7 +187,7 @@ export default function GuidesIndexPage() {
               Open the glossary &rarr;
             </Link>
             <Link href="/learn" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
-              Take the 23-lesson course &rarr;
+              Take the beginner course &rarr;
             </Link>
             <Link href="/methodology" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
               Read the methodology &rarr;

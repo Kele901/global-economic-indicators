@@ -1,5 +1,6 @@
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+import { debugLog } from '../lib/log';
 
 export interface ChartDownloadOptions {
   format: 'png' | 'jpg' | 'pdf' | 'csv';
@@ -23,8 +24,8 @@ export const downloadChartAsImage = async (
   options: ChartDownloadOptions
 ): Promise<void> => {
   try {
-    console.log('Starting image download for element:', chartElement);
-    console.log('Element dimensions:', chartElement.offsetWidth, 'x', chartElement.offsetHeight);
+    debugLog('Starting image download for element:', chartElement);
+    debugLog('Element dimensions:', chartElement.offsetWidth, 'x', chartElement.offsetHeight);
     
     // Verify the element has content
     if (chartElement.offsetWidth === 0 || chartElement.offsetHeight === 0) {
@@ -61,27 +62,27 @@ export const downloadChartAsImage = async (
       const chartCanvas = chartElement.querySelector('canvas');
       const chartSvg = chartElement.querySelector('svg');
       
-      console.log('Found chart elements - Canvas:', !!chartCanvas, 'SVG:', !!chartSvg);
+      debugLog('Found chart elements - Canvas:', !!chartCanvas, 'SVG:', !!chartSvg);
       
       // If we find a canvas or SVG, use that for better quality
       if (chartCanvas) {
         chartContentElement = chartCanvas as HTMLElement;
-        console.log('Using canvas element for capture');
+        debugLog('Using canvas element for capture');
       } else if (chartSvg) {
         // SVG elements need to be cast to Element first, then to HTMLElement
         chartContentElement = chartSvg as unknown as HTMLElement;
-        console.log('Using SVG element for capture');
+        debugLog('Using SVG element for capture');
       } else {
-        console.log('Using container element for capture');
+        debugLog('Using container element for capture');
       }
       
-      console.log('Capturing chart with element:', chartContentElement);
-      console.log('Content element dimensions:', chartContentElement.offsetWidth, 'x', chartContentElement.offsetHeight);
+      debugLog('Capturing chart with element:', chartContentElement);
+      debugLog('Content element dimensions:', chartContentElement.offsetWidth, 'x', chartContentElement.offsetHeight);
       
       // Try to capture the chart with html2canvas
       let canvas;
       try {
-        console.log('Attempting primary html2canvas capture...');
+        debugLog('Attempting primary html2canvas capture...');
         canvas = await html2canvas(chartContentElement, {
           backgroundColor: options.backgroundColor || '#ffffff',
           scale: 1, // Start with scale 1 for testing
@@ -92,13 +93,13 @@ export const downloadChartAsImage = async (
           width: chartContentElement.offsetWidth || chartElement.offsetWidth,
           height: chartContentElement.offsetHeight || chartElement.offsetHeight
         });
-        console.log('Primary capture successful');
+        debugLog('Primary capture successful');
       } catch (html2canvasError) {
         console.error('Primary html2canvas failed, trying with minimal options:', html2canvasError);
         
         try {
           // Fallback: try with absolute minimal options
-          console.log('Attempting fallback capture...');
+          debugLog('Attempting fallback capture...');
           canvas = await html2canvas(chartContentElement, {
             backgroundColor: options.backgroundColor || '#ffffff',
             scale: 1,
@@ -108,12 +109,12 @@ export const downloadChartAsImage = async (
             removeContainer: false,
             foreignObjectRendering: false
           });
-          console.log('Fallback capture successful');
+          debugLog('Fallback capture successful');
         } catch (fallbackError) {
           console.error('Fallback html2canvas also failed:', fallbackError);
           
           // Last resort: try to capture the entire chart container
-          console.log('Trying to capture entire chart container as last resort...');
+          debugLog('Trying to capture entire chart container as last resort...');
           canvas = await html2canvas(chartElement, {
             backgroundColor: options.backgroundColor || '#ffffff',
             scale: 1,
@@ -123,11 +124,11 @@ export const downloadChartAsImage = async (
             removeContainer: false,
             foreignObjectRendering: false
           });
-          console.log('Last resort capture successful');
+          debugLog('Last resort capture successful');
         }
       }
 
-      console.log('Canvas created successfully:', canvas.width, 'x', canvas.height);
+      debugLog('Canvas created successfully:', canvas.width, 'x', canvas.height);
       
       const link = document.createElement('a');
       const filename = options.filename || `chart-${Date.now()}`;
@@ -141,7 +142,7 @@ export const downloadChartAsImage = async (
       }
       
       link.click();
-      console.log('Download link clicked for:', filename);
+      debugLog('Download link clicked for:', filename);
     } finally {
       // Restore original styles
       chartElement.style.zIndex = originalChartZIndex;
@@ -173,8 +174,8 @@ export const downloadChartAsPDF = async (
   options: ChartDownloadOptions
 ): Promise<void> => {
   try {
-    console.log('Starting PDF download for element:', chartElement);
-    console.log('Element dimensions:', chartElement.offsetWidth, 'x', chartElement.offsetHeight);
+    debugLog('Starting PDF download for element:', chartElement);
+    debugLog('Element dimensions:', chartElement.offsetWidth, 'x', chartElement.offsetHeight);
     
     // Verify the element has content
     if (chartElement.offsetWidth === 0 || chartElement.offsetHeight === 0) {
@@ -211,27 +212,27 @@ export const downloadChartAsPDF = async (
       const chartCanvas = chartElement.querySelector('canvas');
       const chartSvg = chartElement.querySelector('svg');
       
-      console.log('Found chart elements for PDF - Canvas:', !!chartCanvas, 'SVG:', !!chartSvg);
+      debugLog('Found chart elements for PDF - Canvas:', !!chartCanvas, 'SVG:', !!chartSvg);
       
       // If we find a canvas or SVG, use that for better quality
       if (chartCanvas) {
         chartContentElement = chartCanvas as HTMLElement;
-        console.log('Using canvas element for PDF capture');
+        debugLog('Using canvas element for PDF capture');
       } else if (chartSvg) {
         // SVG elements need to be cast to Element first, then to HTMLElement
         chartContentElement = chartSvg as unknown as HTMLElement;
-        console.log('Using SVG element for PDF capture');
+        debugLog('Using SVG element for PDF capture');
       } else {
-        console.log('Using container element for PDF capture');
+        debugLog('Using container element for PDF capture');
       }
       
-      console.log('Capturing chart for PDF with element:', chartContentElement);
-      console.log('Content element dimensions:', chartContentElement.offsetWidth, 'x', chartContentElement.offsetHeight);
+      debugLog('Capturing chart for PDF with element:', chartContentElement);
+      debugLog('Content element dimensions:', chartContentElement.offsetWidth, 'x', chartContentElement.offsetHeight);
       
       // Try to capture the chart with html2canvas for PDF
       let canvas;
       try {
-        console.log('Attempting primary html2canvas capture for PDF...');
+        debugLog('Attempting primary html2canvas capture for PDF...');
         canvas = await html2canvas(chartContentElement, {
           backgroundColor: options.backgroundColor || '#ffffff',
           scale: 1, // Start with scale 1 for testing
@@ -242,13 +243,13 @@ export const downloadChartAsPDF = async (
           width: chartContentElement.offsetWidth || chartElement.offsetWidth,
           height: chartContentElement.offsetHeight || chartElement.offsetHeight
         });
-        console.log('Primary PDF capture successful');
+        debugLog('Primary PDF capture successful');
       } catch (html2canvasError) {
         console.error('Primary html2canvas failed for PDF, trying with minimal options:', html2canvasError);
         
         try {
           // Fallback: try with absolute minimal options
-          console.log('Attempting fallback PDF capture...');
+          debugLog('Attempting fallback PDF capture...');
           canvas = await html2canvas(chartContentElement, {
             backgroundColor: options.backgroundColor || '#ffffff',
             scale: 1,
@@ -258,12 +259,12 @@ export const downloadChartAsPDF = async (
             removeContainer: false,
             foreignObjectRendering: false
           });
-          console.log('Fallback PDF capture successful');
+          debugLog('Fallback PDF capture successful');
         } catch (fallbackError) {
           console.error('Fallback html2canvas also failed for PDF:', fallbackError);
           
           // Last resort: try to capture the entire chart container
-          console.log('Trying to capture entire chart container for PDF as last resort...');
+          debugLog('Trying to capture entire chart container for PDF as last resort...');
           canvas = await html2canvas(chartElement, {
             backgroundColor: options.backgroundColor || '#ffffff',
             scale: 1,
@@ -273,11 +274,11 @@ export const downloadChartAsPDF = async (
             removeContainer: false,
             foreignObjectRendering: false
           });
-          console.log('Last resort PDF capture successful');
+          debugLog('Last resort PDF capture successful');
         }
       }
 
-      console.log('Canvas created successfully for PDF:', canvas.width, 'x', canvas.height);
+      debugLog('Canvas created successfully for PDF:', canvas.width, 'x', canvas.height);
       
       const imgData = canvas.toDataURL('image/png');
       const pdf = new jsPDF('landscape', 'mm', 'a4');
@@ -289,7 +290,7 @@ export const downloadChartAsPDF = async (
       
       const filename = options.filename || `chart-${Date.now()}`;
       pdf.save(`${filename}.pdf`);
-      console.log('PDF saved successfully:', filename);
+      debugLog('PDF saved successfully:', filename);
     } finally {
       // Restore original styles
       chartElement.style.zIndex = originalChartZIndex;
@@ -378,7 +379,7 @@ export const downloadChart = async (
   options: ChartDownloadOptions
 ): Promise<void> => {
   try {
-    console.log('downloadChart called with:', {
+    debugLog('downloadChart called with:', {
       element: chartElement,
       data: chartData,
       options

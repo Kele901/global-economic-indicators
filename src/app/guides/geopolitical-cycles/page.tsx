@@ -56,7 +56,7 @@ export default function GeopoliticalCyclesGuide() {
               privilege&rdquo; of the United States: the dollar&apos;s role lets America fund external
               deficits on easier terms than other countries. Historically, sterling filled this role before
               World War I; war finance, gold strains, and New York&apos;s deepening markets gradually
-              shifted the center to the dollar, cemented after 1945.
+              shifted the centre to the dollar, cemented after 1945.
             </p>
             <p className="mb-4 text-base leading-relaxed">
               The privilege is not fixed. IMF Currency Composition of Official Foreign Exchange Reserves
@@ -117,7 +117,7 @@ export default function GeopoliticalCyclesGuide() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold mb-4">The De-dollarization Debate</h2>
+            <h2 className="text-2xl font-semibold mb-4">The De-dollarisation Debate</h2>
             <p className="mb-4 text-base leading-relaxed">
               BRICS summits and China&apos;s promotion of the renminbi reflect political appetite for
               alternatives to dollar-centric plumbing. Yet practical substitutes remain limited: the euro
@@ -134,7 +134,7 @@ export default function GeopoliticalCyclesGuide() {
             <p className="mb-4 text-base leading-relaxed">
               Geopolitical risk often shows up as a higher required return on assets exposed to chokepoints,
               autocratic partners, or sanctions. Firms have diversified supply chains and brought production
-              closer to end markets (nearshoring, friend-shoring). Defense spending cycles respond to threat
+              closer to end markets (nearshoring, friend-shoring). Defence spending cycles respond to threat
               perceptions, creating sector-specific booms and busts. Sanctions and export controls can strand
               assets or suddenly close markets, so scenario analysis and country concentration matter as much
               as valuation multiples.
@@ -142,7 +142,7 @@ export default function GeopoliticalCyclesGuide() {
             <ul className={`list-disc ml-6 space-y-2 text-base leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
               <li>Watch the geopolitical risk premium in emerging-market spreads and equity volatility.</li>
               <li>Map supply chains for single-country or single-strait dependency.</li>
-              <li>Track fiscal plans tied to industrial policy and defense budgets.</li>
+              <li>Track fiscal plans tied to industrial policy and defence budgets.</li>
               <li>Stress-test portfolios for sanctions and asset-freeze scenarios.</li>
             </ul>
           </section>
@@ -154,7 +154,7 @@ export default function GeopoliticalCyclesGuide() {
               <li>&bull; Reserve currency status confers borrowing advantages and influence but can erode slowly, as COFER illustrates.</li>
               <li>&bull; The Thucydides Trap highlights structural tension between rising and ruling powers; history mixes war and cold peace.</li>
               <li>&bull; Wars and shocks reset monetary regimes and technology paths, leaving long shadows on cycles.</li>
-              <li>&bull; De-dollarization is politically loud but economically constrained by liquidity, convertibility, and networks.</li>
+              <li>&bull; De-dollarisation is politically loud but economically constrained by liquidity, convertibility, and networks.</li>
               <li>&bull; Portfolios should price sanctions risk, supply-chain geography, and defense-led fiscal shifts.</li>
             </ul>
           </div>

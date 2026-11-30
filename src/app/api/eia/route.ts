@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
 import { memoizeUpstream } from '../_lib/upstreamCache';
+import { debugLog } from '../../lib/log';
 
 // EIA v2 API proxy. Keeps the API key server-side.
 // Docs: https://www.eia.gov/opendata/documentation.php
@@ -37,7 +38,7 @@ export async function GET(request: NextRequest) {
     forwarded.append('api_key', apiKey);
 
     const url = `${EIA_API_BASE_URL}/${path.replace(/^\/+/, '')}?${forwarded.toString()}`;
-    console.log(`[EIA API Route] Fetching ${path}...`);
+    debugLog(`[EIA API Route] Fetching ${path}...`);
 
     // Key the memo on the full querystring minus the api_key so a
     // rotated key doesn't invalidate the whole cache namespace.

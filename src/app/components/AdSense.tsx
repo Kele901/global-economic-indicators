@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { adsAllowed, COOKIE_CONSENT_EVENT } from '../lib/cookieConsent';
+import { useEffect, useRef } from 'react';
 
 declare global {
   interface Window {
@@ -18,20 +17,7 @@ interface AdSenseProps {
 const AdSense: React.FC<AdSenseProps> = ({ className = '', show = true }) => {
   const adRef = useRef<HTMLDivElement>(null);
   const hasInitialized = useRef(false);
-  const [consent, setConsent] = useState(false);
-
-  useEffect(() => {
-    const sync = () => setConsent(adsAllowed());
-    sync();
-    window.addEventListener(COOKIE_CONSENT_EVENT, sync);
-    window.addEventListener('storage', sync);
-    return () => {
-      window.removeEventListener(COOKIE_CONSENT_EVENT, sync);
-      window.removeEventListener('storage', sync);
-    };
-  }, []);
-
-  const visible = show && consent;
+  const visible = show;
 
   useEffect(() => {
     if (!visible) return;

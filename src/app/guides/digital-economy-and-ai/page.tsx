@@ -2,6 +2,7 @@
 
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import GuideByline from '../../components/GuideByline';
+import { COUNTRY_COUNT } from '../../lib/siteStats';
 import ThemeToggle from '../../components/ThemeToggle';
 import { useEffect } from 'react';
 
@@ -30,7 +31,7 @@ export default function DigitalEconomyGuide() {
         <h1 className="text-3xl sm:text-4xl font-bold mb-4">The Digital Economy and AI</h1>
         <GuideByline slug="digital-economy-and-ai" isDarkMode={isDarkMode} />
         <p className={`text-sm mb-8 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-          How digitization is reshaping economies, what AI patent data reveals, and how to interpret the metrics of the digital transformation.
+          How digitisation is reshaping economies, what AI patent data reveals, and how to interpret the metrics of the digital transformation.
         </p>
 
         <div className="space-y-8">
@@ -86,7 +87,7 @@ export default function DigitalEconomyGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Economic Implications</h2>
             <p className="mb-4 text-base leading-relaxed">
-              Digitization creates both opportunities and challenges for economies. It enables
+              Digitisation creates both opportunities and challenges for economies. It enables
               smaller companies in developing nations to access global markets, reduces transaction
               costs, and improves efficiency across industries. However, it also concentrates
               market power among a few large platforms, disrupts traditional employment, and
@@ -107,7 +108,7 @@ export default function DigitalEconomyGuide() {
               includes dedicated tabs for Digital Infrastructure, AI &amp; Emerging Tech, Digital
               Economy, and Startups &amp; VC. Explore e-commerce adoption rates, digital payment
               penetration, AI patent trends, broadband subscriptions, and venture capital flows
-              across 30+ countries.
+              across {COUNTRY_COUNT} economies.
             </p>
           </section>
 

@@ -9,7 +9,7 @@ import { COUNTRY_SLUGS, COUNTRY_DISPLAY_NAMES } from '../utils/countryMappings';
 interface Crumb { label: string; href?: string; }
 
 const LEDGER_LABEL: Record<string, string> = {
-  'defense-ledger':   'Defense Ledger',
+  'defense-ledger':   'Defence Ledger',
   'climate-ledger':   'Climate Ledger',
   'trade-ledger':     'Trade Ledger',
   'migration-ledger': 'Migration Ledger',
@@ -17,7 +17,7 @@ const LEDGER_LABEL: Record<string, string> = {
   'ai-ledger':        'AI Ledger',
   'health-ledger':    'Health Ledger',
   'energy-ledger':    'Energy Ledger',
-  'labor-ledger':     'Labor Ledger',
+  'labor-ledger':     'Labour Ledger',
   'resources':        'Resource Atlas',
   'politics-ledger':  'Politics Ledger',
   'development':      'Development Ledger',

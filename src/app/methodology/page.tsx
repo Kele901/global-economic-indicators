@@ -39,16 +39,23 @@ export default function MethodologyPage() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Data Collection</h2>
             <p className="mb-4 text-base leading-relaxed">
-              Our platform retrieves data from multiple institutional APIs at the moment a user
-              visits a page. This approach ensures that the information displayed reflects the most
-              recent data available from each source. The primary data retrieval flow works as follows:
+              The core dataset is not fetched when you open a page. Once a day a scheduled job
+              downloads every series from the source institutions, checks it, and publishes it as a
+              fixed snapshot that the site is rebuilt from. Every reader therefore sees the same
+              numbers, pages load without waiting on third-party APIs, and the figures are present in
+              the page itself rather than filled in afterwards. The daily job works as follows:
             </p>
             <ol className={`list-decimal ml-6 mb-4 space-y-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-              <li>The client-side application requests data from our Next.js API routes, which act as proxy endpoints.</li>
-              <li>These server-side routes forward the request to the upstream data provider (e.g., World Bank, FRED) and handle CORS, rate limiting, and error recovery.</li>
-              <li>The response is parsed, normalized into a consistent format, and returned to the client.</li>
-              <li>The client stores the response in a local cache with a 24-hour time-to-live to minimize redundant API calls.</li>
+              <li>At 05:30 UTC the job requests each indicator from the World Bank, IMF, BIS, OECD and FRED APIs, pacing requests to stay inside each provider&apos;s rate limits.</li>
+              <li>Responses are converted to annual values per country (monthly and quarterly series are averaged over the calendar year) and combined using the source rules below.</li>
+              <li>The result is checked against the previous snapshot. If a series comes back with less than half of its previous data, usually because a provider is temporarily down, the previous version is kept. If more than a quarter of all series fail, the job stops and the site keeps serving the last good snapshot.</li>
+              <li>If anything changed, the new snapshot is committed and the site is rebuilt. Each page shows when the snapshot was refreshed and the latest year each source covers.</li>
             </ol>
+            <p className="mb-4 text-base leading-relaxed">
+              A few interactive tools, such as the technology and culture explorers, still request
+              their specialised series on demand through our server, which caches each upstream
+              response for between 5 minutes and 6 hours depending on how often the source updates.
+            </p>
             <p className="mb-4 text-base leading-relaxed">
               For indicators that lack reliable free APIs, we maintain curated static datasets
               compiled from official institutional reports and publications. These fallback datasets
@@ -64,7 +71,7 @@ export default function MethodologyPage() {
             <p className="mb-4 text-base leading-relaxed">
               Each metric displayed on the platform maps to a specific indicator code from its source
               database. This ensures traceability and allows users to verify values against the
-              original source. The table below summarizes key sources and their indicator categories.
+              original source. The table below summarises key sources and their indicator categories.
             </p>
             <div className="overflow-x-auto">
               <table className={`w-full text-sm ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
@@ -76,44 +83,46 @@ export default function MethodologyPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-700/30">
-                  <tr><td className="py-2 pr-4">World Bank</td><td className="py-2 pr-4">GDP, trade, employment, R&amp;D, patents, internet, broadband</td><td className="py-2">Annual (1-2 year lag)</td></tr>
-                  <tr><td className="py-2 pr-4">FRED</td><td className="py-2 pr-4">U.S. interest rates, money supply, employment, tech indicators</td><td className="py-2">Monthly/Quarterly</td></tr>
-                  <tr><td className="py-2 pr-4">IMF</td><td className="py-2 pr-4">Government debt, exchange rates, balance of payments</td><td className="py-2">Annual/Quarterly</td></tr>
-                  <tr><td className="py-2 pr-4">OECD</td><td className="py-2 pr-4">STEM graduates, R&amp;D personnel, labor statistics</td><td className="py-2">Annual</td></tr>
-                  <tr><td className="py-2 pr-4">WIPO</td><td className="py-2 pr-4">Patent filings, trademark applications</td><td className="py-2">Annual</td></tr>
-                  <tr><td className="py-2 pr-4">ITU</td><td className="py-2 pr-4">Internet users, mobile subscriptions, broadband</td><td className="py-2">Annual</td></tr>
-                  <tr><td className="py-2 pr-4">Eurostat</td><td className="py-2 pr-4">EU R&amp;D expenditure, high-tech trade</td><td className="py-2">Annual</td></tr>
-                  <tr><td className="py-2 pr-4">BIS</td><td className="py-2 pr-4">Central bank policy rates</td><td className="py-2">Daily/Monthly</td></tr>
+                  <tr><td className="py-2 pr-4">World Bank (World Development Indicators)</td><td className="py-2 pr-4">Growth, inflation, labour market, trade, public spending, development, governance and environment series: most charts on the site</td><td className="py-2">Annual (1-2 year lag)</td></tr>
+                  <tr><td className="py-2 pr-4">BIS</td><td className="py-2 pr-4">Central bank policy rates (the primary interest-rate series); residential property prices</td><td className="py-2">Monthly, averaged to annual</td></tr>
+                  <tr><td className="py-2 pr-4">IMF (World Economic Outlook)</td><td className="py-2 pr-4">General government gross debt (the primary debt series); projections are excluded</td><td className="py-2">Twice a year</td></tr>
+                  <tr><td className="py-2 pr-4">OECD</td><td className="py-2 pr-4">Short-term and 10-year interest rates for members; house price indices where BIS lacks a country</td><td className="py-2">Monthly, averaged to annual</td></tr>
+                  <tr><td className="py-2 pr-4">FRED (Federal Reserve Bank of St. Louis)</td><td className="py-2 pr-4">US federal funds rate, 10-year government bond yields, policy rates for countries outside BIS coverage, US gap-fills where units match</td><td className="py-2">Monthly/Quarterly</td></tr>
+                  <tr><td className="py-2 pr-4">WIPO, ITU, Eurostat</td><td className="py-2 pr-4">Curated datasets on a few ledger pages (patents, connectivity, EU research spending), each labelled with its source and date</td><td className="py-2">Annual</td></tr>
                 </tbody>
               </table>
             </div>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold mb-4">Data Normalization</h2>
+            <h2 className="text-2xl font-semibold mb-4">Data Normalisation</h2>
             <p className="mb-4 text-base leading-relaxed">
               Different sources report data in different formats, units, and time granularities.
               We normalize all data into a consistent structure before display:
             </p>
             <ul className={`list-disc ml-6 mb-4 space-y-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-              <li><strong>Country naming:</strong> All sources use different country identifiers (ISO-2, ISO-3, full names). We standardize to readable names (e.g., &ldquo;SouthKorea&rdquo;, &ldquo;USA&rdquo;, &ldquo;UK&rdquo;) used consistently across the platform.</li>
+              <li><strong>Country naming:</strong> All sources use different country identifiers (ISO-2, ISO-3, full names). We standardise to readable names (e.g., &ldquo;SouthKorea&rdquo;, &ldquo;USA&rdquo;, &ldquo;UK&rdquo;) used consistently across the platform.</li>
               <li><strong>Time aggregation:</strong> Monthly or quarterly data is aggregated to annual averages when displayed alongside annual indicators, ensuring consistent time-series comparisons.</li>
-              <li><strong>Unit consistency:</strong> Percentages, per-capita figures, and absolute values are clearly labeled. Currency values are reported in current U.S. dollars unless otherwise noted.</li>
+              <li><strong>Unit consistency:</strong> Percentages, per-capita figures, and absolute values are clearly labelled. Currency values are reported in current U.S. dollars unless otherwise noted.</li>
               <li><strong>Missing values:</strong> Where a country does not report a value for a given year, that data point is omitted from charts rather than interpolated or estimated.</li>
             </ul>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">Caching Strategy</h2>
+          <section id="source-rules">
+            <h2 className="text-2xl font-semibold mb-4">Combining Sources</h2>
             <p className="mb-4 text-base leading-relaxed">
-              To balance data freshness with performance, we implement a two-tier caching system.
-              Server-side API routes cache responses from upstream providers for a configurable
-              period, reducing the number of outbound API calls. On the client side, fetched data
-              is stored in the browser&apos;s localStorage with a 24-hour time-to-live and a
-              version identifier. When we release updates that change data structures or add new
-              indicators, incrementing the cache version forces all clients to fetch fresh data on
-              their next visit.
+              Where more than one institution publishes a measure, we never switch sources part-way
+              through a country&apos;s history, because two definitions spliced together produce jumps
+              that look like economic events but are not. Instead each country&apos;s whole line comes
+              from one source:
             </p>
+            <ul className={`list-disc ml-6 mb-4 space-y-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+              <li><strong>Interest rates</strong> are central bank policy rates: BIS first, then the Fed funds rate (FRED) for the US, then FRED-hosted policy or call-money rates, then OECD short-term rates. Euro-area members use the ECB rate from the year they adopted the euro (1999, or 2001 for Greece) and their national central bank&apos;s rate before that.</li>
+              <li><strong>Government debt</strong> is IMF general government gross debt for every country the World Economic Outlook covers. The World Bank&apos;s central-government debt series is used only for countries the IMF does not cover.</li>
+              <li><strong>Trade balance</strong> is exports minus imports of goods and services, both as a percentage of GDP. Trade openness is exports plus imports.</li>
+              <li><strong>United States gap-fills</strong> from FRED are used only where the FRED series measures the same thing in the same unit as the World Bank indicator; otherwise the gap is left empty.</li>
+              <li><strong>Emissions</strong> are reported by the World Bank in megatonnes of CO<sub>2</sub>-equivalent and converted to kilotonnes for display.</li>
+            </ul>
           </section>
 
           <section id="derived-metrics">
@@ -139,7 +148,7 @@ export default function MethodologyPage() {
 {`realPolicyRate = policyRate − CPI YoY (%)
 
 Inputs:
-  policyRate  — FRED FEDFUNDS / OECD IRSTCI01 / BIS
+  policyRate  — BIS WS_CBPOL / FRED FEDFUNDS / FRED IRSTCI01 / OECD IR3TIB
   inflation   — World Bank FP.CPI.TOTL.ZG`}
               </pre>
             </div>
@@ -150,15 +159,15 @@ Inputs:
                 The 10-year sovereign bond yield minus the short-term policy rate — the most
                 common proxy for yield-curve slope. Persistently negative values (an
                 &ldquo;inverted curve&rdquo;) have preceded every US recession in the modern
-                data set. We use BIS long-term rates hosted on FRED because OECD&apos;s SDMX
-                endpoint for IRLTLT is unreliable.
+                data set. Ten-year yields come from the OECD series hosted on FRED, with the
+                OECD&apos;s own financial-market dataset filling countries FRED does not carry.
               </p>
               <pre className={`text-xs rounded p-3 overflow-x-auto ${isDarkMode ? 'bg-gray-800 text-emerald-300' : 'bg-gray-100 text-emerald-700'}`}>
-{`termSpread = LT bond yield (10Y) − short-term policy rate
+{`termSpread = LT bond yield (10Y) − short-term rate
 
 Inputs:
-  10Y yield   — FRED-hosted BIS IRLTLT01XXM156N
-  policyRate  — FRED FEDFUNDS / OECD IRSTCI01 / BIS`}
+  10Y yield       — FRED IRLTLT01XXM156N (India: INDIRLTLT01STM) / OECD IRLT
+  short-term rate — FRED IRSTCI01 / OECD IR3TIB`}
               </pre>
             </div>
 
@@ -212,9 +221,9 @@ Inputs:
 score is clamped to [0, 100]
 
 Inputs:
-  debtToGdp     — WB GC.DOD.TOTL.GD.ZS
+  debtToGdp     — IMF GGXWDG_NGDP (WB GC.DOD.TOTL.GD.ZS where IMF lacks a country)
   debtService   — WB DT.TDS.DECT.EX.ZS
-  budgetBalance — WB GC.BAL.CASH.GD.ZS
+  budgetBalance — WB GC.NLD.TOTL.GD.ZS
   growth        — WB NY.GDP.MKTP.KD.ZG
   interest      — proxied by WB FR.INR.LEND`}
               </pre>
@@ -226,7 +235,7 @@ Inputs:
             <p className="mb-4 text-base leading-relaxed">
               Some features, such as the Innovation Ranking Table and the Technology Heatmap, compute
               composite scores by normalizing individual metrics to a 0&ndash;100 scale and applying
-              weighted averages. The normalization uses min-max scaling across all countries for the
+              weighted averages. The normalisation uses min-max scaling across all countries for the
               selected year. Weights are assigned based on the relative importance and data quality
               of each indicator. These weights are documented in the source code and can be reviewed
               in our technology indicators data file.
@@ -238,7 +247,7 @@ Inputs:
             <div className={`p-4 rounded-lg ${isDarkMode ? 'bg-yellow-900/20 border border-yellow-700' : 'bg-yellow-50 border border-yellow-200'}`}>
               <ul className={`space-y-3 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
                 <li><strong>Reporting lag:</strong> Most international economic indicators are published with a one- to two-year delay. The most recent year shown may not represent the current calendar year.</li>
-                <li><strong>Data revisions:</strong> Source institutions periodically revise historical data. Our platform reflects the latest revision available at the time of the API call.</li>
+                <li><strong>Data revisions:</strong> Source institutions periodically revise historical data. The site reflects the latest revision available when the daily snapshot was built.</li>
                 <li><strong>Coverage gaps:</strong> Not all countries report all indicators. Smaller or less developed economies may have limited data availability.</li>
                 <li><strong>Fallback data:</strong> Static datasets are sourced from reputable publications but may not update as frequently as live API data.</li>
                 <li><strong>Not financial advice:</strong> The information presented on this platform is for educational and informational purposes only. It should not be interpreted as financial, investment, or policy advice.</li>

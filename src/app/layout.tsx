@@ -5,39 +5,45 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import Navbar from './components/Navbar';
 import ThemeProvider from './components/ThemeProvider';
-import CookieConsent from './components/CookieConsent';
-import AdSenseLoader from './components/AdSenseLoader';
-import StatusWidget from './components/StatusWidget';
 import CommandPalette from './components/CommandPalette';
 import RouteTracker from './components/RouteTracker';
 import HashAnchorScroll from './components/HashAnchorScroll';
 import CitationDropdown from './components/CitationDropdown';
 import SocialShareMenu from './components/SocialShareMenu';
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from './lib/site';
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, absoluteUrl } from './lib/site';
+import { COUNTRY_COUNT, INDICATOR_COUNT } from './lib/siteStats';
+import { AUTHOR } from './lib/author';
+import { LEARN_BANNER_KEY } from './lib/learnBanner';
 
 const inter = Inter({ subsets: ['latin'] });
 
+// EEA members plus the UK and Switzerland: where Consent Mode starts denied.
+const CONSENT_REGIONS = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+  'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+];
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Global Economic Indicators Dashboard | World Bank Data Analysis',
+  title: `Global Economic Indicators | ${INDICATOR_COUNT} indicators for ${COUNTRY_COUNT} economies`,
   description: SITE_DESCRIPTION,
-  keywords: 'economic indicators, world bank data, global economy, interest rates, employment rates, GDP growth, inflation rates, economic analysis, financial data, economic trends',
-  authors: [{ name: SITE_NAME }],
-  creator: SITE_NAME,
+  keywords: 'economic indicators, interest rates, inflation, GDP growth, government debt, unemployment, house prices, world bank data, imf data, bis policy rates, economic analysis',
+  authors: [{ name: AUTHOR.name, url: absoluteUrl(AUTHOR.url) }],
+  creator: AUTHOR.name,
   publisher: SITE_NAME,
   robots: 'index, follow',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    title: 'Global Economic Indicators Dashboard',
-    description: 'Comprehensive analysis of global economic indicators from the World Bank',
+    title: 'Global Economic Indicators',
+    description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
     url: '/',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Global Economic Indicators Dashboard',
-    description: 'Comprehensive analysis of global economic indicators from the World Bank',
+    title: 'Global Economic Indicators',
+    description: SITE_DESCRIPTION,
   },
 };
 
@@ -54,11 +60,16 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="light">
       <head>
-        {/* Google tag (gtag.js) — one copy on every page via this root layout. */}
+        {/*
+          Google tag (gtag.js) — one copy on every page via this root layout.
+          Consent Mode defaults: denied in the EEA, UK and Switzerland until
+          Google's certified consent message records a choice, granted
+          elsewhere. The CMP sends the consent update itself.
+        */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-8XQK4Z8QH6" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});try{if(localStorage.getItem('cookieConsent')==='accepted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}gtag('js',new Date());gtag('config','G-8XQK4Z8QH6');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:${JSON.stringify(CONSENT_REGIONS)}});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-8XQK4Z8QH6');`,
           }}
         />
         <meta charSet="utf-8" />
@@ -70,14 +81,24 @@ export default function RootLayout({
           script a returning dark-mode reader gets one white frame on every
           navigation. Kept as a raw inline script rather than next/script so
           it is guaranteed to run before first paint, and wrapped in try/catch
-          because storage access throws outright in some privacy modes.
+          because storage access throws outright in some privacy modes. It also
+          hides the homepage Learn banner for readers who dismissed it, so the
+          server-rendered banner never flashes and then collapses.
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('isDarkMode');var d=s==='true';var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');if(d){r.classList.add('dark')}}catch(e){}})();`,
+            __html: `(function(){try{var s=localStorage.getItem('isDarkMode');var d=s==='true';var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');if(d){r.classList.add('dark')}if(localStorage.getItem('${LEARN_BANNER_KEY}')){r.classList.add('learn-banner-dismissed')}}catch(e){}})();`,
           }}
         />
         <meta name="google-adsense-account" content="ca-pub-1726759813423594" />
+        {/* After the Consent Mode defaults above: Google's certified CMP (the AdSense
+            "European regulations" message) reads them and serves non-personalised ads
+            until a visitor in a regulated region agrees. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1726759813423594"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className={`${inter.className} min-h-screen`}>
         <ThemeProvider>
@@ -94,8 +115,8 @@ export default function RootLayout({
                   <div>
                     <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-gray-900 dark:text-white transition-colors duration-200">About Us</h3>
                     <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed transition-colors duration-200 mb-3">
-                      Free, open-access platform providing comprehensive economic data analysis
-                      and visualization across 30+ global economies.
+                      Free charts and plain-English explainers covering {INDICATOR_COUNT} economic
+                      indicators for {COUNTRY_COUNT} economies, refreshed daily from official sources.
                     </p>
                     <div className="flex flex-col gap-1.5 text-xs sm:text-sm">
                       <a href="/about" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">About</a>
@@ -127,7 +148,7 @@ export default function RootLayout({
                     <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-gray-900 dark:text-white transition-colors duration-200">Legal</h3>
                     <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed transition-colors duration-200 mb-3">
                       © {new Date().getFullYear()} Global Economic Indicators.
-                      Essential cookies remember preferences. Advertising cookies load only if you accept them.
+                      Google Analytics and AdSense use cookies; visitors in the UK and EEA choose through Google&apos;s consent message.
                     </p>
                     <div className="flex flex-col gap-1.5 text-xs sm:text-sm">
                       <a href="/privacy" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">Privacy Policy</a>
@@ -141,16 +162,14 @@ export default function RootLayout({
                     <CitationDropdown />
                     <SocialShareMenu subject="page" align="left" placement="up" />
                   </div>
-                  <StatusWidget />
                 </div>
                 <div className="mt-4 text-center text-xs text-gray-500 dark:text-gray-400 transition-colors duration-200">
-                  Site Created by Kelechi Okoye-Ahaneku
+                  Written and built by{' '}
+                  <a href={AUTHOR.url} className="hover:underline">{AUTHOR.name}</a>
                 </div>
               </div>
             </footer>
           </div>
-          <CookieConsent />
-          <AdSenseLoader />
           <CommandPalette />
           <RouteTracker />
           <HashAnchorScroll />

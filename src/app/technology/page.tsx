@@ -11,6 +11,8 @@ import ChapterNav from '../components/ChapterNav';
 import ChapterSection from '../components/ChapterSection';
 import { slugify } from '../lib/share';
 import { fetchTechnologyData, TechnologyData, CountryData, COUNTRY_NAMES } from '../services/worldbank';
+import { COUNTRY_COUNT } from '../lib/siteStats';
+import { debugLog } from '../lib/log';
 import { 
   technologyIndicators, 
   techChartColors, 
@@ -141,7 +143,7 @@ const TechWorkforceChart = dynamic(
   }
 );
 
-// New visualization components
+// New visualisation components
 const RDEfficiencyChart = dynamic(
   () => import('../components/RDEfficiencyChart'),
   { 
@@ -255,12 +257,12 @@ const TechnologyPage = () => {
         const data = await fetchTechnologyData();
         
         // Debug logging
-        console.log('📊 Technology Data Loaded:');
-        console.log('  - vcFunding:', data.vcFunding?.length, 'records', data.vcFunding?.[0]);
-        console.log('  - aiPatents:', data.aiPatents?.length, 'records', data.aiPatents?.[0]);
-        console.log('  - broadbandSubscriptions:', data.broadbandSubscriptions?.length, 'records', data.broadbandSubscriptions?.[0]);
-        console.log('  - ecommerceAdoption:', data.ecommerceAdoption?.length, 'records', data.ecommerceAdoption?.[0]);
-        console.log('  - stemGraduates:', data.stemGraduates?.length, 'records', data.stemGraduates?.[0]);
+        debugLog('📊 Technology Data Loaded:');
+        debugLog('  - vcFunding:', data.vcFunding?.length, 'records', data.vcFunding?.[0]);
+        debugLog('  - aiPatents:', data.aiPatents?.length, 'records', data.aiPatents?.[0]);
+        debugLog('  - broadbandSubscriptions:', data.broadbandSubscriptions?.length, 'records', data.broadbandSubscriptions?.[0]);
+        debugLog('  - ecommerceAdoption:', data.ecommerceAdoption?.length, 'records', data.ecommerceAdoption?.[0]);
+        debugLog('  - stemGraduates:', data.stemGraduates?.length, 'records', data.stemGraduates?.[0]);
         
         setTechData(data);
         
@@ -380,7 +382,7 @@ const TechnologyPage = () => {
             and translate innovation into economic value. Explore R&amp;D expenditure as a share of GDP,
             patent and trademark filing activity, high-tech export performance, digital infrastructure
             development, venture capital ecosystems, AI and emerging technology trends, and workforce
-            metrics across 30+ countries worldwide.
+            metrics across {COUNTRY_COUNT} economies.
           </p>
           <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
             Data sourced from the World Bank, FRED, WIPO, ITU, Eurostat, and curated institutional reports.

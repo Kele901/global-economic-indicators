@@ -1,0 +1,447 @@
+{
+  "generatedAt": "2026-11-30T15:13:54.802Z",
+  "coverage": {
+    "worldBankThrough": 2025,
+    "policyRatesThrough": 2026
+  },
+  "carriedOver": [],
+  "emptySeries": [],
+  "series": {
+    "interestRates": {
+      "latestYear": 2026,
+      "countries": 33
+    },
+    "employmentRates": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "unemploymentRates": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "governmentDebt": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "inflationRates": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "gdpGrowth": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "cpiData": {
+      "latestYear": 2026,
+      "countries": 46
+    },
+    "populationGrowth": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "fdi": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "tradeBalance": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "governmentSpending": {
+      "latestYear": 2025,
+      "countries": 46
+    },
+    "laborProductivity": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "giniCoefficient": {
+      "latestYear": 2025,
+      "countries": 45
+    },
+    "rdSpending": {
+      "latestYear": 2024,
+      "countries": 46
+    },
+    "energyConsumption": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "gdpPerCapitaPPP": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "currentAccount": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "grossCapitalFormation": {
+      "latestYear": 2025,
+      "countries": 46
+    },
+    "reservesMonthsImports": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "exchangeRate": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "povertyRate": {
+      "latestYear": 2025,
+      "countries": 45
+    },
+    "tertiaryEnrollment": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "taxRevenue": {
+      "latestYear": 2024,
+      "countries": 43
+    },
+    "domesticCredit": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "exports": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "imports": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "lifeExpectancy": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "urbanPopulation": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "hightechExports": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "co2Emissions": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "netMigration": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "laborForceParticipation": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "budgetBalance": {
+      "latestYear": 2025,
+      "countries": 41
+    },
+    "healthcareExpenditure": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "educationExpenditure": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "internetUsers": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "youthUnemployment": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "manufacturingValueAdded": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "householdConsumption": {
+      "latestYear": 2025,
+      "countries": 46
+    },
+    "renewableEnergy": {
+      "latestYear": 2021,
+      "countries": 47
+    },
+    "femaleLaborForce": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "militaryExpenditure": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "militaryExpenditureUsd": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "militaryPercentGovExp": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "armsExports": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "armsImports": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "armedForcesPersonnel": {
+      "latestYear": 2020,
+      "countries": 47
+    },
+    "marketCapitalization": {
+      "latestYear": 2025,
+      "countries": 46
+    },
+    "scientificPublications": {
+      "latestYear": 2023,
+      "countries": 47
+    },
+    "ictExports": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "mobileSubscriptions": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "patentApplications": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "socialSpending": {
+      "latestYear": 2022,
+      "countries": 23
+    },
+    "publicDebtService": {
+      "latestYear": 2024,
+      "countries": 42
+    },
+    "servicesValueAdded": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "agriculturalValueAdded": {
+      "latestYear": 2026,
+      "countries": 47
+    },
+    "tradeOpenness": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "tariffRate": {
+      "latestYear": 2022,
+      "countries": 47
+    },
+    "tourismReceipts": {
+      "latestYear": 2020,
+      "countries": 46
+    },
+    "privateInvestment": {
+      "latestYear": 2025,
+      "countries": 22
+    },
+    "newBusinessDensity": {
+      "latestYear": 2024,
+      "countries": 46
+    },
+    "governanceCorruption": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "governanceEffectiveness": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "governanceStability": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "governanceRegulation": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "governanceRuleOfLaw": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "governanceVoice": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "popAge014": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "popAge1564": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "popAge65Plus": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "fertilityRate": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "dependencyRatio": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "physiciansPer1000": {
+      "latestYear": 2023,
+      "countries": 47
+    },
+    "hospitalBeds": {
+      "latestYear": 2023,
+      "countries": 47
+    },
+    "immunizationDPT": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "immunizationMeasles": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "under5Mortality": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "maternalMortality": {
+      "latestYear": 2023,
+      "countries": 47
+    },
+    "totalResourceRents": {
+      "latestYear": 2021,
+      "countries": 47
+    },
+    "oilRents": {
+      "latestYear": 2021,
+      "countries": 47
+    },
+    "mineralRents": {
+      "latestYear": 2021,
+      "countries": 47
+    },
+    "coalRents": {
+      "latestYear": 2021,
+      "countries": 47
+    },
+    "naturalGasRents": {
+      "latestYear": 2021,
+      "countries": 47
+    },
+    "forestRents": {
+      "latestYear": 2021,
+      "countries": 47
+    },
+    "netEnergyImports": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "fossilFuelExports": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "oresMetalsExports": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "electricityAccess": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "incomeShareTop10": {
+      "latestYear": 2025,
+      "countries": 45
+    },
+    "incomeShareBottom40": {
+      "latestYear": 2025,
+      "countries": 45
+    },
+    "palmaRatio": {
+      "latestYear": 2025,
+      "countries": 45
+    },
+    "externalDebt": {
+      "latestYear": 2025,
+      "countries": 23
+    },
+    "reer": {
+      "latestYear": 2025,
+      "countries": 34
+    },
+    "pm25": {
+      "latestYear": 2023,
+      "countries": 47
+    },
+    "realPolicyRate": {
+      "latestYear": 2025,
+      "countries": 33
+    },
+    "termSpread": {
+      "latestYear": 2026,
+      "countries": 20
+    },
+    "houseRealPriceIndex": {
+      "latestYear": 2026,
+      "countries": 27
+    },
+    "houseNominalPriceIndex": {
+      "latestYear": 2026,
+      "countries": 27
+    },
+    "co2EmissionsKt": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "methaneEmissions": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "nitrousOxideEmissions": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "forestAreaPct": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "protectedAreaPct": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "fossilFuelShare": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "elecFromCoal": {
+      "latestYear": 2025,
+      "countries": 47
+    },
+    "elecFromRenewables": {
+      "latestYear": 2021,
+      "countries": 47
+    },
+    "remittancesReceived": {
+      "latestYear": 2025,
+      "countries": 45
+    },
+    "migrantStock": {
+      "latestYear": 2024,
+      "countries": 47
+    },
+    "refugeesByOrigin": {
+      "latestYear": 2026,
+      "countries": 47
+    }
+  }
+}

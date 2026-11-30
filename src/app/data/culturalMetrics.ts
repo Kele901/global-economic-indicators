@@ -18,7 +18,7 @@ export const culturalIndicators: { [key: string]: CulturalIndicatorInfo } = {
     description: 'Total number of UNESCO World Heritage Sites inscribed in a country, including cultural, natural, and mixed properties.',
     unit: 'Number of sites',
     source: 'UNESCO World Heritage Centre',
-    interpretation: 'Higher counts reflect rich cultural and natural heritage recognized internationally.',
+    interpretation: 'Higher counts reflect rich cultural and natural heritage recognised internationally.',
     color: '#8B5CF6',
     colorDark: '#A78BFA'
   },
@@ -301,7 +301,7 @@ export const culturalIndicators: { [key: string]: CulturalIndicatorInfo } = {
     id: 'performingArts',
     name: 'Performing Arts Attendance',
     shortName: 'Performing Arts',
-    description: 'Annual attendance at live performing arts events (theater, concerts, dance) per capita.',
+    description: 'Annual attendance at live performing arts events (theatre, concerts, dance) per capita.',
     unit: 'Attendance per capita',
     source: 'Eurostat/National Arts Councils',
     interpretation: 'Higher attendance reflects a thriving live cultural scene.',

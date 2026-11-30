@@ -50,6 +50,7 @@ export type DataProvider =
   | 'UCDP'
   | 'NATO'
   | 'UN'
+  | 'UNHCR'
   | 'QS'
   | 'Global Energy Monitor'
   | 'UNFCCC'
@@ -262,7 +263,7 @@ export const DATA_SOURCES: DataSourceEntry[] = [
   },
   {
     id: 'wb-unemployment',
-    name: 'Unemployment, total (% of labor force)',
+    name: 'Unemployment, total (% of labour force)',
     category: 'macro',
     provider: 'World Bank',
     seriesIds: ['SL.UEM.TOTL.ZS'],
@@ -285,13 +286,15 @@ export const DATA_SOURCES: DataSourceEntry[] = [
   },
   {
     id: 'wb-government-debt',
-    name: 'Central government debt, total (% of GDP)',
+    name: 'General government gross debt (% of GDP)',
     category: 'macro',
-    provider: 'World Bank',
-    seriesIds: ['GC.DOD.TOTL.GD.ZS'],
+    provider: 'IMF',
+    seriesIds: ['GGXWDG_NGDP', 'GC.DOD.TOTL.GD.ZS'],
     refreshCadence: 'annual',
     live: true,
     lastUpdated: LIVE,
+    notes: 'IMF general government gross debt for every country the WEO covers, projections excluded. The World Bank central-government series (GC.DOD.TOTL.GD.ZS) is used only for countries the IMF lacks, never spliced into an IMF country line.',
+    sourceUrl: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO',
   },
   {
     id: 'wb-trade-balance',
@@ -630,7 +633,7 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     sourceUrl: 'https://www.eia.gov/international/data/world',
   },
 
-  // ── Defense Ledger (live) ─────────────────────────────────────────────
+  // ── Defence Ledger (live) ─────────────────────────────────────────────
   {
     id: 'wb-military-spend',
     name: 'Military expenditure (SIPRI via WB)',
@@ -655,7 +658,7 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     notes: 'Trend indicator values in constant 1990 US$.',
   },
 
-  // ── Defense Ledger (curated snapshots) ────────────────────────────────
+  // ── Defence Ledger (curated snapshots) ────────────────────────────────
   {
     id: 'sipri-top-25-arms',
     name: 'SIPRI Top 25 arms companies',
@@ -680,13 +683,13 @@ export const DATA_SOURCES: DataSourceEntry[] = [
   },
   {
     id: 'nato-defense-expenditure',
-    name: 'NATO defense expenditure (32 members)',
+    name: 'NATO defence expenditure (32 members)',
     category: 'defense',
     provider: 'NATO',
     refreshCadence: 'annual',
     live: false,
     lastUpdated: DEFENSE_CURATED_LAST_UPDATED,
-    notes: 'Estimated 2025 defense spending as % of GDP, from NATO Public Diplomacy Division annual release.',
+    notes: 'Estimated 2025 defence spending as % of GDP, from NATO Public Diplomacy Division annual release.',
     sourceUrl: 'https://www.nato.int/cps/en/natohq/topics_49198.htm',
   },
   {
@@ -962,15 +965,15 @@ export const DATA_SOURCES: DataSourceEntry[] = [
   },
   {
     id: 'wb-refugees-origin',
-    name: 'Refugees by country of origin (World Bank)',
+    name: 'Refugees by country of origin (UNHCR)',
     category: 'migration',
-    provider: 'World Bank',
-    seriesIds: ['SM.POP.REFG.OR'],
+    provider: 'UNHCR',
+    seriesIds: ['UNHCR population API: refugees, coo_all'],
     refreshCadence: 'annual',
     live: true,
     lastUpdated: LIVE,
-    notes: 'UNHCR data surfaced via the World Bank indicator API. Complemented by the curated UNHCR mid-2025 stock snapshot.',
-    sourceUrl: 'https://data.worldbank.org/indicator/SM.POP.REFG.OR',
+    notes: 'Refugees under UNHCR mandate by country of origin, summed over all asylum countries, from the UNHCR Refugee Data Finder API. The latest year is the mid-year figure. The World Bank archived its copy of this series (SM.POP.REFG.OR).',
+    sourceUrl: 'https://www.unhcr.org/refugee-statistics/',
   },
   {
     id: 'migration-ledger-curated',
@@ -1024,10 +1027,10 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     sourceUrl: 'https://www.iea.org/reports/electricity-2025',
   },
 
-  // ── Labor Ledger (curated snapshots) ─────────────────────────────────
+  // ── Labour Ledger (curated snapshots) ─────────────────────────────────
   {
     id: 'labor-ledger-curated',
-    name: 'Labor Ledger curated snapshots',
+    name: 'Labour Ledger curated snapshots',
     category: 'labor',
     provider: 'Curated',
     refreshCadence: 'annual',
@@ -1222,7 +1225,7 @@ export const DATA_SOURCES: DataSourceEntry[] = [
 export const CATEGORY_LABELS: Record<DataCategory, string> = {
   macro: 'Macro Fundamentals',
   rates: 'Interest Rates',
-  defense: 'Defense',
+  defense: 'Defence',
   resources: 'Resources & Commodities',
   cultural: 'Cultural Capital',
   climate: 'Climate',
@@ -1235,7 +1238,7 @@ export const CATEGORY_LABELS: Record<DataCategory, string> = {
   migration: 'Migration',
   health: 'Health',
   energy: 'Energy',
-  labor: 'Labor',
+  labor: 'Labour',
 };
 
 // Returns true when a curated snapshot is older than `stalenessMonths`.

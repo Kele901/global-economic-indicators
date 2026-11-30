@@ -1546,7 +1546,7 @@ const PassportStrengthChart: React.FC<PassportStrengthChartProps> = ({
               </h4>
               <p className={`text-sm ${themeColors.textSecondary}`}>
                 <strong>VOA</strong> (Visa on Arrival) is decided at the airport, usually for a fee.
-                <strong> ETA</strong> (Electronic Travel Authorization, e.g. US ESTA, UK ETA, Canadian eTA) is a pre-screening, normally approved in minutes.
+                <strong> ETA</strong> (Electronic Travel Authorisation, e.g. US ESTA, UK ETA, Canadian eTA) is a pre-screening, normally approved in minutes.
                 <strong> eVisa</strong> is a formal visa applied for online days/weeks ahead — closer in practice to a traditional embassy visa.
               </p>
             </div>

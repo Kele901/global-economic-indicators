@@ -90,7 +90,7 @@ export default function GlobalTradeGuide() {
             </p>
             <p className="mb-4 text-base leading-relaxed">
               In practice, comparative advantage is shaped by factors including natural resources,
-              labor costs, education levels, technological capability, and infrastructure quality.
+              labour costs, education levels, technological capability, and infrastructure quality.
               Countries like Germany excel in precision engineering and automobiles, while nations
               like Bangladesh have a comparative advantage in labor-intensive textile manufacturing.
               Our Trading Places dashboard visualizes these patterns through export composition data.
@@ -151,8 +151,8 @@ export default function GlobalTradeGuide() {
           <section className={`mt-8 p-6 rounded-lg ${isDarkMode ? 'bg-blue-900/20 border border-blue-700' : 'bg-blue-50 border border-blue-200'}`}>
             <h2 className="text-xl font-semibold mb-3">Related Guides</h2>
             <ul className="space-y-2">
-              <li><a href="/trading-places" className="text-blue-600 dark:text-blue-400 hover:underline">Trading Places Dashboard</a> &mdash; Analyze global trade flows</li>
-              <li><a href="/economic-gravity" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Gravity Model</a> &mdash; Visualize bilateral trade relationships</li>
+              <li><a href="/trading-places" className="text-blue-600 dark:text-blue-400 hover:underline">Trading Places Dashboard</a> &mdash; Analyse global trade flows</li>
+              <li><a href="/economic-gravity" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Gravity Model</a> &mdash; Visualise bilateral trade relationships</li>
               <li><a href="/guides/currencies-and-exchange-rates" className="text-blue-600 dark:text-blue-400 hover:underline">Currencies and Exchange Rates</a> &mdash; How currencies affect trade</li>
               <li><a href="/guides/emerging-vs-developed-economies" className="text-blue-600 dark:text-blue-400 hover:underline">Emerging vs Developed Economies</a> &mdash; Trade patterns by income group</li>
               <li><a href="/glossary" className="text-blue-600 dark:text-blue-400 hover:underline">Glossary</a> &mdash; Definitions of key economic terms</li>

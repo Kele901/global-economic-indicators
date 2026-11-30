@@ -16,8 +16,6 @@ export default function ContactPage() {
   const [errorMessage, setErrorMessage] = useState('');
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [honeypot, setHoneypot] = useState('');
-  const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
-
   useEffect(() => {
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
@@ -72,15 +70,15 @@ export default function ContactPage() {
   const faqs = [
     {
       q: 'How often is the data updated?',
-      a: 'Our platform fetches data from source APIs in real time when you visit a page. Most World Bank indicators are updated annually, with a reporting lag of one to two years. FRED data for U.S. metrics updates monthly or quarterly. Client-side caching stores data for 24 hours to ensure fast repeat visits.'
+      a: 'A scheduled job downloads every series from the source APIs once a day and saves a checked snapshot, which is what the dashboards display. Most World Bank and IMF indicators are annual and published with a lag of one to two years. Central bank policy rates from the BIS and FRED change monthly, so the latest year on those charts is an average of the months published so far.'
     },
     {
       q: 'Where does the data come from?',
-      a: 'All data is sourced from internationally recognized institutions including the World Bank, IMF, FRED (Federal Reserve Bank of St. Louis), OECD, WIPO, ITU, Eurostat, and the Bank for International Settlements. Where live API data is unavailable, we use curated fallback datasets compiled from official reports.'
+      a: 'All data is sourced from internationally recognised institutions including the World Bank, IMF, FRED (Federal Reserve Bank of St. Louis), OECD, WIPO, ITU, Eurostat, and the Bank for International Settlements. Where live API data is unavailable, we use curated fallback datasets compiled from official reports.'
     },
     {
       q: 'Can I use the charts and data for my research or publication?',
-      a: 'Yes. The underlying data is sourced from publicly available databases. You are free to reference our visualizations with appropriate attribution to both Global Economic Indicators and the original data source. We encourage academic and journalistic use of the platform.'
+      a: 'Yes. The underlying data is sourced from publicly available databases. You are free to reference our visualisations with appropriate attribution to both Global Economic Indicators and the original data source. We encourage academic and journalistic use of the platform.'
     },
     {
       q: 'Why is some data missing for certain countries or years?',
@@ -92,7 +90,7 @@ export default function ContactPage() {
     },
     {
       q: 'How can I report an error or suggest a feature?',
-      a: 'Use the contact form on this page to report data discrepancies, suggest new features, or ask questions. We review all messages and prioritize improvements based on user feedback.'
+      a: `Email ${CONTACT_EMAIL} to report a figure that looks wrong, suggest a feature or ask a question. Every message is read, and fixes are prioritised by how many readers they affect.`
     }
   ];
 
@@ -115,12 +113,12 @@ export default function ContactPage() {
 
           {/* Contact Form */}
           <section>
-            <h2 className="text-2xl font-semibold mb-4">Send Us a Message</h2>
+            <h2 className="text-2xl font-semibold mb-4">{FORM_ENDPOINT ? 'Send Us a Message' : 'Email Us'}</h2>
             {!FORM_ENDPOINT ? (
               <div className={`p-6 rounded-lg ${isDarkMode ? 'bg-gray-800 border border-gray-700' : 'bg-white border border-gray-200'}`}>
                 <p className={`mb-4 text-sm leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                  The message form is not configured on this deployment, so email is the
-                  reliable way to reach us. We read everything that arrives.
+                  Every message is read, and data corrections are usually fixed within a few days.
+                  Please include the page and chart if you are reporting a figure that looks wrong.
                 </p>
                 <a
                   href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Global Economic Indicators enquiry')}`}
@@ -245,33 +243,34 @@ export default function ContactPage() {
             <h2 className="text-2xl font-semibold mb-4">Frequently Asked Questions</h2>
             <p className="mb-4 text-base leading-relaxed">
               Below are answers to the questions we receive most often. If your question is not
-              covered here, feel free to reach out using the contact form above.
+              covered here, email{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                {CONTACT_EMAIL}
+              </a>
+              .
             </p>
             <div className="space-y-3">
-              {faqs.map((faq, index) => (
-                <div
-                  key={index}
-                  className={`rounded-lg border ${isDarkMode ? 'border-gray-700' : 'border-gray-200'}`}
+              {faqs.map((faq) => (
+                <details
+                  key={faq.q}
+                  className={`group rounded-lg border ${isDarkMode ? 'border-gray-700' : 'border-gray-200'}`}
                 >
-                  <button
-                    onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className={`w-full text-left px-4 py-3 flex items-center justify-between rounded-lg transition-colors ${
+                  <summary
+                    className={`cursor-pointer list-none px-4 py-3 flex items-center justify-between rounded-lg transition-colors ${
                       isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-50'
                     }`}
                   >
                     <span className="font-medium pr-4">{faq.q}</span>
-                    <span className={`flex-shrink-0 transition-transform ${expandedFaq === index ? 'rotate-180' : ''}`}>
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <span className="flex-shrink-0 transition-transform group-open:rotate-180">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
                     </span>
-                  </button>
-                  {expandedFaq === index && (
-                    <div className={`px-4 pb-4 text-sm leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
+                  </summary>
+                  <div className={`px-4 pb-4 text-sm leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+                    {faq.a}
+                  </div>
+                </details>
               ))}
             </div>
           </section>

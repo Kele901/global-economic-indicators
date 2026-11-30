@@ -132,11 +132,11 @@ export default function DefenseSpendingTicker({
       <div className={`h-16 rounded-lg border flex items-center justify-center gap-4 text-sm px-4 ${
         isDarkMode ? 'bg-gray-800 border-gray-700 text-gray-400' : 'bg-white border-gray-200 text-gray-500'
       }`}>
-        <span>Defense spending data is temporarily unavailable.</span>
+        <span>Defence spending data is temporarily unavailable.</span>
         {onRetry && (
           <button
             onClick={onRetry}
-            aria-label="Retry loading defense spending data"
+            aria-label="Retry loading defence spending data"
             className={`text-xs font-medium px-3 py-1.5 rounded-md border transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 focus:ring-offset-transparent ${
               isDarkMode
                 ? 'bg-gray-700 border-gray-600 text-gray-200 hover:bg-gray-600'
@@ -158,10 +158,10 @@ export default function DefenseSpendingTicker({
         isDarkMode ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'
       }`}
       role="region"
-      aria-label="Top-15 defense spenders — scrolling live ticker"
+      aria-label="Top-15 defence spenders — scrolling live ticker"
     >
       <ChartA11yCaption
-        title={`Top defense spenders (${unit === 'usd' ? 'USD' : '% of GDP'})`}
+        title={`Top defence spenders (${unit === 'usd' ? 'USD' : '% of GDP'})`}
         unit={unit === 'usd' ? ' USD' : '%'}
         precision={unit === 'usd' ? 0 : 2}
         rows={rows.map(r => ({ label: r.name, value: r.latest?.value ?? null }))}
@@ -226,7 +226,7 @@ export default function DefenseSpendingTicker({
               <Sparkline
                 points={r.spark}
                 isDarkMode={isDarkMode}
-                ariaLabel={`${r.name} 5-year defense spending`}
+                ariaLabel={`${r.name} 5-year defence spending`}
               />
               <span className={`text-[10px] ${isDarkMode ? 'text-gray-600' : 'text-gray-400'}`}>
                 {latest.year}

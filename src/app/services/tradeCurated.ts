@@ -5,10 +5,10 @@
 // whenever any of the tables here is refreshed — the StalenessBanner uses
 // that stamp to warn users when the curation ages past twelve months.
 
-export const CURATED_LAST_UPDATED = '2025-09-15';
+export const CURATED_LAST_UPDATED = '2026-11-30';
 
 // Top-20 trading economies by 2024 goods+services exports (USD, current),
-// ordered by rank. Colour palette avoids collisions with the defense /
+// ordered by rank. Colour palette avoids collisions with the defence /
 // climate palettes so the Ledger pages don't look identical.
 export interface TradeCountryMeta {
   iso3: string;
@@ -42,8 +42,9 @@ export const TRADE_COUNTRY_META: TradeCountryMeta[] = [
 
 // ── US-China tariff timeline ─────────────────────────────────────────────
 // Key escalations from the 2018-2019 tariff war and 2024-2025 additions
-// under the second Trump administration. Rates are weighted-average
-// applied tariffs on bilateral trade, based on PIIE and USITC data.
+// under the second Trump administration. Rates are trade-weighted average
+// tariffs on bilateral trade from the PIIE US-China tariff chart; 2025-26
+// points use its August 2026 revision.
 export interface TariffEvent {
   date: string;    // YYYY-MM-DD
   actor: 'US' | 'China';
@@ -64,9 +65,9 @@ export const TARIFF_TIMELINE: TariffEvent[] = [
   { date: '2024-05-14', actor: 'US',    target: 'China', headline: 'Biden hikes EV tariff to 100%, semiconductor 50%', usTariffOnChina: 20.5, chinaTariffOnUs: 20.7 },
   { date: '2025-02-04', actor: 'US',    target: 'China', headline: '10% additional universal tariff on China',      usTariffOnChina: 30.5, chinaTariffOnUs: 23.7 },
   { date: '2025-03-04', actor: 'US',    target: 'China', headline: '10% → 20% additional universal',                usTariffOnChina: 40.5, chinaTariffOnUs: 30.7 },
-  { date: '2025-04-09', actor: 'US',    target: 'China', headline: 'Reciprocal tariffs escalate to 125%',           usTariffOnChina: 145.0, chinaTariffOnUs: 125.0 },
-  { date: '2025-05-12', actor: 'US',    target: 'China', headline: 'US-China Geneva deal — 90-day pause, rates cut', usTariffOnChina: 51.1, chinaTariffOnUs: 32.6 },
-  { date: '2025-08-11', actor: 'US',    target: 'China', headline: 'Pause extended to Nov 10',                       usTariffOnChina: 51.1, chinaTariffOnUs: 32.6 },
+  { date: '2025-04-10', actor: 'US',    target: 'China', headline: 'Reciprocal tariffs escalate; peak averages',     usTariffOnChina: 126.1, chinaTariffOnUs: 147.6 },
+  { date: '2025-05-14', actor: 'US',    target: 'China', headline: 'US-China Geneva deal — April increases cut to 10%', usTariffOnChina: 51.7, chinaTariffOnUs: 32.6 },
+  { date: '2026-08-22', actor: 'US',    target: 'China', headline: 'After the Korea truce, IEEPA ruling and Section 301 replacement', usTariffOnChina: 35.2, chinaTariffOnUs: 31.9 },
 ];
 
 // ── WTO applied simple-mean tariffs 2024 ────────────────────────────────
@@ -102,8 +103,8 @@ export const WTO_APPLIED_TARIFFS_2024: WtoTariffRow[] = [
 
 // ── Shipping / freight indices ──────────────────────────────────────────
 // Baltic Dry Index and Drewry World Container Index — canonical proxies
-// for dry-bulk and container-freight costs. Monthly snapshots (last day
-// of month) from 2020 through mid-2025.
+// for dry-bulk and container-freight costs. Snapshots at the end of
+// selected months from 2020; the latest is the final reading of Nov 2026.
 export interface ShippingSnapshot {
   date: string;   // YYYY-MM
   bdi: number;    // Baltic Dry Index
@@ -128,6 +129,7 @@ export const SHIPPING_INDEX_MONTHLY: ShippingSnapshot[] = [
   { date: '2024-12', bdi: 985,  wci: 3905 },
   { date: '2025-03', bdi: 1602, wci: 2168 },
   { date: '2025-06', bdi: 1435, wci: 3527 },
+  { date: '2026-11', bdi: 3137, wci: 4032 },
 ];
 
 // ── Regional trade agreements ───────────────────────────────────────────
@@ -383,4 +385,7 @@ export const TRADE_FRICTIONS_TIMELINE: TradeFriction[] = [
   { date: '2025-02', headline: 'Trump II — 10% universal China tariff',                 actors: 'US, China',        category: 'tariff',         severity: 4 },
   { date: '2025-04', headline: 'US reciprocal tariffs escalate to 145% on China',        actors: 'US, China',        category: 'tariff',         severity: 5 },
   { date: '2025-05', headline: 'Geneva de-escalation — 90-day pause',                    actors: 'US, China',        category: 'tariff',         severity: 3 },
+  { date: '2025-11', headline: 'Korea meeting — further mutual US-China tariff cuts',    actors: 'US, China',        category: 'tariff',         severity: 3 },
+  { date: '2026-02', headline: 'US Supreme Court strikes down IEEPA tariffs; Section 122 stopgap', actors: 'US, Global', category: 'tariff',      severity: 4 },
+  { date: '2026-07', headline: 'Section 301 tariffs replace the Section 122 stopgap',    actors: 'US, Global',       category: 'tariff',         severity: 3 },
 ];

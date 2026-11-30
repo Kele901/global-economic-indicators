@@ -196,7 +196,7 @@ export const clientCache = new ClientCache();
 // v20: Resource Atlas commodity ticker gains a 30-observation sparkline field on
 //      every series (CommodityHistory.sparkline), so old cached commodity
 //      objects must be invalidated to re-populate the new field.
-// v21: Defense Ledger — worldbank.ts adds 5 new MS.MIL.* series
+// v21: Defence Ledger — worldbank.ts adds 5 new MS.MIL.* series
 //      (militaryExpenditureUsd, militaryPercentGovExp, armsExports, armsImports,
 //      armedForcesPersonnel) to the GlobalData shape and adds Ukraine ('UA')
 //      to the tracked COUNTRY_CODES list. Both changes require the cached

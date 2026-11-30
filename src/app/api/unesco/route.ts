@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
+import { debugLog } from '../../lib/log';
 
 // UNESCO UIS API - SDMX endpoint
 const UNESCO_BASE_URL = 'http://data.uis.unesco.org/RestSDMX/sdmx.ashx/GetData';
@@ -20,13 +21,13 @@ export async function GET(request: NextRequest) {
       );
     }
     
-    console.log(`[UNESCO API Route] Fetching ${indicator} for ${country}...`);
+    debugLog(`[UNESCO API Route] Fetching ${indicator} for ${country}...`);
     
     // Try the UNESCO UIS SDMX API
     // Format: dataset/country.indicator/all
     const url = `${UNESCO_BASE_URL}/UNESCO,${indicator}/${country}..../all?format=json`;
     
-    console.log(`[UNESCO API Route] URL: ${url}`);
+    debugLog(`[UNESCO API Route] URL: ${url}`);
     
     try {
       const response = await axios.get(url, {
@@ -66,7 +67,7 @@ export async function GET(request: NextRequest) {
         }
       }
       
-      console.log(`[UNESCO API Route] Found ${data.length} data points for ${country}`);
+      debugLog(`[UNESCO API Route] Found ${data.length} data points for ${country}`);
       
       return NextResponse.json({ data: data.sort((a, b) => a.year - b.year) });
     } catch (sdmxError: any) {

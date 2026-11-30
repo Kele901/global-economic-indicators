@@ -6,14 +6,40 @@ import { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
 import { economicMetrics } from '../data/economicMetrics';
 import { GLOSSARY_TERMS } from '../data/glossaryTerms';
+import { METRIC_GROUPS } from '../data/dashboardMetrics';
+import { GUIDES } from '../data/guides';
 
 type Tab = 'metrics' | 'terms';
+
+const metricAnchor = (title: string) => `metric-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
+// Glossary metric key -> /indicators topic that charts it.
+const TOPIC_BY_DATA_KEY = new Map<string, { slug: string; title: string }>();
+for (const group of METRIC_GROUPS) {
+  for (const metric of group.metrics) {
+    if (!TOPIC_BY_DATA_KEY.has(metric.dataKey)) TOPIC_BY_DATA_KEY.set(metric.dataKey, { slug: group.slug, title: group.title });
+  }
+}
+const topicFor = (key: string) =>
+  TOPIC_BY_DATA_KEY.get(key) ?? TOPIC_BY_DATA_KEY.get(`${key}s`) ?? TOPIC_BY_DATA_KEY.get(key.replace(/s$/, ''));
+
+const GUIDE_BY_CATEGORY: Record<string, string> = {
+  Monetary: 'understanding-interest-rates',
+  Growth: 'gdp-and-national-accounts',
+  Fiscal: 'government-debt-explained',
+  Labour: 'understanding-employment-data',
+  Trade: 'global-trade-explained',
+  Social: 'development-inequality',
+  Technology: 'technology-innovation-metrics',
+  Industry: 'gdp-and-national-accounts',
+  Environment: 'development-inequality',
+};
 
 const CATEGORIES: Record<string, string[]> = {
   'Monetary': ['interestRate', 'interestRates', 'inflationRate', 'inflationRates', 'cpiData', 'cpi', 'exchangeRate', 'currencyStrength'],
   'Growth': ['gdpGrowth', 'gdpPerCapitaPPP', 'laborProductivity', 'gdpShare', 'economicGravity'],
   'Fiscal': ['governmentDebt', 'governmentSpending', 'budgetBalance', 'taxRevenue', 'publicDebtService', 'militaryExpenditure', 'socialSpending'],
-  'Labor': ['unemploymentRate', 'unemploymentRates', 'employmentRate', 'employmentRates', 'laborForceParticipation', 'youthUnemployment', 'femaleLaborForce'],
+  'Labour': ['unemploymentRate', 'unemploymentRates', 'employmentRate', 'employmentRates', 'laborForceParticipation', 'youthUnemployment', 'femaleLaborForce'],
   'Trade': ['tradeBalance', 'fdi', 'tradeOpenness', 'tariffRate', 'tourismReceipts', 'currentAccount', 'exports', 'imports', 'ictExports'],
   'Social': ['giniCoefficient', 'povertyRate', 'lifeExpectancy', 'healthcareExpenditure', 'educationExpenditure', 'urbanPopulation'],
   'Technology': ['rdSpending', 'internetUsers', 'mobileSubscriptions', 'scientificPublications', 'patentApplications', 'hightechExports'],
@@ -79,6 +105,14 @@ export default function GlossaryPage() {
     }
     return entries;
   }, [allMetrics, activeCategory, search]);
+
+  const metricTitles = useMemo(() => new Set(allMetrics.map(m => m.title)), [allMetrics]);
+
+  const guideFor = (key: string) => {
+    const category = Object.entries(CATEGORIES).find(([, keys]) => keys.includes(key))?.[0];
+    const slug = category ? GUIDE_BY_CATEGORY[category] : undefined;
+    return slug ? GUIDES.find(g => g.slug === slug) : undefined;
+  };
 
   const sortedTerms = useMemo(
     () => [...GLOSSARY_TERMS].sort((a, b) => a.term.localeCompare(b.term)),
@@ -231,7 +265,7 @@ export default function GlossaryPage() {
                 {filteredMetrics
                   .filter(e => e.title[0].toUpperCase() === letter)
                   .map(entry => (
-                    <div key={entry.key} className={`rounded-xl border p-4 sm:p-5 mb-3 ${tc.card}`}>
+                    <div key={entry.key} id={metricAnchor(entry.title)} className={`rounded-xl border p-4 sm:p-5 mb-3 scroll-mt-4 ${tc.card}`}>
                       <h3 className="text-lg font-semibold mb-2">{entry.title}</h3>
                       <p className={`text-sm mb-3 ${tc.textSec}`}>{entry.description}</p>
                       {entry.formula && (
@@ -248,11 +282,41 @@ export default function GlossaryPage() {
                       {entry.relatedMetrics && entry.relatedMetrics.length > 0 && (
                         <div className="mt-3 flex flex-wrap gap-2">
                           <span className={`text-xs ${tc.textMuted}`}>Related:</span>
-                          {entry.relatedMetrics.map((rm: string) => (
-                            <span key={rm} className={`text-xs px-2 py-0.5 rounded-full ${tc.badge}`}>{rm}</span>
-                          ))}
+                          {entry.relatedMetrics.map((rm: string) =>
+                            metricTitles.has(rm) ? (
+                              <a
+                                key={rm}
+                                href={`#${metricAnchor(rm)}`}
+                                onClick={() => { setSearch(''); setActiveCategory(null); }}
+                                className={`text-xs px-2 py-0.5 rounded-full hover:underline ${tc.badge}`}
+                              >
+                                {rm}
+                              </a>
+                            ) : (
+                              <span key={rm} className={`text-xs px-2 py-0.5 rounded-full ${tc.badge}`}>{rm}</span>
+                            ),
+                          )}
                         </div>
                       )}
+                      {(() => {
+                        const topic = topicFor(entry.key);
+                        const guide = guideFor(entry.key);
+                        if (!topic && !guide) return null;
+                        return (
+                          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                            {topic && (
+                              <Link href={`/indicators/${topic.slug}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                                Chart: {topic.title} &rarr;
+                              </Link>
+                            )}
+                            {guide && (
+                              <Link href={`/guides/${guide.slug}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                                Guide: {guide.title} &rarr;
+                              </Link>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </div>
                   ))}
               </div>
@@ -296,7 +360,7 @@ export default function GlossaryPage() {
             </li>
             <li>
               <Link href="/learn" className="text-blue-600 dark:text-blue-400 hover:underline">Learn</Link>
-              {' '}&mdash; a 23-lesson course that builds the vocabulary from scratch
+              {' '}&mdash; a beginner course that builds the vocabulary from scratch
             </li>
             <li>
               <Link href="/methodology" className="text-blue-600 dark:text-blue-400 hover:underline">Methodology</Link>

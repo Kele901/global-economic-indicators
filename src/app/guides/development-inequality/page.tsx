@@ -82,7 +82,7 @@ export default function DevelopmentInequalityGuide() {
             <ul className={`list-disc pl-6 space-y-2 text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
               <li><strong>Low inequality (Gini below 30):</strong> Nordic countries like Sweden, Denmark, and Norway. Strong welfare states, progressive taxation, and universal public services compress the income distribution.</li>
               <li><strong>Moderate inequality (Gini 30-40):</strong> Most Western European countries and some advanced Asian economies. Market forces generate inequality, but redistribution policies moderate it.</li>
-              <li><strong>High inequality (Gini above 40):</strong> The United States, much of Latin America, and several African nations. Structural factors like racial disparities, weak labor protections, or resource-dependent economies drive wide income gaps.</li>
+              <li><strong>High inequality (Gini above 40):</strong> The United States, much of Latin America, and several African nations. Structural factors like racial disparities, weak labour protections, or resource-dependent economies drive wide income gaps.</li>
             </ul>
           </section>
 
@@ -96,7 +96,7 @@ export default function DevelopmentInequalityGuide() {
               {[
                 { name: 'Healthcare Expenditure (% of GDP)', desc: 'How much of national output is devoted to health services. Higher spending doesn\'t always mean better outcomes (the US spends the most but has lower life expectancy than many peers), but very low spending correlates with poor health indicators.' },
                 { name: 'Education Expenditure (% of GDP)', desc: 'Government investment in education systems. Countries spending 4-6% of GDP on education tend to have higher literacy rates, better PISA scores, and more skilled workforces. Below 3% often signals underinvestment in human capital.' },
-                { name: 'Gender Parity Index', desc: 'The ratio of female to male enrollment in education. A value near 1.0 indicates gender equality in education access. Many developing nations show significant gaps, particularly at the secondary and tertiary levels.' },
+                { name: 'Gender Parity Index', desc: 'The ratio of female to male enrolment in education. A value near 1.0 indicates gender equality in education access. Many developing nations show significant gaps, particularly at the secondary and tertiary levels.' },
                 { name: 'Youth Unemployment', desc: 'Unemployment rate among 15-24 year olds. High youth unemployment (above 25%) can indicate structural economic problems, skill mismatches, or lack of opportunity, and carries long-term scarring effects on earnings and career prospects.' },
               ].map(item => (
                 <div key={item.name} className={`p-4 rounded-lg ${isDarkMode ? 'bg-gray-800' : 'bg-gray-100'}`}>
@@ -143,7 +143,7 @@ export default function DevelopmentInequalityGuide() {
               <li><a href="/inequality" className="text-blue-600 dark:text-blue-400 hover:underline">Inequality Ledger</a> &mdash; Gini over time, income shares, the Palma ratio and two centuries of wealth concentration</li>
               <li><a href="/development/where-do-you-stand" className="text-blue-600 dark:text-blue-400 hover:underline">Global Income Calculator</a> &mdash; Where your household income ranks among 8 billion people</li>
               <li><a href="/guides/trade-networks" className="text-blue-600 dark:text-blue-400 hover:underline">Trade Networks &amp; Supply Chains</a> &mdash; How trade affects development outcomes</li>
-              <li><a href="/global-heatmap" className="text-blue-600 dark:text-blue-400 hover:underline">Global Heatmap</a> &mdash; Visualize development metrics geographically</li>
+              <li><a href="/global-heatmap" className="text-blue-600 dark:text-blue-400 hover:underline">Global Heatmap</a> &mdash; Visualise development metrics geographically</li>
             </ul>
           </section>
         </div>

@@ -123,12 +123,41 @@ export default function ReportsPage() {
     }
   };
 
+  const intro = (
+    <>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-2">
+        <div>
+          <h1 className="text-3xl font-bold mb-2">Report Builder</h1>
+          <p className={`${tc.textSec}`}>Generate custom reports with selected countries and metrics</p>
+        </div>
+        <ThemeToggle isDarkMode={isDarkMode} />
+      </div>
+
+      <div className={`rounded-xl border p-4 sm:p-6 mb-8 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-blue-50 border-blue-200'}`}>
+        <h2 className="text-lg sm:text-xl font-semibold mb-3">Custom Report Generation</h2>
+        <p className={`text-sm sm:text-base mb-3 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+          Build custom economic reports by selecting any combination of countries and metrics. Choose a
+          time range (5, 10, 20 years, or all available data), preview charts and data tables, then
+          export your report as a <strong>CSV</strong> file for spreadsheet analysis or a <strong>PDF</strong> document
+          for sharing and presentation.
+        </p>
+        <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+          Select countries and metrics on the left, adjust the time period, then scroll down to preview charts and data.
+          Use the export buttons to download your report.
+        </p>
+      </div>
+    </>
+  );
+
   if (loading) {
     return (
-      <div className={`min-h-screen flex items-center justify-center ${tc.bg}`}>
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <p className={tc.textSec}>Loading data...</p>
+      <div className={`min-h-screen transition-colors duration-200 ${tc.bg} ${tc.text}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {intro}
+          <div className="flex flex-col items-center gap-4 py-24">
+            <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            <p className={tc.textSec}>Loading the report data…</p>
+          </div>
         </div>
       </div>
     );
@@ -137,27 +166,7 @@ export default function ReportsPage() {
   return (
     <div className={`min-h-screen transition-colors duration-200 ${tc.bg} ${tc.text}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-2">
-          <div>
-            <h1 className="text-3xl font-bold mb-2">Report Builder</h1>
-            <p className={`${tc.textSec}`}>Generate custom reports with selected countries and metrics</p>
-          </div>
-          <ThemeToggle isDarkMode={isDarkMode} />
-        </div>
-
-        <div className={`rounded-xl border p-4 sm:p-6 mb-8 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-blue-50 border-blue-200'}`}>
-          <h2 className="text-lg sm:text-xl font-semibold mb-3">Custom Report Generation</h2>
-          <p className={`text-sm sm:text-base mb-3 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-            Build custom economic reports by selecting any combination of countries and metrics. Choose a
-            time range (5, 10, 20 years, or all available data), preview charts and data tables, then
-            export your report as a <strong>CSV</strong> file for spreadsheet analysis or a <strong>PDF</strong> document
-            for sharing and presentation.
-          </p>
-          <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            Select countries and metrics on the left, adjust the time period, then scroll down to preview charts and data.
-            Use the export buttons to download your report.
-          </p>
-        </div>
+        {intro}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           {/* Country Selection */}

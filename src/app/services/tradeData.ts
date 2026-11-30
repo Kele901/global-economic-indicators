@@ -1,3 +1,4 @@
+import { debugLog } from '../lib/log';
 // Trade Data Service - Real World APIs Integration
 
 interface TradeMetrics {
@@ -101,7 +102,7 @@ class TradeDataService {
       const historicalData = this.processWorldBankHistoricalData(combinedData as WorldBankResponse);
       
       apiCache.set(cacheKey, historicalData);
-      console.log('Fetched historical trade data:', Object.keys(historicalData).length, 'years');
+      debugLog('Fetched historical trade data:', Object.keys(historicalData).length, 'years');
       
       return historicalData;
     } catch (error) {
@@ -559,7 +560,7 @@ class TradeDataService {
       }
     });
 
-    console.log('Processed World Bank data:', countries.map(c => ({
+    debugLog('Processed World Bank data:', countries.map(c => ({
       country: c.country,
       countryCode: c.countryCode,
       year: c.year,
@@ -734,7 +735,7 @@ class TradeDataService {
    */
   async fetchTradeWarUpdates(): Promise<any[]> {
     try {
-      // This would integrate with news APIs or specialized trade APIs
+      // This would integrate with news APIs or specialised trade APIs
       // For example: Trading Economics, Reuters, or Bloomberg APIs
       
       return [
@@ -767,7 +768,7 @@ class TradeDataService {
     globalTrends: any;
   }> {
     try {
-      console.log(`Fetching comprehensive historical data for ${countryCodes.length} countries from ${startYear} to ${endYear}`);
+      debugLog(`Fetching comprehensive historical data for ${countryCodes.length} countries from ${startYear} to ${endYear}`);
       
       // Fetch World Bank historical data (primary source)
       const worldBankHistorical = await this.fetchHistoricalTradeData(countryCodes, startYear, endYear);
@@ -836,7 +837,7 @@ class TradeDataService {
         globalTrends.topExportersByYear[parseInt(year)] = topExporters;
       });
       
-      console.log('Historical data fetched successfully:', {
+      debugLog('Historical data fetched successfully:', {
         years: Object.keys(worldBankHistorical).length,
         countries: countryCodes.length,
         trendsCalculated: Object.keys(trends).length

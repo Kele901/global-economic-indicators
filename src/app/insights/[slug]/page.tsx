@@ -6,6 +6,7 @@ import { withOgImage } from '../../lib/og';
 import { absoluteUrl, SITE_NAME, PUBLISHER_JSONLD } from '../../lib/site';
 import { formatLongDate } from '../../lib/dates';
 import JsonLd from '../../components/JsonLd';
+import { AUTHOR, AUTHOR_JSONLD } from '../../lib/author';
 import ThemeToggle from '../../components/ThemeToggle';
 
 export const dynamicParams = false;
@@ -55,7 +56,7 @@ export default function InsightPage({ params }: { params: { slug: string } }) {
           mainEntityOfPage: url,
           datePublished: a.date,
           dateModified: a.updated ?? a.date,
-          author: { '@type': 'Organization', name: `${SITE_NAME} editorial team`, url: absoluteUrl('/about') },
+          author: AUTHOR_JSONLD,
           publisher: PUBLISHER_JSONLD,
           articleSection: a.topic,
           inLanguage: 'en',
@@ -72,10 +73,12 @@ export default function InsightPage({ params }: { params: { slug: string } }) {
         <h1 className="text-3xl sm:text-4xl font-bold mb-3">{a.title}</h1>
         <p className="mb-2 text-base sm:text-lg text-gray-600 dark:text-gray-300">{a.summary}</p>
         <p className="mb-8 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-          By the {SITE_NAME} editorial team &middot; Published <time dateTime={a.date}>{formatLongDate(a.date)}</time>
+          By{' '}
+          <Link href={AUTHOR.url} className="underline hover:no-underline" rel="author">{AUTHOR.name}</Link>
+          {' '}&middot; Published <time dateTime={a.date}>{formatLongDate(a.date)}</time>
           {a.updated && a.updated !== a.date && (
             <>
-              {' '}&middot; Updated <time dateTime={a.updated}>{formatLongDate(a.updated)}</time>
+              {' '}&middot; Last updated <time dateTime={a.updated}>{formatLongDate(a.updated)}</time>
             </>
           )}{' '}
           &middot; {a.minutes} min read

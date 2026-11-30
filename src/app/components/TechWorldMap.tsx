@@ -84,7 +84,7 @@ const getColorScale = (value: number, metric: string, isDarkMode: boolean): stri
     // High-tech exports: 0-50%
     normalizedValue = Math.min(value / 50, 1);
   } else if (metric === 'patentApplicationsResident') {
-    // Patents: 0-1.5M (log scale for better visualization)
+    // Patents: 0-1.5M (log scale for better visualisation)
     normalizedValue = Math.min(Math.log10(value + 1) / 6, 1);
   } else if (metric === 'researchersRD') {
     // Researchers: 0-8000 per million

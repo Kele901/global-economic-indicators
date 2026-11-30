@@ -101,7 +101,7 @@ export const kondratievWaves: KondratievWave[] = [
       spring: { start: 1949, end: 1966, label: 'Post-war golden age' },
       summer: { start: 1966, end: 1973, label: 'Stagflation begins' },
       autumn: { start: 1973, end: 1982, label: 'Oil crises & inflation' },
-      winter: { start: 1982, end: 2000, label: 'Financialization era' },
+      winter: { start: 1982, end: 2000, label: 'Financialisation era' },
     },
     keyInnovations: ['Transistor', 'Interstate highways', 'Jet engine', 'Green revolution', 'Mainframe computers'],
     leadingCountry: 'United States',
@@ -218,7 +218,7 @@ export const sectorRotations: SectorRotation[] = [
     description: 'Growth decelerates. Inflation picks up. Central banks tighten aggressively. Yield curve flattens or inverts.',
     leadingSectors: ['Energy', 'Materials', 'Healthcare', 'Consumer Staples'],
     laggingSectors: ['Technology', 'Consumer Discretionary', 'Financials'],
-    characteristics: ['Rising inflation', 'Tight labor market', 'Aggressive rate hikes', 'Narrowing margins'],
+    characteristics: ['Rising inflation', 'Tight labour market', 'Aggressive rate hikes', 'Narrowing margins'],
     color: '#f59e0b',
     bondPerformance: 'weak',
     stockPerformance: 'moderate',
@@ -326,7 +326,7 @@ export const minskyMoments: MinskyMomentEvent[] = [
   { year: 1997, name: 'Asian Financial Crisis', minskyPhase: 'ponzi', privateCreditGrowth: 25, assetPriceGrowth: 40, description: 'Dollar-pegged currencies and foreign-denominated debt created classic Minsky fragility.' },
   { year: 2000, name: 'Dot-Com Bust', minskyPhase: 'ponzi', privateCreditGrowth: 10, assetPriceGrowth: 65, description: 'Venture capital and IPOs funded companies with no path to profitability.' },
   { year: 2008, name: 'Global Financial Crisis', minskyPhase: 'ponzi', privateCreditGrowth: 18, assetPriceGrowth: 45, description: 'Subprime lending, CDOs, and shadow banking created systemic Ponzi finance.' },
-  { year: 2015, name: 'China Stock Crash', minskyPhase: 'speculative', privateCreditGrowth: 22, assetPriceGrowth: 80, description: 'Margin lending fueled a speculative bubble in Chinese equities.' },
+  { year: 2015, name: 'China Stock Crash', minskyPhase: 'speculative', privateCreditGrowth: 22, assetPriceGrowth: 80, description: 'Margin lending fuelled a speculative bubble in Chinese equities.' },
   { year: 2021, name: 'Everything Bubble', minskyPhase: 'speculative', privateCreditGrowth: 8, assetPriceGrowth: 28, description: 'Zero rates and QE inflated crypto, SPACs, meme stocks, and NFTs simultaneously.' },
   { year: 2022, name: 'Crypto Winter', minskyPhase: 'ponzi', privateCreditGrowth: 5, assetPriceGrowth: -60, description: 'FTX, Terra/Luna, and Three Arrows Capital revealed Ponzi-like structures in DeFi.' },
 ];
@@ -355,7 +355,7 @@ export const monetaryRegimes: MonetaryRegime[] = [
     startYear: 1870,
     endYear: 1914,
     description: 'Fixed exchange rates with currencies convertible to gold at set prices. Automatic adjustment via specie flow mechanism.',
-    characteristics: ['Price stability (long-run)', 'Deflationary bias', 'Automatic BoP adjustment', 'Limited monetary sovereignty', 'London as financial center'],
+    characteristics: ['Price stability (long-run)', 'Deflationary bias', 'Automatic BoP adjustment', 'Limited monetary sovereignty', 'London as financial centre'],
     color: '#fbbf24',
     keyEvents: [
       { year: 1870, event: 'Germany adopts gold standard' },
@@ -427,7 +427,7 @@ export const monetaryRegimes: MonetaryRegime[] = [
     startYear: 1982,
     endYear: 2007,
     description: 'Central bank independence, inflation targeting, and financial deregulation produced a long period of stable growth and low inflation.',
-    characteristics: ['Inflation targeting', 'Central bank independence', 'Financial deregulation', 'Globalization', 'Low volatility'],
+    characteristics: ['Inflation targeting', 'Central bank independence', 'Financial deregulation', 'Globalisation', 'Low volatility'],
     color: '#22c55e',
     keyEvents: [
       { year: 1982, event: 'Volcker breaks inflation' },
@@ -461,7 +461,7 @@ export const monetaryRegimes: MonetaryRegime[] = [
   },
   {
     id: 'normalization',
-    name: 'Rate Normalization',
+    name: 'Rate Normalisation',
     startYear: 2021,
     endYear: 2030,
     description: 'Post-pandemic inflation forced the fastest rate hiking cycle in decades. Central banks unwind QE while managing debt sustainability.',
@@ -566,7 +566,7 @@ export interface ThucydidesTrapEvent {
 export const thucydidesTrapEvents: ThucydidesTrapEvent[] = [
   { id: 'tt1', risingPower: 'France', rulingPower: 'Britain', period: '1793-1815', startYear: 1793, endYear: 1815, outcome: 'war', description: 'Napoleonic Wars: French bid for European hegemony ended at Waterloo.', color: '#ef4444' },
   { id: 'tt2', risingPower: 'Russia', rulingPower: 'Britain', period: '1853-1856', startYear: 1853, endYear: 1856, outcome: 'war', description: 'Crimean War: Russian expansion challenged British Mediterranean interests.', color: '#f97316' },
-  { id: 'tt3', risingPower: 'Germany', rulingPower: 'Britain/France', period: '1871-1918', startYear: 1871, endYear: 1918, outcome: 'war', description: 'German unification and industrialization challenged European balance of power.', color: '#ef4444' },
+  { id: 'tt3', risingPower: 'Germany', rulingPower: 'Britain/France', period: '1871-1918', startYear: 1871, endYear: 1918, outcome: 'war', description: 'German unification and industrialisation challenged European balance of power.', color: '#ef4444' },
   { id: 'tt4', risingPower: 'Japan', rulingPower: 'US/Britain', period: '1931-1945', startYear: 1931, endYear: 1945, outcome: 'war', description: 'Japanese imperial expansion in Asia-Pacific challenged Western colonial order.', color: '#ef4444' },
   { id: 'tt5', risingPower: 'Soviet Union', rulingPower: 'United States', period: '1947-1991', startYear: 1947, endYear: 1991, outcome: 'peaceful', description: 'Cold War: nuclear deterrence prevented direct conflict despite intense rivalry.', color: '#22c55e' },
   { id: 'tt6', risingPower: 'Japan (economic)', rulingPower: 'United States', period: '1970-1991', startYear: 1970, endYear: 1991, outcome: 'peaceful', description: 'Japanese economic miracle generated trade tensions but no military conflict.', color: '#22c55e' },

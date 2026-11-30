@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache } from "./clientCache";
+import { debugLog, debugWarn } from '../lib/log';
 
 // BIS Dataset for Central Bank Policy Rates
 const BIS_DATASETS = {
@@ -38,13 +39,70 @@ const COUNTRY_CODE_MAP: { [key: string]: string } = {
   SouthAfrica: 'ZA',
   Poland: 'PL',
   SaudiArabia: 'SA',
+  Greece: 'GR',
+  Colombia: 'CO',
+  Israel: 'IL',
+  Philippines: 'PH',
+  Thailand: 'TH',
   // Note: BIS has excellent coverage for major economies
+};
+
+// BIS stops the national series when a country joins the euro; from then on
+// the policy rate is the ECB's, filed under the euro-area code XM.
+const EURO_AREA_CODE = 'XM';
+const EURO_ADOPTION_YEAR: { [country: string]: number } = {
+  France: 1999,
+  Germany: 1999,
+  Italy: 1999,
+  Spain: 1999,
+  Netherlands: 1999,
+  Portugal: 1999,
+  Belgium: 1999,
+  Greece: 2001,
 };
 
 export interface BISDataPoint {
   country: string;
   year: number;
   value: number;
+}
+
+function annualAverages(payload: any, country: string): BISDataPoint[] {
+  const series = payload?.data?.dataSets?.[0]?.series;
+  const timeDimension = payload?.data?.structure?.dimensions?.observation?.find(
+    (d: any) => d.id === 'TIME_PERIOD' || d.id === 'time',
+  );
+  if (!series || !timeDimension?.values) return [];
+
+  const yearly: { [year: number]: number[] } = {};
+  Object.values(series).forEach((seriesData: any) => {
+    Object.entries(seriesData?.observations ?? {}).forEach(([timeIndex, observation]: [string, any]) => {
+      const value = Number(observation?.[0]);
+      const period = timeDimension.values[parseInt(timeIndex)]?.id;
+      const year = period ? parseInt(period.split('-')[0]) : NaN;
+      if (Number.isFinite(value) && !isNaN(year)) (yearly[year] ??= []).push(value);
+    });
+  });
+  return Object.entries(yearly)
+    .map(([year, values]) => ({
+      country,
+      year: parseInt(year),
+      value: values.reduce((sum, v) => sum + v, 0) / values.length,
+    }))
+    .sort((a, b) => a.year - b.year);
+}
+
+/** Replace each euro member's series from its adoption year with the ECB rate. */
+function spliceEuroArea(
+  results: { [country: string]: BISDataPoint[] },
+  euroArea: BISDataPoint[],
+): void {
+  if (euroArea.length === 0) return;
+  for (const [country, adoption] of Object.entries(EURO_ADOPTION_YEAR)) {
+    const national = (results[country] ?? []).filter(p => p.year < adoption);
+    const ecb = euroArea.filter(p => p.year >= adoption).map(p => ({ ...p, country }));
+    results[country] = [...national, ...ecb];
+  }
 }
 
 /**
@@ -57,104 +115,42 @@ export async function fetchBISPolicyRates(): Promise<{ [country: string]: BISDat
     const cached = clientCache.get<{ [country: string]: BISDataPoint[] }>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached BIS policy rates data');
+      debugLog('Using cached BIS policy rates data');
       return cached;
     }
 
-    console.log('🏦 ========================================');
-    console.log('🏦 BIS: Fetching central bank policy rates...');
-    console.log('🏦 ========================================');
-    
     const results: { [country: string]: BISDataPoint[] } = {};
-    const countries = Object.keys(COUNTRY_CODE_MAP);
-    
-    // Fetch data for each country via API route to avoid CORS
-    for (const country of countries) {
+    const fetchSeries = async (bisCode: string, country: string): Promise<BISDataPoint[]> => {
       try {
-        const bisCode = COUNTRY_CODE_MAP[country];
-        
-        // Use Next.js API route to avoid CORS issues
         const url = `/api/bis?dataset=${BIS_DATASETS.POLICY_RATES}&country=${bisCode}&startPeriod=1990`;
-        
-        console.log(`🏦 BIS: Fetching ${country} (${bisCode})...`);
-        
-        const response = await axios.get(url, {
-          timeout: 15000
-        });
-        
-        // Parse BIS SDMX-JSON format
-        if (response.data?.data?.dataSets?.[0]?.series) {
-          const series = response.data.data.dataSets[0].series;
-          const structure = response.data.data.structure;
-          
-          // Get time dimension
-          const timeDimension = structure.dimensions?.observation?.find((d: any) => 
-            d.id === 'TIME_PERIOD' || d.id === 'time'
-          );
-          
-          if (timeDimension?.values) {
-            const yearlyData: { [year: number]: number[] } = {};
-            
-            // Iterate through series
-            Object.values(series).forEach((seriesData: any) => {
-              if (seriesData.observations) {
-                Object.entries(seriesData.observations).forEach(([timeIndex, observation]: [string, any]) => {
-                  const value = observation[0];
-                  if (value !== null && !isNaN(value)) {
-                    const timePeriod = timeDimension.values[parseInt(timeIndex)]?.id;
-                    if (timePeriod) {
-                      // Extract year from period (format: YYYY-MM or YYYY-Qn)
-                      const year = parseInt(timePeriod.split('-')[0]);
-                      if (!isNaN(year)) {
-                        if (!yearlyData[year]) {
-                          yearlyData[year] = [];
-                        }
-                        // Convert to number to prevent string concatenation in reduce
-                        yearlyData[year].push(Number(value));
-                      }
-                    }
-                  }
-                });
-              }
-            });
-            
-            // Calculate annual averages
-            const data: BISDataPoint[] = Object.entries(yearlyData).map(([year, values]) => ({
-              country,
-              year: parseInt(year),
-              value: values.reduce((sum, val) => sum + val, 0) / values.length
-            }));
-            
-            if (data.length > 0) {
-              results[country] = data.sort((a, b) => a.year - b.year);
-              console.log(`✅ BIS: ${country} policy rates - ${data.length} years (${data[0].year}-${data[data.length-1].year})`);
-            }
-          }
-        }
+        const response = await axios.get(url, { timeout: 15000 });
+        return annualAverages(response.data, country);
       } catch (error: any) {
         if (error.response?.status !== 404) {
-          console.warn(`⚠️ BIS: Could not fetch ${country} policy rates -`, error.message);
+          console.warn(`BIS: could not fetch ${country} policy rates -`, error.message);
         }
+        return [];
       }
-      
-      // Small delay to avoid rate limiting
-      await new Promise(resolve => setTimeout(resolve, 150));
-    }
-    
-    // Cache for 24 hours
+    };
+
+    const [, euroArea] = await Promise.all([
+      Promise.all(
+        Object.entries(COUNTRY_CODE_MAP).map(async ([country, bisCode]) => {
+          const data = await fetchSeries(bisCode, country);
+          if (data.length > 0) results[country] = data;
+        }),
+      ),
+      fetchSeries(EURO_AREA_CODE, 'EuroArea'),
+    ]);
+    spliceEuroArea(results, euroArea);
+
     clientCache.set(cacheKey, results, 1000 * 60 * 60 * 24);
-    
-    const successCount = Object.keys(results).length;
-    console.log('🏦 ========================================');
-    console.log(`🏦 BIS: Successfully fetched policy rates for ${successCount}/${countries.length} countries`);
-    console.log('🏦 ========================================');
-    
     return results;
   } catch (error: any) {
-    console.error('❌ BIS: Error fetching policy rates');
+    console.error('BIS: Error fetching policy rates');
     console.error('   Error:', error.message);
     if (error.code === 'ERR_NETWORK' || error.message.includes('CORS')) {
-      console.log('ℹ️ CORS error detected - ensure BIS API route is working');
+      debugLog('ℹ️ CORS error detected - ensure BIS API route is working');
     }
     return {};
   }
@@ -169,11 +165,11 @@ export async function fetchJapanPolicyRatesBIS(): Promise<BISDataPoint[]> {
     const cached = clientCache.get<BISDataPoint[]>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached BIS Japan policy rates');
+      debugLog('Using cached BIS Japan policy rates');
       return cached;
     }
 
-    console.log('🇯🇵 Fetching Japan policy rates from BIS...');
+    debugLog('Fetching Japan policy rates from BIS...');
     
     const url = `/api/bis?dataset=${BIS_DATASETS.POLICY_RATES}&country=JP&startPeriod=1990`;
     
@@ -229,15 +225,15 @@ export async function fetchJapanPolicyRatesBIS(): Promise<BISDataPoint[]> {
     const sortedData = data.sort((a, b) => a.year - b.year);
     
     if (sortedData.length > 0) {
-      console.log(`✅ BIS: Japan policy rates - ${sortedData.length} years (${sortedData[0].year}-${sortedData[sortedData.length-1].year})`);
+      debugLog(`BIS: Japan policy rates - ${sortedData.length} years (${sortedData[0].year}-${sortedData[sortedData.length-1].year})`);
       clientCache.set(cacheKey, sortedData, 1000 * 60 * 60 * 24);
     } else {
-      console.warn('⚠️ BIS: No Japan policy rate data found');
+      debugWarn('BIS: No Japan policy rate data found');
     }
     
     return sortedData;
   } catch (error: any) {
-    console.error('❌ BIS: Error fetching Japan policy rates:', error.message);
+    console.error('BIS: Error fetching Japan policy rates:', error.message);
     return [];
   }
 }
@@ -247,7 +243,7 @@ export function clearBISCache(): void {
   clientCache.delete('bis_policy_rates');
   clientCache.delete('bis_japan_policy_rates');
   clientCache.delete('bis_reer_data');
-  console.log('✅ Cleared BIS cached data');
+  debugLog('Cleared BIS cached data');
 }
 
 // REER Data Types
@@ -288,11 +284,11 @@ export async function fetchREERData(): Promise<REERData[]> {
   const cached = clientCache.get<REERData[]>(cacheKey);
   
   if (cached) {
-    console.log('✅ Using cached BIS REER data');
+    debugLog('Using cached BIS REER data');
     return cached;
   }
   
-  console.log('📊 Fetching REER data from BIS...');
+  debugLog('Fetching REER data from BIS...');
   
   const results: REERData[] = [];
   
@@ -362,13 +358,13 @@ export async function fetchREERData(): Promise<REERData[]> {
   
   clientCache.set(cacheKey, results, 1000 * 60 * 60 * 24);
   
-  console.log(`✅ Fetched REER data for ${results.length} currencies`);
+  debugLog(`Fetched REER data for ${results.length} currencies`);
   
   return results;
 }
 
 export function clearREERCache(): void {
   clientCache.delete('bis_reer_data');
-  console.log('✅ Cleared REER cache');
+  debugLog('Cleared REER cache');
 }
 

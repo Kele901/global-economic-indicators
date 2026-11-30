@@ -405,12 +405,37 @@ export default function GlobalHeatmapPage() {
     viewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [setViewMode]);
 
+  const intro = (
+    <>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-2">
+        <div>
+          <h1 className="text-3xl font-bold mb-2">Global Heatmap</h1>
+          <p className={tc.textSec}>Visualise any economic indicator across the world map</p>
+        </div>
+        <ThemeToggle isDarkMode={isDarkMode} />
+      </div>
+
+      <div className={`rounded-xl border p-4 sm:p-6 mb-4 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-blue-50 border-blue-200'}`}>
+        <h2 className="text-lg sm:text-xl font-semibold mb-3">How to Read the Heatmap</h2>
+        <p className={`text-sm sm:text-base mb-3 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+          Choose a <strong>view mode</strong> to change how data is displayed: Choropleth colours countries, Bubble Map shows scaled circles, Ranked Bars gives a ranking that races through the years, Compare shows two metrics side by side or on one bivariate map, Scatter plots them against each other, and Tile Map gives every country equal space. Press <strong>play</strong> to animate the years, switch to <strong>Change</strong> to see what moved, or take a <strong>story tour</strong>. Click any country for a detailed breakdown.
+        </p>
+        <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+          Keyboard: <kbd className="font-mono">M B R C T S H Q</kbd> switch views, <kbd className="font-mono">&larr; &rarr;</kbd> step through years, <kbd className="font-mono">Space</kbd> plays or pauses, <kbd className="font-mono">Esc</kbd> closes the country panel.
+        </p>
+      </div>
+    </>
+  );
+
   if (loading) {
     return (
-      <div className={`min-h-screen flex items-center justify-center ${tc.bg}`}>
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <p className={tc.textSec}>Loading global data...</p>
+      <div className={`min-h-screen transition-colors duration-200 ${tc.bg} ${tc.text}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {intro}
+          <div className="flex flex-col items-center gap-4 py-24">
+            <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            <p className={tc.textSec}>Loading the map data…</p>
+          </div>
         </div>
       </div>
     );
@@ -627,25 +652,7 @@ export default function GlobalHeatmapPage() {
   return (
     <div className={`min-h-screen transition-colors duration-200 ${tc.bg} ${tc.text}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-2">
-          <div>
-            <h1 className="text-3xl font-bold mb-2">Global Heatmap</h1>
-            <p className={tc.textSec}>Visualize any economic metric across the world map</p>
-          </div>
-          <ThemeToggle isDarkMode={isDarkMode} />
-        </div>
-
-        {/* How-to box */}
-        <div className={`rounded-xl border p-4 sm:p-6 mb-4 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-blue-50 border-blue-200'}`}>
-          <h2 className="text-lg sm:text-xl font-semibold mb-3">How to Read the Heatmap</h2>
-          <p className={`text-sm sm:text-base mb-3 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-            Choose a <strong>view mode</strong> to change how data is displayed: Choropleth colors countries, Bubble Map shows scaled circles, Ranked Bars gives a ranking that races through the years, Compare shows two metrics side by side or on one bivariate map, Scatter plots them against each other, and Tile Map gives every country equal space. Press <strong>play</strong> to animate the years, switch to <strong>Change</strong> to see what moved, or take a <strong>story tour</strong>. Click any country for a detailed breakdown.
-          </p>
-          <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-            Keyboard: <kbd className="font-mono">M B R C T S H Q</kbd> switch views, <kbd className="font-mono">&larr; &rarr;</kbd> step through years, <kbd className="font-mono">Space</kbd> plays or pauses, <kbd className="font-mono">Esc</kbd> closes the country panel.
-          </p>
-        </div>
+        {intro}
 
         {!isQuiz && <MetricExplainer metric={selectedMetric} label={metricLabel} isDarkMode={isDarkMode} />}
 

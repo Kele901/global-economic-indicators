@@ -158,7 +158,7 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
   /* ============ TABS ============ */
   const TABS: { id: TabId; label: string }[] = [
     { id: 'overview', label: 'Overview' },
-    { id: 'tertiary', label: 'Tertiary Enrollment' },
+    { id: 'tertiary', label: 'Tertiary Enrolment' },
     { id: 'spending', label: 'Education Spending' },
     { id: 'graduates', label: 'Graduates & Attainment' },
     { id: 'literacyPisa', label: 'Literacy & PISA' },
@@ -199,8 +199,8 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
             <SocialShareMenu title="Education key figures" isDarkMode={isDarkMode} />
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <KpiCard label="Avg Tertiary Enrollment" value={fmt(aggregate.avgTertiary, 1, '%')}
-                     sub="Gross enrollment, % of cohort" accent="text-purple-500" isDarkMode={isDarkMode} />
+            <KpiCard label="Avg Tertiary Enrolment" value={fmt(aggregate.avgTertiary, 1, '%')}
+                     sub="Gross enrolment, % of cohort" accent="text-purple-500" isDarkMode={isDarkMode} />
             <KpiCard label="Avg Adult Literacy" value={fmt(aggregate.avgLiteracy, 1, '%')}
                      sub="Population 15+, World Bank" accent="text-emerald-500" isDarkMode={isDarkMode} />
             <KpiCard label="Avg Education Spend" value={fmt(aggregate.avgSpend, 2, '% GDP')}
@@ -226,8 +226,8 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
           </ResponsiveContainer>
         </div>
 
-        <div id={slugify('Education Spend vs Tertiary Enrollment')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
-          <ChartHeading title="Education Spend vs Tertiary Enrollment" isDarkMode={isDarkMode} className="mb-1" />
+        <div id={slugify('Education Spend vs Tertiary Enrolment')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
+          <ChartHeading title="Education Spend vs Tertiary Enrolment" isDarkMode={isDarkMode} className="mb-1" />
           <p className={`text-sm ${t.textSec} mb-3`}>
             Each dot is a country. X = government education spending (% of GDP).
             Y = tertiary gross enrollment (% of cohort, can exceed 100% when mature
@@ -249,11 +249,11 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
               <YAxis
                 type="number"
                 dataKey="enroll"
-                name="Tertiary Enrollment"
+                name="Tertiary Enrolment"
                 tick={{ fill: t.tick }}
                 tickFormatter={(v: number) => `${v.toFixed(0)}%`}
                 domain={[0, 'dataMax + 10']}
-                label={{ value: 'Tertiary Enrollment (% gross)', angle: -90, position: 'insideLeft', fill: t.tick }}
+                label={{ value: 'Tertiary Enrolment (% gross)', angle: -90, position: 'insideLeft', fill: t.tick }}
               />
               <ZAxis dataKey="articles" range={[60, 400]} name="Scientific Articles" />
               <Tooltip
@@ -261,7 +261,7 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
                 contentStyle={t.tooltip}
                 formatter={(v: any, n: string) => {
                   if (n === 'Spend')                return [`${(v as number).toFixed(2)}% of GDP`, 'Edu. spend'];
-                  if (n === 'Tertiary Enrollment')  return [`${(v as number).toFixed(1)}%`, 'Tertiary enrol.'];
+                  if (n === 'Tertiary Enrolment')  return [`${(v as number).toFixed(1)}%`, 'Tertiary enrol.'];
                   if (n === 'Scientific Articles')  return [fmtInt(v as number), 'Sci. articles'];
                   return [v, n];
                 }}
@@ -292,8 +292,8 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
     }));
     return (
       <div className="space-y-6">
-        <div id={slugify('Tertiary Gross Enrollment Ratio (latest)')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
-          <ChartHeading title="Tertiary Gross Enrollment Ratio (latest)" isDarkMode={isDarkMode} className="mb-1" />
+        <div id={slugify('Tertiary Gross Enrolment Ratio (latest)')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
+          <ChartHeading title="Tertiary Gross Enrolment Ratio (latest)" isDarkMode={isDarkMode} className="mb-1" />
           <p className={`text-sm ${t.textSec} mb-3`}>
             World Bank <code>SE.TER.ENRR</code>. &gt;100% reflects mature learners and repeaters counted toward enrolment.
           </p>
@@ -314,8 +314,8 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
           </ResponsiveContainer>
         </div>
 
-        <div id={slugify('Enrollment Pyramid — Primary, Secondary, Tertiary')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
-          <ChartHeading title="Enrollment Pyramid — Primary, Secondary, Tertiary" isDarkMode={isDarkMode} className="mb-3" />
+        <div id={slugify('Enrolment Pyramid — Primary, Secondary, Tertiary')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
+          <ChartHeading title="Enrolment Pyramid — Primary, Secondary, Tertiary" isDarkMode={isDarkMode} className="mb-3" />
           <ResponsiveContainer width="100%" height={400}>
             <BarChart data={data.slice(0, 18)}>
               <CartesianGrid strokeDasharray="3 3" stroke={t.grid} />
@@ -390,13 +390,13 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
           </div>
         </div>
 
-        <div id={slugify('Does Spending Translate to Enrollment?')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
-          <ChartHeading title="Does Spending Translate to Enrollment?" isDarkMode={isDarkMode} className="mb-1" />
+        <div id={slugify('Does Spending Translate to Enrolment?')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
+          <ChartHeading title="Does Spending Translate to Enrolment?" isDarkMode={isDarkMode} className="mb-1" />
           <p className={`text-sm ${t.textSec} mb-3`}>
             Each dot is a country. X-axis = share of GDP spent on education by the government;
             Y-axis = tertiary gross enrollment ratio. A rising trend would suggest more
-            spending drives more enrollment, but rich nations often spend less and still
-            enroll more — hover any dot for the country name and exact figures.
+            spending drives more enrolment, but rich nations often spend less and still
+            enrol more — hover any dot for the country name and exact figures.
           </p>
           <ResponsiveContainer width="100%" height={460}>
             <ScatterChart margin={{ top: 20, right: 20, bottom: 40, left: 20 }}>
@@ -413,18 +413,18 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
               <YAxis
                 type="number"
                 dataKey="enroll"
-                name="Enrollment"
+                name="Enrolment"
                 tick={{ fill: t.tick }}
                 tickFormatter={(v: number) => `${v.toFixed(0)}%`}
                 domain={[0, 'dataMax + 10']}
-                label={{ value: 'Tertiary Enrollment (% gross)', angle: -90, position: 'insideLeft', fill: t.tick }}
+                label={{ value: 'Tertiary Enrolment (% gross)', angle: -90, position: 'insideLeft', fill: t.tick }}
               />
               <Tooltip
                 cursor={{ strokeDasharray: '3 3' }}
                 contentStyle={t.tooltip}
                 formatter={(v: any, n: string) => {
                   if (n === 'Spend')      return [`${(v as number).toFixed(2)}% of GDP`, 'Edu. spend'];
-                  if (n === 'Enrollment') return [`${(v as number).toFixed(1)}%`, 'Tertiary enrol.'];
+                  if (n === 'Enrolment') return [`${(v as number).toFixed(1)}%`, 'Tertiary enrol.'];
                   return [v, n];
                 }}
                 labelFormatter={(_: any, p: any) => p?.[0]?.payload?.name ?? ''}
@@ -496,8 +496,8 @@ const EducationDashboard: React.FC<EducationDashboardProps> = ({
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
-          <div id={slugify('Labor Force with Advanced Education (%)')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
-            <ChartHeading title="Labor Force with Advanced Education (%)" isDarkMode={isDarkMode} className="mb-1" />
+          <div id={slugify('Labour Force with Advanced Education (%)')} className={`rounded-xl border ${t.border} ${t.cardBg} p-4`}>
+            <ChartHeading title="Labour Force with Advanced Education (%)" isDarkMode={isDarkMode} className="mb-1" />
             <p className={`text-xs ${t.textSec} mb-3`}>World Bank <code>SL.TLF.ADVN.ZS</code>.</p>
             <ResponsiveContainer width="100%" height={Math.max(360, labor.length * 22)}>
               <BarChart data={labor} layout="vertical" margin={{ left: 60 }}>

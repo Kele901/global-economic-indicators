@@ -30,7 +30,7 @@ export default function MarketCycleIndicatorsGuide() {
         <h1 className="text-3xl sm:text-4xl font-bold mb-4">Market Cycle Indicators</h1>
         <GuideByline slug="market-cycle-indicators" isDarkMode={isDarkMode} />
         <p className={`text-sm mb-8 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-          How valuation ratios, sector behavior, global timing, and the yield curve help locate markets within the recurring rhythm from undervaluation through euphoria, stress, and recovery.
+          How valuation ratios, sector behaviour, global timing, and the yield curve help locate markets within the recurring rhythm from undervaluation through euphoria, stress, and recovery.
         </p>
         <div className="space-y-8">
           <div className={`rounded-lg p-4 sm:p-5 mb-8 ${isDarkMode ? 'bg-emerald-900/20 border border-emerald-700' : 'bg-emerald-50 border border-emerald-200'}`}>
@@ -83,10 +83,10 @@ export default function MarketCycleIndicatorsGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Sector Rotation Model</h2>
             <p className="mb-4 text-base leading-relaxed">
-              Sector rotation describes how leadership among industries tends to shift as the business cycle ages. Early-cycle recoveries often favor economically sensitive groups such as consumer discretionary and financials when credit spreads improve and rate cuts feed demand. Mid-cycle expansions frequently see industrials and technology participate as capital spending and productivity narratives strengthen.
+              Sector rotation describes how leadership among industries tends to shift as the business cycle ages. Early-cycle recoveries often favour economically sensitive groups such as consumer discretionary and financials when credit spreads improve and rate cuts feed demand. Mid-cycle expansions frequently see industrials and technology participate as capital spending and productivity narratives strengthen.
             </p>
             <p className="mb-4 text-base leading-relaxed">
-              Late-cycle dynamics—tighter labor markets, rising input costs, and policy restraint—can benefit energy, materials, and sometimes healthcare as investors seek pricing power or defensiveness with a growth tilt. In recessions or severe risk-off periods, utilities and consumer staples often outperform on stable cash flows and dividend demand.
+              Late-cycle dynamics—tighter labour markets, rising input costs, and policy restraint—can benefit energy, materials, and sometimes healthcare as investors seek pricing power or defensiveness with a growth tilt. In recessions or severe risk-off periods, utilities and consumer staples often outperform on stable cash flows and dividend demand.
             </p>
             <p className="mb-4 text-base leading-relaxed">
               Rotation is driven by evolving earnings revisions, discount rates, and risk appetite—not by a calendar. Portfolio managers use rotation frameworks to tilt factor and sector exposure, always weighing whether the cycle is &ldquo;early&rdquo; in data or already priced in by forward-looking markets.
@@ -110,7 +110,7 @@ export default function MarketCycleIndicatorsGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Global Market Clock</h2>
             <p className="mb-4 text-base leading-relaxed">
-              The global market clock places major economies at different points simultaneously. The United States might be late-cycle with tight labor markets while Europe lags on energy and manufacturing, Japan navigates demographics and yield-curve control legacies, and China manages credit and property imbalances on its own timetable.
+              The global market clock places major economies at different points simultaneously. The United States might be late-cycle with tight labour markets while Europe lags on energy and manufacturing, Japan navigates demographics and yield-curve control legacies, and China manages credit and property imbalances on its own timetable.
             </p>
             <p className="mb-4 text-base leading-relaxed">
               Those gaps explain why a U.S.-centered slowdown does not automatically become a simultaneous global downturn, and why multinational earnings can diverge from domestic GDP. Capital flows and exchange rates transmit shocks unevenly: when U.S. rates are high and the dollar strong, funding conditions tighten elsewhere, but local stimulus or valuation discounts can still support non-U.S. assets. For allocation, the clock highlights regional equity weights, hedged versus unhedged currency exposure, and where carry and valuation spreads look most compelling once cyclical context is layered in.

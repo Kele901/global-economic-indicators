@@ -674,7 +674,7 @@ const EconomicCyclesPage = () => {
                 </a>
               </div>
               <div className="flex flex-wrap gap-2 mt-3">
-                {['Reserve Currencies', 'Thucydides Trap', 'Conflict & Cycles', 'De-dollarization'].map(tag => (
+                {['Reserve Currencies', 'Thucydides Trap', 'Conflict & Cycles', 'De-dollarisation'].map(tag => (
                   <span key={tag} className={`text-xs px-2 py-1 rounded ${
                     isDarkMode ? 'bg-sky-900/20 text-sky-400' : 'bg-sky-50 text-sky-700'
                   }`}>{tag}</span>
@@ -718,7 +718,7 @@ const EconomicCyclesPage = () => {
                 </a>
               </div>
               <div className="flex flex-wrap gap-2 mt-3">
-                {['Gold Standard', 'Bretton Woods', 'Great Moderation', 'QE Era', 'Rate Normalization'].map(tag => (
+                {['Gold Standard', 'Bretton Woods', 'Great Moderation', 'QE Era', 'Rate Normalisation'].map(tag => (
                   <span key={tag} className={`text-xs px-2 py-1 rounded ${
                     isDarkMode ? 'bg-cyan-900/20 text-cyan-400' : 'bg-cyan-50 text-cyan-700'
                   }`}>{tag}</span>
@@ -773,7 +773,7 @@ const EconomicCyclesPage = () => {
                 Disclaimer
               </h4>
               <p className={`text-sm ${themeColors.textTertiary}`}>
-                This visualization is for educational purposes only. Historical patterns 
+                This visualisation is for educational purposes only. Historical patterns 
                 are informative but not predictive of future events. Economic conditions 
                 are complex and past crises had unique circumstances that may not apply 
                 to current situations.

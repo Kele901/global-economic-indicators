@@ -1,4 +1,4 @@
-// Curated static data for the Defense Ledger page.
+// Curated static data for the Defence Ledger page.
 //
 // Everything in this file comes from annually-updated public reports that have
 // no live API surface. Each block cites its source and the date it was pulled,
@@ -6,7 +6,7 @@
 //
 // SOURCES
 //   SIPRI Top 100 arms companies      — https://www.sipri.org/databases/armsindustry
-//   NATO annual defense expenditure   — https://www.nato.int/cps/en/natohq/news_226465.htm
+//   NATO annual defence expenditure   — https://www.nato.int/cps/en/natohq/news_226465.htm
 //   FAS Nuclear Notebook              — https://thebulletin.org/premium/nuclear-notebook/
 //   UCDP battle-related deaths        — https://ucdp.uu.se/downloads/
 //   UN peacekeeping approved budget   — https://peacekeeping.un.org/en/how-we-are-funded
@@ -302,7 +302,7 @@ export const DEFENSE_COUNTRY_META: CountryMeta[] = [
   { iso3: 'UKR', wbKey: 'Ukraine',     name: 'Ukraine',        color: '#eab308' },
 ];
 
-// Top-10 defense spenders — the superpower comparison chart focus list.
+// Top-10 defence spenders — the superpower comparison chart focus list.
 export const SUPERPOWER_ISO3: string[] = [
   'USA', 'CHN', 'RUS', 'IND', 'SAU', 'GBR', 'DEU', 'FRA', 'JPN', 'KOR',
 ];

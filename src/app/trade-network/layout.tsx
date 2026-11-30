@@ -8,6 +8,8 @@ export const metadata: Metadata = withOgImage('/trade-network', {
   keywords:
     'trade network, bilateral trade, export flows, import flows, trade centrality, trade dependency, global commerce, network graph',
   alternates: { canonical: '/trade-network' },
+  // Rendered entirely in the browser, so the HTML has no standing content yet.
+  robots: { index: false, follow: true },
   openGraph: {
     type: 'website',
     title: 'Global Trade Network — bilateral flows visualised',

@@ -222,7 +222,7 @@ export default function TradeNetworkPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-2">
           <div>
-            <h1 className="text-3xl font-bold mb-2">Trade Network Visualization</h1>
+            <h1 className="text-3xl font-bold mb-2">Trade Network Visualisation</h1>
             <p className={`${tc.textSec}`}>Explore bilateral trade relationships and dependencies</p>
           </div>
           <ThemeToggle isDarkMode={isDarkMode} />

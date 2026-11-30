@@ -874,7 +874,7 @@ export const ACADEMIC_SOURCES: AcademicSource[] = [
   {
     author: 'Branko Milanovic',
     year: 2016,
-    title: 'Global Inequality: A New Approach for the Age of Globalization',
+    title: 'Global Inequality: A New Approach for the Age of Globalisation',
     keyInsight: 'The "Elephant Curve" shows that globalisation (1988-2008) benefited the global middle class (especially China) and the very richest, but squeezed the lower-middle class of rich countries — the constituencies behind Brexit and Trump. Milanovic argues inequality follows "Kuznets waves" rather than a one-time curve.',
     category: 'supporting',
   },

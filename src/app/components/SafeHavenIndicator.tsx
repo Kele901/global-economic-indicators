@@ -115,7 +115,7 @@ const SafeHavenIndicator: React.FC<SafeHavenIndicatorProps> = ({ isDarkMode }) =
               Safe Haven Currency Classification
             </h3>
             <p className={`text-sm ${themeColors.textSecondary}`}>
-              Currency behavior during periods of market stress and risk aversion
+              Currency behaviour during periods of market stress and risk aversion
             </p>
           </div>
           <SocialShareMenu title="Safe Haven Currency Classification" isDarkMode={isDarkMode} className="shrink-0" />
@@ -250,7 +250,7 @@ const SafeHavenIndicator: React.FC<SafeHavenIndicatorProps> = ({ isDarkMode }) =
                   {currency.description}
                 </p>
 
-                {/* Expected Behavior */}
+                {/* Expected Behaviour */}
                 <div className={`text-xs ${themeColors.textTertiary}`}>
                   Expected now:{' '}
                   <span className={`font-medium ${getExpectedBehaviorColor(currency.category)}`}>

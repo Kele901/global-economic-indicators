@@ -1,5 +1,5 @@
 // Curated curriculum for the /learn starter guide (ages 13+).
-// Twenty-three lessons across five modules, plus a ten-question
+// Lessons grouped into modules (see MODULES), plus a ten-question
 // wrap-up quiz. Every paragraph is intentionally short (2-3
 // sentences), every technical term is either avoided or explained
 // inline, and every lesson opens with a real-world analogy so a
@@ -67,7 +67,7 @@ export const MODULES: Module[] = [
   { id: 'money',     label: 'Money & Prices',     emoji: '💵', blurb: 'What money is, why prices change, and what interest rates actually do.' },
   { id: 'economy',   label: 'The Economy',        emoji: '🏗️', blurb: 'How we measure a country: jobs, growth, debt and fairness.' },
   { id: 'countries', label: 'Countries Together', emoji: '🌐', blurb: 'Trade, people moving around, and the "soft power" of culture.' },
-  { id: 'themes',    label: 'Big Global Themes',  emoji: '🚀', blurb: 'Climate, energy, resources, health, defense and the AI boom.' },
+  { id: 'themes',    label: 'Big Global Themes',  emoji: '🚀', blurb: 'Climate, energy, resources, health, defence and the AI boom.' },
   { id: 'analyst',   label: 'Think Like an Analyst', emoji: '🔍', blurb: 'How to read a chart, spot a misleading stat, and know where numbers come from.' },
 ];
 
@@ -359,7 +359,7 @@ export const LESSONS: Lesson[] = [
     body: [
       'GDP stands for Gross Domestic Product. It is the total value of all the goods and services a country produces in a year.',
       'A bigger GDP does not always mean people are richer. If a country has a huge population, you divide GDP by the number of people to get GDP per person. That is a better measure of how the average person lives.',
-      'GDP grows when the economy is doing well and shrinks in a recession. Fast growth like 6-8% is common for developing countries; rich countries usually grow 1-3% a year.',
+      'GDP grows when the economy is doing well and shrinks in a recession. A few fast-catching-up economies, such as India in recent years, manage 6-8% in good years, but most developing countries grow more slowly; rich countries usually grow 1-3% a year.',
     ],
     bigIdeas: [
       'GDP measures a country\u2019s total output.',
@@ -367,7 +367,7 @@ export const LESSONS: Lesson[] = [
       'Growth means the economy is expanding.',
     ],
     jargonBox: [
-      { term: 'Recession', plain: 'When GDP shrinks for two three-month periods in a row.' },
+      { term: 'Recession', plain: 'A broad fall in economic activity. A common rule of thumb is GDP shrinking for two three-month periods in a row, but official judges such as the US NBER also look at jobs, incomes and spending.' },
       { term: 'Nominal vs real', plain: 'Nominal GDP counts today\u2019s prices; real GDP strips out inflation for a fair comparison.' },
     ],
     demoKey: 'gdp',
@@ -554,7 +554,7 @@ export const LESSONS: Lesson[] = [
     analogy: 'A country runs on a household budget, just with a lot more zeroes. Money comes in from taxes and goes out on the things everyone shares.',
     body: [
       'Most government income comes from three places: income tax on what people earn, sales taxes like VAT on what people buy, and taxes on company profits. Rich countries typically collect 30-45% of GDP in tax; many poorer countries collect under 15%.',
-      'It goes out on health, pensions, education, defense and interest on past borrowing. In most developed countries health and pensions alone eat over half the budget, and both grow as populations age.',
+      'It goes out on health, pensions, education, defence and interest on past borrowing. In most developed countries health and pensions alone eat over half the budget, and both grow as populations age.',
       'Here is the distinction people mix up constantly. The deficit is the gap in a single year — spending minus income. The debt is every past deficit piled up. You can cut the deficit and still watch the debt grow, as long as the gap is above zero.',
     ],
     bigIdeas: [
@@ -1020,17 +1020,17 @@ export const LESSONS: Lesson[] = [
     id: 'defense',
     module: 'themes',
     order: 21,
-    title: 'Who Spends on Defense?',
+    title: 'Who Spends on Defence?',
     emoji: '🛡️',
     minutes: 3,
     analogy: 'Some countries spend a big chunk of their budget on the army — a bit like a family spending most of its money on the biggest lock in the neighbourhood.',
     body: [
-      'Defense spending is the money a government spends on its military — soldiers, ships, planes, missiles.',
+      'Defence spending is the money a government spends on its military — soldiers, ships, planes, missiles.',
       'The US spends by far the most in absolute terms (around $900bn a year). But smaller countries surrounded by threats, like Israel or Ukraine, spend a much larger share of their economy.',
-      'NATO members promise to spend at least 2% of GDP on defense. That target used to be missed by many; since the Ukraine war most now meet it.',
+      'NATO members promise to spend at least 2% of GDP on defence. That target used to be missed by many; since the Ukraine war most now meet it.',
     ],
     bigIdeas: [
-      'Defense spending funds militaries.',
+      'Defence spending funds militaries.',
       'Absolute size and % of GDP tell different stories.',
       'NATO\u2019s 2% target is a widely watched benchmark.',
     ],
@@ -1039,21 +1039,21 @@ export const LESSONS: Lesson[] = [
       { term: 'Arms race', plain: 'When countries race to build more weapons than their rivals.' },
     ],
     linksTo: [
-      { label: 'Open the Defense Ledger', href: '/defense-ledger' },
+      { label: 'Open the Defence Ledger', href: '/defense-ledger' },
     ],
     quiz: [
       {
-        q: 'What is the NATO defense spending target?',
+        q: 'What is the NATO defence spending target?',
         options: [
           '1% of GDP',
           '2% of GDP',
           '10% of GDP',
         ],
         answerIdx: 1,
-        explanation: 'NATO members aim to spend at least 2% of their GDP on defense.',
+        explanation: 'NATO members aim to spend at least 2% of their GDP on defence.',
       },
       {
-        q: 'Which country spends the most on defense in absolute dollars?',
+        q: 'Which country spends the most on defence in absolute dollars?',
         options: [
           'United States',
           'China',
@@ -1075,7 +1075,7 @@ export const LESSONS: Lesson[] = [
     body: [
       'Some countries got lucky with natural resources: oil in Saudi Arabia, lithium in Chile, copper in Zambia, cobalt in the Democratic Republic of Congo.',
       'These raw materials matter because modern tech needs them. Every electric car battery, every laptop, every wind turbine uses metals from a small handful of countries.',
-      'When one country controls most of a critical resource, it holds serious power. That is why "resource security" is now a topic that shows up in the news alongside AI and defense.',
+      'When one country controls most of a critical resource, it holds serious power. That is why "resource security" is now a topic that shows up in the news alongside AI and defence.',
     ],
     bigIdeas: [
       'Raw materials come from a few key countries.',

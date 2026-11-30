@@ -10,7 +10,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "politics:verify": "tsx scripts/politics-verify.ts"
+    "politics:verify": "tsx scripts/politics-verify.ts",
+    "snapshot": "tsx scripts/build-snapshot.ts",
+    "snapshot:fx": "tsx scripts/build-fx-snapshot.ts",
+    "digest": "tsx scripts/anomaly-digest.ts"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

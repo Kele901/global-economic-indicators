@@ -164,7 +164,7 @@ export const technologyIndicators: { [key: string]: TechIndicatorInfo } = {
     id: 'broadbandSubscriptions',
     name: 'Fixed Broadband Subscriptions',
     shortName: 'Broadband',
-    description: 'Fixed broadband subscriptions per 100 people. Includes DSL, cable, fiber, and other fixed connections.',
+    description: 'Fixed broadband subscriptions per 100 people. Includes DSL, cable, fibre, and other fixed connections.',
     unit: 'Per 100 people',
     source: 'World Bank (ITU)',
     interpretation: 'Higher numbers indicate better fixed internet infrastructure and digital connectivity.',
@@ -272,7 +272,7 @@ export const technologyIndicators: { [key: string]: TechIndicatorInfo } = {
     description: 'Percentage of population using digital payment methods.',
     unit: '% of population',
     source: 'World Bank (Findex)',
-    interpretation: 'Higher percentages indicate financial digitization and fintech adoption.',
+    interpretation: 'Higher percentages indicate financial digitisation and fintech adoption.',
     color: '#84CC16', // lime-500
     colorDark: '#A3E635' // lime-400
   },
@@ -369,7 +369,7 @@ export const techCountryGroups = {
   }
 };
 
-// Chart color palette for multi-country visualization
+// Chart color palette for multi-country visualisation
 export const techChartColors: { [country: string]: string } = {
   USA: '#3B82F6',      // blue
   China: '#EF4444',    // red
@@ -493,7 +493,7 @@ export function formatBillions(value: number): string {
   return '$' + value.toFixed(1) + 'B';
 }
 
-// Heatmap color schemes for multi-metric visualization
+// Heatmap color schemes for multi-metric visualisation
 export const heatmapColorSchemes = {
   performance: {
     name: 'Performance',
@@ -544,7 +544,7 @@ export const sankeyNodeColors = {
   }
 };
 
-// Normalization helpers for cross-metric comparison
+// Normalisation helpers for cross-metric comparison
 export interface NormalizationConfig {
   min: number;
   max: number;
@@ -579,7 +579,7 @@ export function normalizeValue(value: number, metricKey: string): number {
   return higherIsBetter ? normalized : 100 - normalized;
 }
 
-// Calculate composite score from multiple normalized metrics
+// Calculate composite score from multiple normalised metrics
 export function calculateCompositeScore(
   values: { [key: string]: number },
   weights: { [key: string]: number }
@@ -598,7 +598,7 @@ export function calculateCompositeScore(
   return totalWeight > 0 ? weightedSum / totalWeight : 0;
 }
 
-// Get color for normalized value (0-100)
+// Get color for normalised value (0-100)
 export function getHeatmapColor(value: number, isDarkMode: boolean): string {
   const scheme = heatmapColorSchemes.performance.colors;
   

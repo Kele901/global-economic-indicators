@@ -68,7 +68,7 @@ export const COMPARE_METRICS: CompareMetric[] = [
     series: 'governmentDebt',
     unit: '% of GDP',
     higherIsBetter: false,
-    note: 'Central government debt as a share of GDP. Level alone does not determine sustainability: who holds the debt, in what currency, and at what rate matter at least as much.',
+    note: 'General government gross debt as a share of GDP (IMF World Economic Outlook). Level alone does not determine sustainability: who holds the debt, in what currency, and at what rate matter at least as much.',
     sourceId: 'wb-government-debt',
   },
   {
@@ -119,6 +119,23 @@ export const COMPARE_METRICS: CompareMetric[] = [
     sourceId: 'wb-energy-mix',
   },
 ];
+
+// Every snapshot series the /compare page reads: the four-country dashboard
+// plus the COMPARE_METRICS scan views. The server passes only these.
+export const COMPARE_PAGE_SERIES = [
+  'interestRates', 'employmentRates', 'unemploymentRates', 'governmentDebt', 'inflationRates',
+  'gdpGrowth', 'cpiData', 'populationGrowth', 'fdi', 'tradeBalance', 'governmentSpending',
+  'laborProductivity', 'giniCoefficient', 'rdSpending', 'energyConsumption', 'gdpPerCapitaPPP',
+  'currentAccount', 'grossCapitalFormation', 'reservesMonthsImports', 'exchangeRate', 'povertyRate',
+  'tertiaryEnrollment', 'taxRevenue', 'domesticCredit', 'exports', 'imports', 'lifeExpectancy',
+  'urbanPopulation', 'hightechExports', 'co2Emissions', 'netMigration', 'laborForceParticipation',
+  'budgetBalance', 'healthcareExpenditure', 'educationExpenditure', 'internetUsers',
+  'youthUnemployment', 'manufacturingValueAdded', 'householdConsumption', 'renewableEnergy',
+  'femaleLaborForce', 'militaryExpenditure', 'marketCapitalization', 'scientificPublications',
+  'ictExports', 'mobileSubscriptions', 'patentApplications', 'socialSpending', 'publicDebtService',
+  'servicesValueAdded', 'agriculturalValueAdded', 'tradeOpenness', 'tariffRate', 'tourismReceipts',
+  'privateInvestment', 'newBusinessDensity',
+] as const;
 
 export function getCompareMetric(id: string): CompareMetric | undefined {
   return COMPARE_METRICS.find(m => m.id === id);

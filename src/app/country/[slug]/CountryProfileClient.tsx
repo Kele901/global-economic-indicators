@@ -231,7 +231,7 @@ export default function CountryProfileClient({ glance }: { glance?: React.ReactN
       <div className={`min-h-screen flex items-center justify-center ${tc.bg} ${tc.text}`}>
         <div className="text-center">
           <h1 className="text-3xl font-bold mb-4">Country Not Found</h1>
-          <p className={tc.textSec}>The country &quot;{slug}&quot; was not recognized.</p>
+          <p className={tc.textSec}>The country &quot;{slug}&quot; was not recognised.</p>
           <a href="/" className="mt-4 inline-block text-blue-500 hover:underline">Back to Dashboard</a>
         </div>
       </div>

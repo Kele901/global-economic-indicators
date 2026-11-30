@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
+import { debugLog } from '../../lib/log';
 
 /**
  * WIPO API Route
@@ -298,16 +299,16 @@ export async function GET(request: NextRequest) {
       );
     }
     
-    console.log(`[WIPO API Route] Fetching ${indicator} for ${country}...`);
+    debugLog(`[WIPO API Route] Fetching ${indicator} for ${country}...`);
     
     if (indicator === 'patent_applications') {
       const data = WIPO_PATENT_DATA[country];
       
       if (data) {
-        console.log(`[WIPO API Route] Found ${data.length} years of patent data for ${country}`);
+        debugLog(`[WIPO API Route] Found ${data.length} years of patent data for ${country}`);
         return NextResponse.json({ data });
       } else {
-        console.log(`[WIPO API Route] No patent data for ${country}`);
+        debugLog(`[WIPO API Route] No patent data for ${country}`);
         return NextResponse.json({ data: [] });
       }
     }

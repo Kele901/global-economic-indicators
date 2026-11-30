@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
+import { debugLog } from '../../lib/log';
 
 // v2.0 returned total_count but put rows under `records`; v2.1 puts them
 // under `results` with the field names this mapper already expected.
@@ -34,7 +35,7 @@ export async function GET(request: NextRequest) {
 
     const url = `${UNESCO_DATAHUB_URL}?limit=${limit}&offset=0${whereClause}&order_by=date_inscribed desc`;
 
-    console.log(`[UNESCO Heritage API] Fetching: ${url}`);
+    debugLog(`[UNESCO Heritage API] Fetching: ${url}`);
 
     const response = await axios.get(url, {
       timeout: 15000,
@@ -67,7 +68,7 @@ export async function GET(request: NextRequest) {
     }))
       .filter((site: { name: string }) => Boolean(site.name));
 
-    console.log(`[UNESCO Heritage API] Found ${sites.length} sites (total: ${totalCount})`);
+    debugLog(`[UNESCO Heritage API] Found ${sites.length} sites (total: ${totalCount})`);
 
     return NextResponse.json({
       sites,

@@ -95,7 +95,7 @@ export default function EconomicCyclesGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Reinhart-Rogoff: &ldquo;This Time Is Different&rdquo;</h2>
             <p className="mb-4 text-base leading-relaxed">
-              Carmen Reinhart and Kenneth Rogoff analyzed eight centuries of financial crises
+              Carmen Reinhart and Kenneth Rogoff analysed eight centuries of financial crises
               across 66 countries in their landmark study. Their central finding is that financial
               crises are remarkably similar across time and geography. Whether it is a banking
               crisis in 14th century Florence or a sovereign debt default in 21st century Greece,
@@ -134,7 +134,7 @@ export default function EconomicCyclesGuide() {
             <p className="mb-4 text-base leading-relaxed">
               Our <a href="/economic-cycles" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Cycles</a> page
               provides interactive timelines of historical crises, debt cycle phase indicators,
-              a crisis world map, and comparison tools that let you analyze how different types
+              a crisis world map, and comparison tools that let you analyse how different types
               of crises have played out across countries and eras. Use the filters to focus on
               specific crisis types, decades, or regions.
             </p>

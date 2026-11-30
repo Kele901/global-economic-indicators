@@ -403,7 +403,7 @@ export default function InternationalMacroFrameworks({ darkMode }: International
               Exchange Rate Theory Frameworks
             </h3>
             <p className={`${textSecondary} mb-6`}>
-              Key academic models explaining exchange rate behavior and policy constraints.
+              Key academic models explaining exchange rate behaviour and policy constraints.
             </p>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

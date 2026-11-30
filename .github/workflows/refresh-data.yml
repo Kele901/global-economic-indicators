@@ -1,0 +1,52 @@
+name: Refresh data snapshot
+
+on:
+  schedule:
+    # Daily at 05:30 UTC. Sources publish monthly or annually, so once a day is plenty.
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build snapshot
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: npm run snapshot
+
+      - name: Build FX snapshot
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: npm run snapshot:fx
+
+      - name: Commit if the data changed
+        run: |
+          if git diff --quiet -- public/data/snapshots; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "data-refresh-bot"
+          git config user.email "data-refresh-bot@users.noreply.github.com"
+          git add public/data/snapshots
+          git commit -m "Refresh data snapshot ($(date -u +%Y-%m-%d))"
+          git push

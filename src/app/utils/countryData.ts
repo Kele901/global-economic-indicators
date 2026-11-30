@@ -126,27 +126,35 @@ export function topNShare(
 // Year-over-year % change of the world total. Returns null when either the
 // latest or prior year lacks any positive rows (avoids divide-by-zero and
 // spurious 100% jumps from a single-row series).
+// Year-on-year change in the tracked-world total. Uses the latest year that at
+// least 80% of the best-covered year's countries have reported, and sums only
+// countries present in both years, so a thinly reported latest year can't
+// masquerade as a collapse.
 export function worldYoY(series: CountryData[] | undefined): number | null {
   if (!Array.isArray(series) || series.length < 2) return null;
-  const yearList = series.map(r => Number(r.year));
-  const maxYear = Math.max(...yearList);
+  const positives = (row: CountryData) =>
+    new Map(
+      Object.keys(row)
+        .filter(k => k !== 'year')
+        .map(k => [k, Number(row[k])] as const)
+        .filter(([, v]) => !Number.isNaN(v) && v > 0),
+    );
+  const rows = [...series]
+    .sort((a, b) => Number(b.year) - Number(a.year))
+    .map(r => ({ year: Number(r.year), values: positives(r) }))
+    .filter(r => r.values.size > 0);
+  if (rows.length < 2) return null;
+  const bestCoverage = Math.max(...rows.map(r => r.values.size));
+  const latestIdx = rows.findIndex(r => r.values.size >= bestCoverage * 0.8);
+  const latest = rows[latestIdx];
+  const prior = rows[latestIdx + 1];
+  if (!latest || !prior || prior.year !== latest.year - 1) return null;
   let totalLatest = 0;
   let totalPrior = 0;
-  let latestYear = 0;
-  for (let y = maxYear; y >= maxYear - 5; y--) {
-    const row = series.find(r => Number(r.year) === y);
-    if (!row) continue;
-    const rowTotal = Object.keys(row)
-      .filter(k => k !== 'year')
-      .reduce((s, k) => {
-        const v = Number(row[k]);
-        return !Number.isNaN(v) && v > 0 ? s + v : s;
-      }, 0);
-    if (rowTotal > 0) {
-      if (!totalLatest) { totalLatest = rowTotal; latestYear = y; }
-      else if (y < latestYear) { totalPrior = rowTotal; break; }
-    }
-  }
-  if (!totalLatest || !totalPrior) return null;
+  latest.values.forEach((v, country) => {
+    const p = prior.values.get(country);
+    if (p != null) { totalLatest += v; totalPrior += p; }
+  });
+  if (!totalPrior) return null;
   return ((totalLatest - totalPrior) / totalPrior) * 100;
 }

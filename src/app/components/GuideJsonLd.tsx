@@ -1,6 +1,7 @@
 import JsonLd from './JsonLd';
 import { getGuide } from '../data/guides';
-import { SITE_NAME, absoluteUrl, PUBLISHER_JSONLD } from '../lib/site';
+import { absoluteUrl, PUBLISHER_JSONLD } from '../lib/site';
+import { AUTHOR_JSONLD } from '../lib/author';
 
 export default function GuideJsonLd({ slug }: { slug: string }) {
   const guide = getGuide(slug);
@@ -18,7 +19,7 @@ export default function GuideJsonLd({ slug }: { slug: string }) {
         mainEntityOfPage: url,
         datePublished: guide.published,
         dateModified: guide.updated,
-        author: { '@type': 'Organization', name: `${SITE_NAME} editorial team`, url: absoluteUrl('/about') },
+        author: AUTHOR_JSONLD,
         publisher: PUBLISHER_JSONLD,
         articleSection: guide.topic,
         timeRequired: `PT${guide.minutes}M`,

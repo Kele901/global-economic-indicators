@@ -12,7 +12,7 @@ export const CURATED_LAST_UPDATED = '2025-10-01';
 
 // Roster of debt-relevant economies (G7 + BRICS + fragile / distressed
 // sovereigns + zero-tolerance debt hawks). Colour palette avoids
-// collisions with the trade / climate / defense palettes so the Ledger
+// collisions with the trade / climate / defence palettes so the Ledger
 // pages don't look identical.
 export interface DebtCountryMeta {
   iso3: string;

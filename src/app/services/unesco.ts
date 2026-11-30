@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache } from "./clientCache";
+import { debugLog } from '../lib/log';
 
 // UNESCO Institute for Statistics API
 // Documentation: http://data.uis.unesco.org/
@@ -72,13 +73,13 @@ export async function fetchUNESCOTechnologyData(): Promise<UNESCOTechData> {
     const cached = clientCache.get<UNESCOTechData>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached UNESCO technology data');
+      debugLog('Using cached UNESCO technology data');
       return cached;
     }
 
-    console.log('🔬📚 ========================================');
-    console.log('🔬📚 UNESCO: Fetching technology data...');
-    console.log('🔬📚 ========================================');
+    debugLog('========================================');
+    debugLog('UNESCO: Fetching technology data...');
+    debugLog('========================================');
 
     const results: UNESCOTechData = {
       rdSpending: {},
@@ -116,7 +117,7 @@ export async function fetchUNESCOTechnologyData(): Promise<UNESCOTechData> {
           
           if (rdData.length > 0) {
             results.rdSpending[country] = rdData.sort((a, b) => a.year - b.year);
-            console.log(`✅ UNESCO R&D: ${country} - ${rdData.length} years`);
+            debugLog(`UNESCO R&D: ${country} - ${rdData.length} years`);
           }
         }
         
@@ -140,7 +141,7 @@ export async function fetchUNESCOTechnologyData(): Promise<UNESCOTechData> {
           
           if (researchersData.length > 0) {
             results.researchers[country] = researchersData.sort((a, b) => a.year - b.year);
-            console.log(`✅ UNESCO Researchers: ${country} - ${researchersData.length} years`);
+            debugLog(`UNESCO Researchers: ${country} - ${researchersData.length} years`);
           }
         }
         
@@ -157,15 +158,15 @@ export async function fetchUNESCOTechnologyData(): Promise<UNESCOTechData> {
     // Cache for 24 hours
     clientCache.set(cacheKey, results, 1000 * 60 * 60 * 24);
     
-    console.log('🔬📚 ========================================');
-    console.log('🔬📚 UNESCO Technology Data Summary:');
-    console.log(`   - R&D Spending: ${Object.keys(results.rdSpending).length} countries`);
-    console.log(`   - Researchers: ${Object.keys(results.researchers).length} countries`);
-    console.log('🔬📚 ========================================');
+    debugLog('========================================');
+    debugLog('UNESCO Technology Data Summary:');
+    debugLog(`   - R&D Spending: ${Object.keys(results.rdSpending).length} countries`);
+    debugLog(`   - Researchers: ${Object.keys(results.researchers).length} countries`);
+    debugLog('========================================');
     
     return results;
   } catch (error: any) {
-    console.error('❌ UNESCO: Error fetching technology data:', error.message);
+    console.error('UNESCO: Error fetching technology data:', error.message);
     return {
       rdSpending: {},
       researchers: {},
@@ -177,5 +178,5 @@ export async function fetchUNESCOTechnologyData(): Promise<UNESCOTechData> {
 // Clear UNESCO cache
 export function clearUNESCOCache(): void {
   clientCache.delete('unesco_tech_data');
-  console.log('✅ Cleared UNESCO cached data');
+  debugLog('Cleared UNESCO cached data');
 }

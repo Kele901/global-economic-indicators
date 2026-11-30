@@ -1,7 +1,7 @@
 'use client';
 
 // AI/Technology Ledger — 9-chapter scrollytelling page mirroring the
-// Trade / Migration / Debt / Climate / Defense Ledger structure. Pulls
+// Trade / Migration / Debt / Climate / Defence Ledger structure. Pulls
 // live WB technology-adjacent indicators (patent applications, R&D
 // share, tertiary researchers) and joins them with the curated
 // Stanford AI Index / Epoch / SEMI / IEA / policy-tracker snapshots

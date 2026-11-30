@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { clientCache } from './clientCache';
+import { debugLog, debugWarn } from '../lib/log';
 
 export interface CurrencyCorrelation {
   currency1: string;
@@ -66,11 +67,11 @@ export async function calculateCurrencyCorrelations(
   const cached = clientCache.get<CurrencyCorrelation[]>(cacheKey);
   
   if (cached) {
-    console.log(`✅ Using cached currency correlations (${period})`);
+    debugLog(`Using cached currency correlations (${period})`);
     return cached;
   }
   
-  console.log(`📊 Calculating currency correlations for ${period}...`);
+  debugLog(`Calculating currency correlations for ${period}...`);
   
   const endDate = new Date();
   const startDate = new Date();
@@ -96,7 +97,7 @@ export async function calculateCurrencyCorrelations(
   const rates = await fetchHistoricalRates('USD', startStr, endStr);
   
   if (Object.keys(rates).length === 0) {
-    console.warn('No historical rates available');
+    debugWarn('No historical rates available');
     return [];
   }
   
@@ -146,7 +147,7 @@ export async function calculateCurrencyCorrelations(
   
   clientCache.set(cacheKey, correlations, 1000 * 60 * 60 * 24);
   
-  console.log(`✅ Calculated ${correlations.length} currency correlations`);
+  debugLog(`Calculated ${correlations.length} currency correlations`);
   
   return correlations;
 }
@@ -155,5 +156,5 @@ export function clearCorrelationsCache(): void {
   ['1M', '3M', '6M', '1Y'].forEach(period => {
     clientCache.delete(`currency_correlations_${period}`);
   });
-  console.log('✅ Cleared currency correlations cache');
+  debugLog('Cleared currency correlations cache');
 }

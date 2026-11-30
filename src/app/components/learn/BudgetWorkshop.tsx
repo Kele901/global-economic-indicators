@@ -37,7 +37,7 @@ const LEVERS: Lever[] = [
   { id: 'pensions', label: 'Pensions & old-age benefits', base: 11.0, kind: 'spend', pain: 5, multiplier: 0.6, note: 'The largest single line, and the one with the most reliable voters attached.' },
   { id: 'health',   label: 'Health',                      base:  8.0, kind: 'spend', pain: 5, multiplier: 0.7, note: 'Grows faster than GDP almost everywhere as populations age.' },
   { id: 'education',label: 'Education',                   base:  5.0, kind: 'spend', pain: 4, multiplier: 0.9, note: 'Cheap to cut today, expensive in twenty years.' },
-  { id: 'defense',  label: 'Defense',                      base:  2.2, kind: 'spend', pain: 3, multiplier: 0.5, note: 'Small relative to the deficit, however loudly it is argued about.' },
+  { id: 'defense',  label: 'Defence',                      base:  2.2, kind: 'spend', pain: 3, multiplier: 0.5, note: 'Small relative to the deficit, however loudly it is argued about.' },
   { id: 'invest',   label: 'Infrastructure investment',    base:  3.0, kind: 'spend', pain: 2, multiplier: 1.2, note: 'The easiest thing to delay and the most damaging to delay.' },
   { id: 'admin',    label: 'Everything else (admin, aid)', base:  4.8, kind: 'spend', pain: 2, multiplier: 0.6, note: 'Where "efficiency savings" are always promised and rarely found.' },
   { id: 'income',   label: 'Income tax',                   base: 15.0, kind: 'tax',   pain: 4, multiplier: 0.7, note: 'Broad and progressive; raising it is visible in every payslip.' },

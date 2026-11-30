@@ -24,7 +24,7 @@ const LONG_WAVES = [
   },
   {
     name: '5th Wave (2000\u2013present): Digital & AI',
-    desc: "The internet, mobile computing, platforms, cloud infrastructure, and now generative AI characterize the current long-wave narrative. Debates focus on whether digital technologies lift trend productivity the way electricity or oil did, and how finance cycles around those bets.",
+    desc: "The internet, mobile computing, platforms, cloud infrastructure, and now generative AI characterise the current long-wave narrative. Debates focus on whether digital technologies lift trend productivity the way electricity or oil did, and how finance cycles around those bets.",
   },
 ] as const;
 
@@ -99,7 +99,7 @@ export default function KondratievLongWavesGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">The Four Seasons</h2>
             <p className="mb-4 text-base leading-relaxed">
-              Long-wave storytelling often divides each cycle into four phases: <strong>spring</strong> (recovery as a new technological system proves itself), <strong>summer</strong> (broad prosperity and rising inflationary pressure as adoption spreads), <strong>autumn</strong> (financialization and speculative excess as returns in the &ldquo;real&rdquo; economy moderate), and <strong>winter</strong> (debt deflation, restructuring, and creative destruction as outdated capital is written off).
+              Long-wave storytelling often divides each cycle into four phases: <strong>spring</strong> (recovery as a new technological system proves itself), <strong>summer</strong> (broad prosperity and rising inflationary pressure as adoption spreads), <strong>autumn</strong> (financialisation and speculative excess as returns in the &ldquo;real&rdquo; economy moderate), and <strong>winter</strong> (debt deflation, restructuring, and creative destruction as outdated capital is written off).
             </p>
             <p className="mb-4 text-base leading-relaxed">
               The link to Joseph Schumpeter is conceptual rather than mathematical. Schumpeter emphasized how innovation periodically destroys old industries and business models while creating new ones. A Kondratiev &ldquo;winter&rdquo; is one narrative wrapper for concentrated episodes of that process&mdash;bankruptcies, unemployment, and institutional redesign that clear the ground for the next upswing.
@@ -122,7 +122,7 @@ export default function KondratievLongWavesGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Why Long Waves Matter Today</h2>
             <p className="mb-4 text-base leading-relaxed">
-              If the fifth wave began around the turn of the millennium, we may be living through its mature or transitional phase: digital platforms are entrenched, compute and data infrastructure are global, and artificial intelligence is pitched as a new general-purpose technology comparable to electricity. Parallels with past waves include euphoric capital inflows into frontier sectors, concentration of wealth in winners, and policy debates over monopoly, labor displacement, and industrial strategy.
+              If the fifth wave began around the turn of the millennium, we may be living through its mature or transitional phase: digital platforms are entrenched, compute and data infrastructure are global, and artificial intelligence is pitched as a new general-purpose technology comparable to electricity. Parallels with past waves include euphoric capital inflows into frontier sectors, concentration of wealth in winners, and policy debates over monopoly, labour displacement, and industrial strategy.
             </p>
             <p className="mb-4 text-base leading-relaxed">
               Long-wave thinking does not predict dates. It offers a vocabulary for connecting technological possibility, financial cycles, and institutional adaptation&mdash;useful for scenario planning even when exact phase labels remain uncertain.
@@ -138,14 +138,14 @@ export default function KondratievLongWavesGuide() {
               Real-time identification is especially difficult. Business cycles and geopolitical shocks dominate high-frequency outcomes; long-wave labels assigned today may look wrong with twenty years of hindsight. Multipolar trade, climate transition, and demographic aging also mean the next cycle may not rhyme with the British-centric or American-centric templates of the past.
             </p>
             <p className="mb-4 text-base leading-relaxed">
-              Finally, long-wave narratives can seduce investors into false precision: naming a &ldquo;winter&rdquo; does not replace stress tests, balance-sheet analysis, or macro scenarios. The honest use of the framework is as an organizing metaphor and historical comparator, not as a calendar for timing markets.
+              Finally, long-wave narratives can seduce investors into false precision: naming a &ldquo;winter&rdquo; does not replace stress tests, balance-sheet analysis, or macro scenarios. The honest use of the framework is as an organising metaphor and historical comparator, not as a calendar for timing markets.
             </p>
           </section>
 
           <section className={`mt-8 p-6 rounded-lg ${isDarkMode ? 'bg-blue-900/20 border border-blue-700' : 'bg-blue-50 border border-blue-200'}`}>
             <h2 className="text-xl font-semibold mb-3">Explore More</h2>
             <ul className="space-y-2">
-              <li><a href="/economic-cycles" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Cycles</a> &mdash; Interactive dashboards, timelines, and cycle-related visualizations</li>
+              <li><a href="/economic-cycles" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Cycles</a> &mdash; Interactive dashboards, timelines, and cycle-related visualisations</li>
               <li><a href="/guides/economic-cycles-explained" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Cycles Explained</a> &mdash; Business cycles, debt cycles, and crisis patterns</li>
               <li><a href="/guides/digital-economy-and-ai" className="text-blue-600 dark:text-blue-400 hover:underline">Digital Economy and AI</a> &mdash; How technology reshapes growth and work</li>
               <li><a href="/guides/technology-innovation-metrics" className="text-blue-600 dark:text-blue-400 hover:underline">Technology and Innovation Metrics</a> &mdash; R&amp;D, patents, and diffusion indicators</li>

@@ -15,7 +15,7 @@ import { slugify } from '../lib/share';
 // World map TopoJSON URL (free, reliable source)
 const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
-// Historical economic centers data
+// Historical economic centres data
 export interface HistoricalPoint {
   year: number;
   label: string;

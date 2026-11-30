@@ -4,6 +4,8 @@
 // pitch, "Start learning" scroll button, and a "welcome back" recap
 // when returning after some lessons are done.
 
+import { MODULES } from '../../learn/lessons';
+
 interface Props {
   isDarkMode: boolean;
   completed: number;
@@ -30,7 +32,7 @@ export default function LearnHero({ isDarkMode, completed, total, studentName }:
         A Beginner&apos;s Guide to the Global Economy
       </h1>
       <p className={`text-base sm:text-lg max-w-2xl mb-6 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-        Twenty-three short lessons across five modules. Real-world analogies, quick
+        {total} short lessons across {MODULES.length} modules. Real-world analogies, quick
         interactive demos, and a mini quiz at the end of each lesson. Finish
         them all and you unlock a printable certificate.
       </p>

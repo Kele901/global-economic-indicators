@@ -424,7 +424,7 @@ export default function SimulatorPage() {
 
         {results.length > 0 && (
           <>
-            {/* Impact Visualization */}
+            {/* Impact Visualisation */}
             <div id={slugify('Estimated Impacts')} className={`rounded-xl border p-6 mb-8 ${tc.card}`}>
               <div className="flex items-start justify-between gap-2 flex-wrap mb-4">
                 <h2 className="text-xl font-semibold">Estimated Impacts</h2>

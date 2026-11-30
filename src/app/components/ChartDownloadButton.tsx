@@ -3,6 +3,7 @@
 import React, { useState, useRef, useContext, useMemo } from 'react';
 import { downloadChart, ChartDownloadOptions, ChartData } from '../utils/chartDownload';
 import { hintsFromRows } from '../lib/chartSnapshot';
+import { debugLog } from '../lib/log';
 import SocialShareMenu, { ShareScopeContext } from './SocialShareMenu';
 interface ChartDownloadButtonProps {
   chartElement: HTMLElement | null;
@@ -49,27 +50,27 @@ const ChartDownloadButton: React.FC<ChartDownloadButtonProps> = ({
     // First try: use the chartRef if available
     if (!targetElement && chartRef?.current) {
       targetElement = chartRef.current;
-      console.log('Using chartRef.current:', targetElement);
+      debugLog('Using chartRef.current:', targetElement);
     }
     
     // Second try: use the chartElement prop
     if (!targetElement) {
       targetElement = chartElement;
-      console.log('Using chartElement prop:', targetElement);
+      debugLog('Using chartElement prop:', targetElement);
     }
     
     // Third try: find by chart title using data attributes
     if (!targetElement) {
       const chartTitle = chartData.title;
       const chartContainers = document.querySelectorAll('[data-chart-container]');
-      console.log('Found chart containers:', chartContainers.length);
+      debugLog('Found chart containers:', chartContainers.length);
       
       for (const container of chartContainers) {
         const titleAttr = container.getAttribute('data-chart-title');
-        console.log('Container title:', titleAttr, 'Looking for:', chartTitle);
+        debugLog('Container title:', titleAttr, 'Looking for:', chartTitle);
         if (titleAttr === chartTitle) {
           targetElement = container as HTMLElement;
-          console.log('Found chart by title:', targetElement);
+          debugLog('Found chart by title:', targetElement);
           break;
         }
       }
@@ -80,7 +81,7 @@ const ChartDownloadButton: React.FC<ChartDownloadButtonProps> = ({
       const chartContainers = document.querySelectorAll('[data-chart-container]');
       if (chartContainers.length > 0) {
         targetElement = chartContainers[0] as HTMLElement;
-        console.log('Using first available chart container:', targetElement);
+        debugLog('Using first available chart container:', targetElement);
       }
     }
     
@@ -118,9 +119,9 @@ const ChartDownloadButton: React.FC<ChartDownloadButtonProps> = ({
         backgroundColor: '#ffffff'
       };
 
-      console.log('Starting download with element:', targetElement);
-      console.log('Chart data:', chartData);
-      console.log('Download options:', options);
+      debugLog('Starting download with element:', targetElement);
+      debugLog('Chart data:', chartData);
+      debugLog('Download options:', options);
       
       await downloadChart(targetElement, chartData, options);
       setIsOpen(false);
@@ -146,9 +147,9 @@ const ChartDownloadButton: React.FC<ChartDownloadButtonProps> = ({
   // Debug logging to help troubleshoot ref issues
   React.useEffect(() => {
     if (chartElement) {
-      console.log('ChartDownloadButton: Chart element found:', chartElement);
+      debugLog('ChartDownloadButton: Chart element found:', chartElement);
     } else {
-      console.log('ChartDownloadButton: Chart element not found for:', chartData.title);
+      debugLog('ChartDownloadButton: Chart element not found for:', chartData.title);
     }
   }, [chartElement, chartData.title]);
 

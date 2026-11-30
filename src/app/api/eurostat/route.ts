@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
+import { debugLog } from '../../lib/log';
 
 /**
  * Eurostat API Route
@@ -24,7 +25,7 @@ export async function GET(request: NextRequest) {
       );
     }
     
-    console.log(`[Eurostat API Route] Fetching ${dataset}...`);
+    debugLog(`[Eurostat API Route] Fetching ${dataset}...`);
     
     // Build query parameters
     const params: { [key: string]: string } = {
@@ -38,8 +39,8 @@ export async function GET(request: NextRequest) {
     
     const url = `${EUROSTAT_BASE_URL}/${dataset}`;
     
-    console.log(`[Eurostat API Route] URL: ${url}`);
-    console.log(`[Eurostat API Route] Params:`, params);
+    debugLog(`[Eurostat API Route] URL: ${url}`);
+    debugLog(`[Eurostat API Route] Params:`, params);
     
     const response = await axios.get(url, {
       params,
@@ -50,7 +51,7 @@ export async function GET(request: NextRequest) {
       }
     });
     
-    console.log(`[Eurostat API Route] Successfully fetched ${dataset}`);
+    debugLog(`[Eurostat API Route] Successfully fetched ${dataset}`);
     
     return NextResponse.json(response.data);
   } catch (error: any) {
@@ -62,7 +63,7 @@ export async function GET(request: NextRequest) {
     
     // If Eurostat API fails, return fallback data for R&D expenditure
     if (error.response?.status === 404 || error.response?.status === 400) {
-      console.log('[Eurostat API Route] Returning fallback data...');
+      debugLog('[Eurostat API Route] Returning fallback data...');
       return NextResponse.json(getFallbackData());
     }
     

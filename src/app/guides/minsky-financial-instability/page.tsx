@@ -39,7 +39,7 @@ export default function MinskyFinancialInstabilityGuide() {
               Hyman Minsky (1919&ndash;1996) was a post-Keynesian economist whose work on financial fragility received little mainstream attention while he was alive. His framework stressed that capitalist economies with modern banking are inherently prone to boom-and-bust dynamics driven by debt and expectations, not only by &ldquo;real&rdquo; shocks to productivity or preferences.
             </p>
             <p className="mb-4 text-base leading-relaxed">
-              After the global financial crisis of 2007&ndash;2009, his ideas moved to the center of public debate. PIMCO&apos;s Paul McCulley popularized the phrase &ldquo;Minsky Moment&rdquo; to describe the instant when lenders and investors lose confidence, funding dries up, and a previously stable credit boom unwinds in a rush. Minsky&apos;s core insight is counterintuitive: periods of stability do not prove the system is safe; they encourage risk-taking that can make the system fragile.
+              After the global financial crisis of 2007&ndash;2009, his ideas moved to the centre of public debate. PIMCO&apos;s Paul McCulley popularised the phrase &ldquo;Minsky Moment&rdquo; to describe the instant when lenders and investors lose confidence, funding dries up, and a previously stable credit boom unwinds in a rush. Minsky&apos;s core insight is counterintuitive: periods of stability do not prove the system is safe; they encourage risk-taking that can make the system fragile.
             </p>
           </section>
 
@@ -107,7 +107,7 @@ export default function MinskyFinancialInstabilityGuide() {
               <div className={`p-4 rounded-lg ${isDarkMode ? 'bg-gray-800' : 'bg-gray-100'}`}>
                 <h3 className="font-semibold mb-1">2022 Crypto Stress</h3>
                 <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                  Episodes around FTX, Terra/Luna, and interconnected leverage in decentralized finance illustrated Ponzi-like reliance on token appreciation and continuous inflows rather than sustainable cash flows from real economic activity.
+                  Episodes around FTX, Terra/Luna, and interconnected leverage in decentralised finance illustrated Ponzi-like reliance on token appreciation and continuous inflows rather than sustainable cash flows from real economic activity.
                 </p>
               </div>
             </div>

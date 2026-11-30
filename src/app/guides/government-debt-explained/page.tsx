@@ -103,7 +103,7 @@ export default function GovernmentDebtGuide() {
             <p className="mb-4 text-base leading-relaxed">
               Sovereign default occurs when a government fails to meet its debt obligations.
               This can mean missing interest payments, refusing to repay principal, or restructuring
-              debt on terms unfavorable to creditors. Defaults are far more common than many
+              debt on terms unfavourable to creditors. Defaults are far more common than many
               realize: Reinhart and Rogoff documented that most countries have defaulted at least
               once in their history. Argentina has defaulted nine times, Greece effectively
               defaulted in 2012 through a forced debt restructuring, and Russia defaulted on
@@ -127,7 +127,7 @@ export default function GovernmentDebtGuide() {
             <ul className="space-y-2">
               <li><a href="/economic-cycles" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Cycles Dashboard</a> &mdash; Historical debt crises and cycles</li>
               <li><a href="/guides/economic-cycles-explained" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Cycles Explained</a> &mdash; Debt super-cycles and crisis patterns</li>
-              <li><a href="/guides/how-central-banks-work" className="text-blue-600 dark:text-blue-400 hover:underline">How Central Banks Work</a> &mdash; Monetary policy and debt monetization</li>
+              <li><a href="/guides/how-central-banks-work" className="text-blue-600 dark:text-blue-400 hover:underline">How Central Banks Work</a> &mdash; Monetary policy and debt monetisation</li>
             </ul>
           </section>
         </div>

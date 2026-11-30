@@ -236,7 +236,7 @@ export const empireCycles: EmpireCycle[] = [
       { year: 1602, event: 'Dutch East India Company founded - First public company' },
       { year: 1609, event: 'Bank of Amsterdam established - First central bank' },
       { year: 1637, event: 'Tulip Mania - First speculative bubble' },
-      { year: 1648, event: 'Independence recognized' },
+      { year: 1648, event: 'Independence recognised' },
       { year: 1672, event: 'Rampjaar - French invasion crisis' },
       { year: 1795, event: 'French occupation ends Dutch Republic' },
     ],
@@ -292,7 +292,7 @@ export const empireCycles: EmpireCycle[] = [
     reserveCurrency: 'US Dollar',
     description: 'Current global superpower. Dollar became world reserve currency at Bretton Woods (1944). Technological and financial leadership, but showing signs of late-cycle dynamics.',
     keyEvents: [
-      { year: 1870, event: 'Post-Civil War industrialization surge' },
+      { year: 1870, event: 'Post-Civil War industrialisation surge' },
       { year: 1913, event: 'Federal Reserve established' },
       { year: 1944, event: 'Bretton Woods - Dollar becomes reserve currency' },
       { year: 1945, event: 'WWII victory - Uncontested superpower' },
@@ -357,7 +357,7 @@ export const crisisEvents: CrisisEvent[] = [
     type: 'banking',
     severity: 4,
     name: 'Panic of 1825',
-    description: 'Widely regarded as the first modern international financial crisis, the Panic of 1825 erupted after a speculative frenzy in Latin American bonds and mining ventures following the independence movements across South America. The Bank of England had fueled the boom by loosening credit in the post-Napoleonic War era, and when commodity prices collapsed and Latin American investments proved worthless, a cascade of bank failures swept through London and the provinces. Over 70 banks collapsed, credit markets froze, and the crisis spread to continental Europe, marking the first time a financial shock in one country transmitted rapidly across borders through interconnected banking systems.',
+    description: 'Widely regarded as the first modern international financial crisis, the Panic of 1825 erupted after a speculative frenzy in Latin American bonds and mining ventures following the independence movements across South America. The Bank of England had fuelled the boom by loosening credit in the post-Napoleonic War era, and when commodity prices collapsed and Latin American investments proved worthless, a cascade of bank failures swept through London and the provinces. Over 70 banks collapsed, credit markets froze, and the crisis spread to continental Europe, marking the first time a financial shock in one country transmitted rapidly across borders through interconnected banking systems.',
     gdpDecline: 5,
     recoveryYears: 3,
     bankFailures: 70,
@@ -391,7 +391,7 @@ export const crisisEvents: CrisisEvent[] = [
     type: 'sovereign_debt',
     severity: 5,
     name: 'Great Irish Famine',
-    description: 'The Great Irish Famine (An Gorta Mór) was one of the most devastating economic and humanitarian catastrophes of the 19th century. When the potato blight Phytophthora infestans destroyed successive harvests from 1845 to 1852, roughly one million people died of starvation and disease while another million emigrated, reducing Ireland\'s population by 25%. British laissez-faire economic policies under the Corn Laws, absentee landlordism, and the continued export of grain from Ireland during the famine compounded the disaster. The crisis permanently altered Ireland\'s demographic trajectory — its population would not recover to pre-famine levels even by the 21st century — and fueled generations of political resentment toward British rule.',
+    description: 'The Great Irish Famine (An Gorta Mór) was one of the most devastating economic and humanitarian catastrophes of the 19th century. When the potato blight Phytophthora infestans destroyed successive harvests from 1845 to 1852, roughly one million people died of starvation and disease while another million emigrated, reducing Ireland\'s population by 25%. British laissez-faire economic policies under the Corn Laws, absentee landlordism, and the continued export of grain from Ireland during the famine compounded the disaster. The crisis permanently altered Ireland\'s demographic trajectory — its population would not recover to pre-famine levels even by the 21st century — and fuelled generations of political resentment toward British rule.',
     gdpDecline: 40,
     recoveryYears: 20,
     causes: ['Potato blight', 'British economic policies', 'Land ownership structure'],
@@ -428,7 +428,7 @@ export const crisisEvents: CrisisEvent[] = [
     recoveryYears: 6,
     bankFailures: 89,
     causes: ['Railroad overbuilding', 'Post-Civil War speculation', 'Demonetization of silver'],
-    consequences: ['18,000 businesses failed', 'Unemployment above 14%', 'Railroad bankruptcies', 'Labor unrest']
+    consequences: ['18,000 businesses failed', 'Unemployment above 14%', 'Railroad bankruptcies', 'Labour unrest']
   },
   {
     id: 'argentina-1890-debt',
@@ -439,7 +439,7 @@ export const crisisEvents: CrisisEvent[] = [
     type: 'sovereign_debt',
     severity: 5,
     name: 'Baring Crisis',
-    description: 'The Baring Crisis of 1890 was a landmark event in the history of sovereign debt defaults and international finance. Argentina had borrowed heavily from British banks — principally Baring Brothers, then one of the oldest and most prestigious merchant banks in London — to fund railroads, public works, and land speculation during a period of exuberant growth. When Argentina\'s bubble burst amid political instability and a failed coup, the government could not service its debts, and Baring Brothers faced insolvency. Only a rescue organized by the Bank of England, with contributions from major London banks and the Rothschild family, prevented a systemic collapse of the British financial system. The crisis foreshadowed the pattern of emerging-market debt crises that would recur throughout the 20th century.',
+    description: 'The Baring Crisis of 1890 was a landmark event in the history of sovereign debt defaults and international finance. Argentina had borrowed heavily from British banks — principally Baring Brothers, then one of the oldest and most prestigious merchant banks in London — to fund railroads, public works, and land speculation during a period of exuberant growth. When Argentina\'s bubble burst amid political instability and a failed coup, the government could not service its debts, and Baring Brothers faced insolvency. Only a rescue organised by the Bank of England, with contributions from major London banks and the Rothschild family, prevented a systemic collapse of the British financial system. The crisis foreshadowed the pattern of emerging-market debt crises that would recur throughout the 20th century.',
     gdpDecline: 17,
     recoveryYears: 5,
     debtToGdp: 80,
@@ -472,7 +472,7 @@ export const crisisEvents: CrisisEvent[] = [
     type: 'banking',
     severity: 4,
     name: 'Panic of 1907',
-    description: 'The Panic of 1907 was the last great financial crisis of the pre-Federal Reserve era, and it was the direct catalyst for the creation of America\'s central bank. The crisis began when a failed attempt by F. Augustus Heinze and Charles Morse to corner the copper market exposed the fragility of trust companies — lightly regulated financial institutions that had grown to rival banks. When the Knickerbocker Trust Company collapsed, panic spread across New York\'s financial system. With no central bank to act as lender of last resort, the 70-year-old financier J.P. Morgan personally organized a private bailout, locking bankers in his library until they agreed to commit funds. The stock market fell nearly 50% from its 1906 peak. The episode convinced Congress that the nation needed a permanent central banking system, leading to the Federal Reserve Act of 1913.',
+    description: 'The Panic of 1907 was the last great financial crisis of the pre-Federal Reserve era, and it was the direct catalyst for the creation of America\'s central bank. The crisis began when a failed attempt by F. Augustus Heinze and Charles Morse to corner the copper market exposed the fragility of trust companies — lightly regulated financial institutions that had grown to rival banks. When the Knickerbocker Trust Company collapsed, panic spread across New York\'s financial system. With no central bank to act as lender of last resort, the 70-year-old financier J.P. Morgan personally organised a private bailout, locking bankers in his library until they agreed to commit funds. The stock market fell nearly 50% from its 1906 peak. The episode convinced Congress that the nation needed a permanent central banking system, leading to the Federal Reserve Act of 1913.',
     gdpDecline: 11,
     recoveryYears: 2,
     bankFailures: 25,
@@ -643,7 +643,7 @@ export const crisisEvents: CrisisEvent[] = [
     description: 'Black Wednesday, September 16, 1992, saw the British government humiliatingly forced to withdraw the pound from the European Exchange Rate Mechanism (ERM) after failing to defend its currency peg against massive speculative selling. George Soros\'s Quantum Fund famously shorted $10 billion worth of sterling, earning an estimated $1 billion profit in a single day. The Bank of England raised interest rates twice in one day — from 10% to 12%, then to 15% — and spent billions in foreign reserves, but the selling was overwhelming. The Treasury lost an estimated 3.3 billion pounds. Paradoxically, Britain\'s forced exit proved economically beneficial: freed from the overvalued peg, the pound depreciated, exports recovered, and the UK entered a sustained period of growth. The episode led to the adoption of inflation targeting as the UK\'s monetary framework and deepened British skepticism toward European monetary integration.',
     currencyDecline: 15,
     causes: ['Overvalued pound in ERM', 'German unification rates', 'Soros speculation'],
-    consequences: ['ERM exit', '£3.3bn losses', 'Inflation targeting adopted', 'Euro skepticism'],
+    consequences: ['ERM exit', '£3.3bn losses', 'Inflation targeting adopted', 'Euroscepticism'],
     crisisGeneration: '2nd'
   },
   {
@@ -656,11 +656,11 @@ export const crisisEvents: CrisisEvent[] = [
     type: 'currency',
     severity: 4,
     name: 'Tequila Crisis',
-    description: 'The Tequila Crisis erupted in December 1994 when the newly inaugurated Mexican government was forced to abandon the peso\'s crawling peg to the dollar, triggering a 50% currency collapse. Throughout 1994, political shocks — the Zapatista uprising in Chiapas, the assassination of presidential candidate Luis Donaldo Colosio, and kidnappings of prominent businessmen — had steadily eroded investor confidence. Mexico\'s central bank depleted its foreign reserves defending the peg while the current account deficit ballooned to 7% of GDP. The crisis required an unprecedented $50 billion international rescue package, with the U.S. contributing $20 billion from its Exchange Stabilization Fund (bypassing Congressional approval). The crisis spread to Argentina and Brazil — the so-called "Tequila Effect" — and became a template for the emerging-market crises that would follow in Asia and Russia.',
+    description: 'The Tequila Crisis erupted in December 1994 when the newly inaugurated Mexican government was forced to abandon the peso\'s crawling peg to the dollar, triggering a 50% currency collapse. Throughout 1994, political shocks — the Zapatista uprising in Chiapas, the assassination of presidential candidate Luis Donaldo Colosio, and kidnappings of prominent businessmen — had steadily eroded investor confidence. Mexico\'s central bank depleted its foreign reserves defending the peg while the current account deficit ballooned to 7% of GDP. The crisis required an unprecedented $50 billion international rescue package, with the U.S. contributing $20 billion from its Exchange Stabilisation Fund (bypassing Congressional approval). The crisis spread to Argentina and Brazil — the so-called "Tequila Effect" — and became a template for the emerging-market crises that would follow in Asia and Russia.',
     gdpDecline: 6,
     recoveryYears: 2,
     currencyDecline: 50,
-    causes: ['Current account deficit', 'Political instability', 'Peso peg defense', 'Rising US rates'],
+    causes: ['Current account deficit', 'Political instability', 'Peso peg defence', 'Rising US rates'],
     consequences: ['$50bn bailout', 'Banking crisis', 'Contagion to Latin America', 'Free-floating peso'],
     crisisGeneration: '1st'
   },
@@ -674,7 +674,7 @@ export const crisisEvents: CrisisEvent[] = [
     type: 'currency',
     severity: 5,
     name: 'Asian Financial Crisis',
-    description: 'The Asian Financial Crisis began on July 2, 1997, when Thailand floated the baht after exhausting its foreign reserves defending a dollar peg, triggering the most severe emerging-market crisis since the 1930s. The contagion spread with terrifying speed to Indonesia, South Korea, Malaysia, and the Philippines as foreign investors fled the region. Currencies lost 40-80% of their value, stock markets crashed, and economies that had been celebrated as "Asian Tigers" contracted sharply — Indonesia\'s GDP fell 13%. The crisis exposed fundamental vulnerabilities: crony capitalism, weak banking regulation, massive short-term foreign-currency borrowing, and implicit government guarantees that encouraged moral hazard. The IMF\'s controversial bailout programs, which imposed fiscal austerity and structural reforms, were criticized for worsening the downturn. The crisis reshaped Asian economic policy for a generation, as countries built massive foreign-reserve buffers and moved to floating exchange rates to avoid a repeat.',
+    description: 'The Asian Financial Crisis began on July 2, 1997, when Thailand floated the baht after exhausting its foreign reserves defending a dollar peg, triggering the most severe emerging-market crisis since the 1930s. The contagion spread with terrifying speed to Indonesia, South Korea, Malaysia, and the Philippines as foreign investors fled the region. Currencies lost 40-80% of their value, stock markets crashed, and economies that had been celebrated as "Asian Tigers" contracted sharply — Indonesia\'s GDP fell 13%. The crisis exposed fundamental vulnerabilities: crony capitalism, weak banking regulation, massive short-term foreign-currency borrowing, and implicit government guarantees that encouraged moral hazard. The IMF\'s controversial bailout programs, which imposed fiscal austerity and structural reforms, were criticised for worsening the downturn. The crisis reshaped Asian economic policy for a generation, as countries built massive foreign-reserve buffers and moved to floating exchange rates to avoid a repeat.',
     gdpDecline: 13,
     recoveryYears: 3,
     currencyDecline: 50,
@@ -731,7 +731,7 @@ export const crisisEvents: CrisisEvent[] = [
     type: 'stock_market',
     severity: 3,
     name: 'Dot-com Bubble Burst',
-    description: 'The dot-com bubble collapse between March 2000 and October 2002 wiped out $5 trillion in market value as the speculative mania surrounding internet companies gave way to reality. During the bubble, companies with no revenue, no profits, and sometimes no viable business model achieved multi-billion-dollar valuations simply by appending ".com" to their names. The NASDAQ Composite, which had surged from 1,000 in 1995 to over 5,000 by March 2000, ultimately fell 78% to its trough. Iconic failures like Pets.com, Webvan, and WorldCom became symbols of the excess. Yet the bubble also funded the infrastructure — fiber-optic networks, data centers, and software platforms — that would underpin the genuine internet revolution that followed. The Fed\'s aggressive rate cuts in response (from 6.5% to 1%) would later be criticized for sowing the seeds of the housing bubble that led to the 2008 crisis.',
+    description: 'The dot-com bubble collapse between March 2000 and October 2002 wiped out $5 trillion in market value as the speculative mania surrounding internet companies gave way to reality. During the bubble, companies with no revenue, no profits, and sometimes no viable business model achieved multi-billion-dollar valuations simply by appending ".com" to their names. The NASDAQ Composite, which had surged from 1,000 in 1995 to over 5,000 by March 2000, ultimately fell 78% to its trough. Iconic failures like Pets.com, Webvan, and WorldCom became symbols of the excess. Yet the bubble also funded the infrastructure — fiber-optic networks, data centres, and software platforms — that would underpin the genuine internet revolution that followed. The Fed\'s aggressive rate cuts in response (from 6.5% to 1%) would later be criticized for sowing the seeds of the housing bubble that led to the 2008 crisis.',
     gdpDecline: 0.3,
     recoveryYears: 3,
     causes: ['Tech speculation', 'IPO mania', 'Overvaluation', 'Fed tightening'],
@@ -835,7 +835,7 @@ export const crisisEvents: CrisisEvent[] = [
     peakInflation: 1000000,
     currencyDecline: 99.99,
     causes: ['Oil price collapse', 'Money printing', 'Price controls', 'Sanctions'],
-    consequences: ['Mass emigration', 'Humanitarian crisis', 'Dollarization', 'Regime crisis']
+    consequences: ['Mass emigration', 'Humanitarian crisis', 'Dollarisation', 'Regime crisis']
   },
   {
     id: 'turkey-2018-currency',
@@ -1036,7 +1036,7 @@ export const debtCyclePhases: DebtCyclePhase[] = [
   },
   {
     id: 'rate-normalization',
-    name: 'Rate Normalization',
+    name: 'Rate Normalisation',
     startYear: 2022,
     endYear: 2026,
     cycleType: 'long_term',
@@ -1075,7 +1075,7 @@ export const debtCyclePhases: DebtCyclePhase[] = [
     endYear: 2006,
     cycleType: 'short_term',
     phase: 'bubble',
-    description: 'Housing bubble fueled by low rates and subprime lending.',
+    description: 'Housing bubble fuelled by low rates and subprime lending.',
     characteristics: ['Housing prices surge', 'Subprime expansion', 'CDO boom', 'Low volatility'],
     interestRateTrend: 'rising',
     debtTrend: 'rising',
@@ -1128,7 +1128,7 @@ export const debtCyclePhases: DebtCyclePhase[] = [
     cycleType: 'short_term',
     phase: 'bubble',
     description: 'Post-pandemic boom with highest inflation in 40 years.',
-    characteristics: ['Inflation surge', 'Tight labor market', 'Asset inflation', 'Rate hikes begin'],
+    characteristics: ['Inflation surge', 'Tight labour market', 'Asset inflation', 'Rate hikes begin'],
     interestRateTrend: 'rising',
     debtTrend: 'stable',
     assetPrices: 'stable'
@@ -1188,7 +1188,7 @@ export const cycleIndicators: CycleIndicator[] = [
     warningThreshold: 4.5,
     dangerThreshold: 6,
     unit: '%',
-    interpretation: 'Percentage of labor force unemployed'
+    interpretation: 'Percentage of labour force unemployed'
   },
   {
     name: 'Inflation Rate',
@@ -1259,7 +1259,7 @@ export const crisisGenerationModels: CrisisGenerationModel[] = [
       'Foreign reserve levels',
       'Money supply growth rate',
       'Current account balance',
-      'Government debt monetization'
+      'Government debt monetisation'
     ],
     historicalExamples: [
       'Mexico 1982 (Latin American Debt Crisis)',
@@ -1292,15 +1292,15 @@ export const crisisGenerationModels: CrisisGenerationModel[] = [
     historicalExamples: [
       'UK 1992 (ERM Crisis / Black Wednesday)',
       'France 1992-1993 (ERM attacks)',
-      'Sweden 1992 (Krona defense)',
+      'Sweden 1992 (Krona defence)',
       'Denmark 1993 (ERM pressure)'
     ],
     warningSignals: [
       'High unemployment creating political pressure',
-      'Rising interest rate defense costs',
+      'Rising interest rate defence costs',
       'Speculative positioning in futures markets',
       'Political statements questioning commitment',
-      'Contagion from neighboring countries'
+      'Contagion from neighbouring countries'
     ]
   },
   {
@@ -1309,7 +1309,7 @@ export const crisisGenerationModels: CrisisGenerationModel[] = [
     theorists: ['Paul Krugman', 'Roberto Chang', 'Andres Velasco'],
     year: 1999,
     mechanism: 'Currency and maturity mismatches on balance sheets create vulnerability to capital flow reversals and twin banking-currency crises.',
-    description: 'Third-generation models emphasize how currency depreciation devastates balance sheets when banks, corporations, or governments have borrowed in foreign currency. The resulting credit crunch creates feedback loops between currency collapse and banking crises - the "twin crisis" phenomenon.',
+    description: 'Third-generation models emphasise how currency depreciation devastates balance sheets when banks, corporations, or governments have borrowed in foreign currency. The resulting credit crunch creates feedback loops between currency collapse and banking crises - the "twin crisis" phenomenon.',
     keyIndicators: [
       'Foreign currency debt / Total debt ratio',
       'Short-term external debt / Reserves',
@@ -1461,7 +1461,7 @@ export const capitalFlowEvents: CapitalFlowEvent[] = [
     year: 1990,
     endYear: 1996,
     magnitude: 7.8,
-    triggers: ['High growth rates', 'Financial liberalization', 'Pegged currencies', 'Japanese investment'],
+    triggers: ['High growth rates', 'Financial liberalisation', 'Pegged currencies', 'Japanese investment'],
     consequences: ['Credit boom', 'Property bubble', 'Currency appreciation', 'Building crisis vulnerabilities'],
     description: 'East Asian Miracle attracted massive inflows, creating the conditions for 1997 crisis.'
   },
@@ -1637,7 +1637,7 @@ export const debtVulnerabilityConcepts: DebtVulnerability[] = [
       'External debt composition',
       'Local bond market depth',
       'Currency hedging costs',
-      'Dollarization level'
+      'Dollarisation level'
     ],
     currentRelevance: 'Some progress in local currency bond markets, but EM corporate dollar debt has surged. Total EM FX debt estimated at $4 trillion+.',
     riskLevel: 'high'
@@ -1652,7 +1652,7 @@ export const debtVulnerabilityConcepts: DebtVulnerability[] = [
     affectedCountries: ['United States', 'Germany', 'Japan', 'Switzerland', 'United Kingdom'],
     indicators: [
       'Reserve currency status',
-      'Currency behavior in crises',
+      'Currency behaviour in crises',
       'Government bond yields during stress',
       'Foreign official holdings',
       'Financial market depth'

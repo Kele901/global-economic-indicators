@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache } from "./clientCache";
+import { debugLog } from '../lib/log';
 
 /**
  * Eurostat Service
@@ -151,11 +152,11 @@ export async function fetchEurostatRDSpending(): Promise<{ [country: string]: Eu
     const cached = clientCache.get<{ [country: string]: EurostatDataPoint[] }>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached Eurostat R&D spending data');
+      debugLog('Using cached Eurostat R&D spending data');
       return cached;
     }
 
-    console.log('🔬🇪🇺 Fetching Eurostat R&D expenditure...');
+    debugLog('Fetching Eurostat R&D expenditure...');
     
     const countries = Object.values(EUROSTAT_COUNTRY_CODES).join('+');
     const url = `/api/eurostat?dataset=${EUROSTAT_DATASETS.RD_EXPENDITURE}&geo=${countries}&sectperf=TOTAL&unit=PC_GDP`;
@@ -166,12 +167,12 @@ export async function fetchEurostatRDSpending(): Promise<{ [country: string]: Eu
     
     if (Object.keys(results).length > 0) {
       clientCache.set(cacheKey, results, 1000 * 60 * 60 * 24);
-      console.log(`✅ Eurostat R&D: ${Object.keys(results).length} countries`);
+      debugLog(`Eurostat R&D: ${Object.keys(results).length} countries`);
     }
     
     return results;
   } catch (error: any) {
-    console.error('❌ Eurostat R&D error:', error.message);
+    console.error('Eurostat R&D error:', error.message);
     return {};
   }
 }
@@ -185,11 +186,11 @@ export async function fetchEurostatPatents(): Promise<{ [country: string]: Euros
     const cached = clientCache.get<{ [country: string]: EurostatDataPoint[] }>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached Eurostat patent data');
+      debugLog('Using cached Eurostat patent data');
       return cached;
     }
 
-    console.log('🔬🇪🇺 Fetching Eurostat patent data...');
+    debugLog('Fetching Eurostat patent data...');
     
     const countries = Object.values(EUROSTAT_COUNTRY_CODES).join('+');
     const url = `/api/eurostat?dataset=${EUROSTAT_DATASETS.PATENTS_EPO}&geo=${countries}`;
@@ -200,12 +201,12 @@ export async function fetchEurostatPatents(): Promise<{ [country: string]: Euros
     
     if (Object.keys(results).length > 0) {
       clientCache.set(cacheKey, results, 1000 * 60 * 60 * 24);
-      console.log(`✅ Eurostat Patents: ${Object.keys(results).length} countries`);
+      debugLog(`Eurostat Patents: ${Object.keys(results).length} countries`);
     }
     
     return results;
   } catch (error: any) {
-    console.error('❌ Eurostat Patents error:', error.message);
+    console.error('Eurostat Patents error:', error.message);
     return {};
   }
 }
@@ -219,11 +220,11 @@ export async function fetchEurostatHightechExports(): Promise<{ [country: string
     const cached = clientCache.get<{ [country: string]: EurostatDataPoint[] }>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached Eurostat high-tech exports data');
+      debugLog('Using cached Eurostat high-tech exports data');
       return cached;
     }
 
-    console.log('🔬🇪🇺 Fetching Eurostat high-tech exports...');
+    debugLog('Fetching Eurostat high-tech exports...');
     
     const countries = Object.values(EUROSTAT_COUNTRY_CODES).join('+');
     const url = `/api/eurostat?dataset=${EUROSTAT_DATASETS.HIGHTECH_EXPORTS}&geo=${countries}`;
@@ -234,12 +235,12 @@ export async function fetchEurostatHightechExports(): Promise<{ [country: string
     
     if (Object.keys(results).length > 0) {
       clientCache.set(cacheKey, results, 1000 * 60 * 60 * 24);
-      console.log(`✅ Eurostat High-tech Exports: ${Object.keys(results).length} countries`);
+      debugLog(`Eurostat High-tech Exports: ${Object.keys(results).length} countries`);
     }
     
     return results;
   } catch (error: any) {
-    console.error('❌ Eurostat High-tech Exports error:', error.message);
+    console.error('Eurostat High-tech Exports error:', error.message);
     return {};
   }
 }
@@ -253,13 +254,13 @@ export async function fetchEurostatTechnologyData(): Promise<EurostatTechData> {
     const cached = clientCache.get<EurostatTechData>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached Eurostat technology data');
+      debugLog('Using cached Eurostat technology data');
       return cached;
     }
 
-    console.log('🔬🇪🇺 ========================================');
-    console.log('🔬🇪🇺 Eurostat: Fetching technology data...');
-    console.log('🔬🇪🇺 ========================================');
+    debugLog('========================================');
+    debugLog('Eurostat: Fetching technology data...');
+    debugLog('========================================');
 
     const [rdSpending, patents, hightechExports] = await Promise.all([
       fetchEurostatRDSpending(),
@@ -277,16 +278,16 @@ export async function fetchEurostatTechnologyData(): Promise<EurostatTechData> {
 
     clientCache.set(cacheKey, results, 1000 * 60 * 60 * 24);
 
-    console.log('🔬🇪🇺 ========================================');
-    console.log('🔬🇪🇺 Eurostat Technology Data Summary:');
-    console.log(`   - R&D Spending: ${Object.keys(rdSpending).length} countries`);
-    console.log(`   - Patents: ${Object.keys(patents).length} countries`);
-    console.log(`   - High-tech Exports: ${Object.keys(hightechExports).length} countries`);
-    console.log('🔬🇪🇺 ========================================');
+    debugLog('========================================');
+    debugLog('Eurostat Technology Data Summary:');
+    debugLog(`   - R&D Spending: ${Object.keys(rdSpending).length} countries`);
+    debugLog(`   - Patents: ${Object.keys(patents).length} countries`);
+    debugLog(`   - High-tech Exports: ${Object.keys(hightechExports).length} countries`);
+    debugLog('========================================');
 
     return results;
   } catch (error: any) {
-    console.error('❌ Eurostat: Error fetching technology data:', error.message);
+    console.error('Eurostat: Error fetching technology data:', error.message);
     return {
       rdSpending: {},
       researchers: {},
@@ -303,5 +304,5 @@ export function clearEurostatCache(): void {
   clientCache.delete('eurostat_rd_spending');
   clientCache.delete('eurostat_patents');
   clientCache.delete('eurostat_hightech_exports');
-  console.log('✅ Cleared Eurostat cached data');
+  debugLog('Cleared Eurostat cached data');
 }

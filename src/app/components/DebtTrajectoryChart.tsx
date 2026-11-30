@@ -1,7 +1,8 @@
 'use client';
 
-// Multi-decade government-debt trajectories from the live World Bank series
-// (GC.DOD.TOTL.GD.ZS). The WEO chart above it only covers 2019-2029, which
+// Multi-decade general-government-debt trajectories from the snapshot series
+// (IMF WEO GGXWDG_NGDP, projections excluded). The WEO projection chart above
+// it only covers 2019-2029, which
 // makes every line look like a straight ramp; three decades shows which
 // sovereigns actually ratcheted up after 2008 and 2020 and which did not.
 //
@@ -70,9 +71,7 @@ export default function DebtTrajectoryChart({ isDarkMode, governmentDebt }: Prop
         height="h-auto"
       >
         <p className={`text-sm ${theme.subtitleCls}`}>
-          Live World Bank central-government-debt data has not arrived yet. Central government debt
-          has patchy coverage — several large sovereigns report only general government debt, which
-          the IMF WEO chart above uses instead.
+          No government debt history is available for the selected countries in the current data snapshot.
         </p>
       </ChartCard>
     );
@@ -92,7 +91,7 @@ export default function DebtTrajectoryChart({ isDarkMode, governmentDebt }: Prop
     <ChartCard
       isDarkMode={isDarkMode}
       title="Debt Trajectories Since 1990"
-      subtitle="Central government debt as a share of GDP. Drag the handles under the chart to zoom into a period; click a country to add or remove its line."
+      subtitle="General government gross debt as a share of GDP (IMF World Economic Outlook). Drag the handles under the chart to zoom into a period; click a country to add or remove its line."
       height="h-[300px] sm:h-[420px]"
       actions={
         <div className="flex flex-wrap gap-1.5 max-w-lg justify-start sm:justify-end">
@@ -120,7 +119,7 @@ export default function DebtTrajectoryChart({ isDarkMode, governmentDebt }: Prop
       }
       caption={
         <ChartA11yCaption
-          title={`Central government debt as a share of GDP, latest available year (through ${latestYear})`}
+          title={`General government gross debt as a share of GDP, latest available year (through ${latestYear})`}
           unit="%"
           rows={a11yRows}
         />

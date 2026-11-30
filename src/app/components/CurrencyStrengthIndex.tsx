@@ -12,12 +12,11 @@ import {
   Cell,
   ReferenceLine
 } from 'recharts';
-import {
-  HISTORICAL_RATES,
-  type CurrencyCode
-} from '../data/currencyHierarchyData';
+import { type CurrencyCode } from '../data/currencyHierarchyData';
 import SocialShareMenu from './SocialShareMenu';
 import { slugify } from '../lib/share';
+import { useFxDaily } from '../lib/fxDaily';
+import { formatRefreshDate } from '../lib/snapshotMeta';
 
 interface CurrencyStrengthIndexProps {
   isDarkMode: boolean;
@@ -41,6 +40,7 @@ const CURRENCY_FLAGS: Record<string, string> = {
 const CurrencyStrengthIndex: React.FC<CurrencyStrengthIndexProps> = ({ isDarkMode }) => {
   const [selectedPeriod, setSelectedPeriod] = useState<TimePeriod>('1M');
   const [sortBy, setSortBy] = useState<'strength' | 'name'>('strength');
+  const { data: fx, error: fxError } = useFxDaily();
 
   const themeColors = {
     cardBg: isDarkMode ? 'bg-gray-800/50' : 'bg-white',
@@ -70,17 +70,20 @@ const CurrencyStrengthIndex: React.FC<CurrencyStrengthIndexProps> = ({ isDarkMod
       let pair = `${currency}/USD`;
       let inverted = false;
       
-      if (!HISTORICAL_RATES[pair]) {
+      if (!fx?.pairs[pair]) {
         pair = `USD/${currency}`;
         inverted = true;
       }
       
-      const rates = HISTORICAL_RATES[pair]?.rates;
+      const rates = fx?.pairs[pair];
       if (!rates || rates.length === 0) {
         return { currency, strength: 0, change: 0 };
       }
       
-      const recentRates = rates.slice(-days);
+      const cutoff = new Date(rates[rates.length - 1].date);
+      cutoff.setDate(cutoff.getDate() - days);
+      const from = cutoff.toISOString().slice(0, 10);
+      const recentRates = rates.filter(r => r.date >= from);
       if (recentRates.length < 2) {
         return { currency, strength: 0, change: 0 };
       }
@@ -115,7 +118,7 @@ const CurrencyStrengthIndex: React.FC<CurrencyStrengthIndexProps> = ({ isDarkMod
     }
     
     return results;
-  }, [selectedPeriod, sortBy]);
+  }, [fx, selectedPeriod, sortBy]);
 
   const getStrengthColor = (strength: number) => {
     if (strength >= 50) return '#22c55e';
@@ -244,6 +247,11 @@ const CurrencyStrengthIndex: React.FC<CurrencyStrengthIndexProps> = ({ isDarkMod
 
         {/* Chart */}
         <div className="h-72 mb-6">
+          {!fx ? (
+            <div className={`h-full flex items-center justify-center text-sm ${themeColors.textTertiary}`}>
+              {fxError ? 'Exchange rate data is unavailable right now.' : 'Loading exchange rates…'}
+            </div>
+          ) : (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={strengthData} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" stroke={themeColors.gridColor} horizontal={false} />
@@ -271,6 +279,7 @@ const CurrencyStrengthIndex: React.FC<CurrencyStrengthIndexProps> = ({ isDarkMod
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+          )}
         </div>
 
         {/* Currency Cards */}
@@ -344,8 +353,12 @@ const CurrencyStrengthIndex: React.FC<CurrencyStrengthIndexProps> = ({ isDarkMod
             </div>
           </div>
           <p className={`mt-2 text-xs ${themeColors.textTertiary}`}>
-            Strength is calculated based on percentage change against USD over the selected period.
-            USD is shown as the baseline (0) since all comparisons are relative to it.
+            Strength is the percentage change against the US dollar over the selected period, multiplied
+            by 10 (and by a further 5 for one week or 2 for one month, so short moves are visible), capped
+            at ±100. USD is the baseline (0). Each currency is measured against the dollar only, with no
+            trade weighting. Source: Federal Reserve H.10 daily rates via FRED
+            {fx ? `, latest ${formatRefreshDate(fx.asOf)}` : ''}.
+            {fxError && ' Exchange rate data is unavailable right now.'}
           </p>
         </div>
       </div>

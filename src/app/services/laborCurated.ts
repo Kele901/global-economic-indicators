@@ -1,4 +1,4 @@
-// Curated static data for the Labor Ledger. Powers /labor-ledger.
+// Curated static data for the Labour Ledger. Powers /labor-ledger.
 // Sources: ILO Global Wage Report 2024-25, OECD/AIAS ICTWSS (OECD
 // Data Explorer DF_TUD / DF_CBC), ILOSTAT SDG 8.3.1 informal
 // employment, ILOSTAT modelled estimates (labour force participation,

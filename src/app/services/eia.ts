@@ -7,6 +7,7 @@ import {
   STATIC_COAL_RESERVES_2024,
   type CountryResourceValue,
 } from "../data/resourceStaticData";
+import { debugLog } from '../lib/log';
 
 // EIA (U.S. Energy Information Administration) client.
 // If /api/eia responds 501 (no key configured) or otherwise fails, this
@@ -41,16 +42,16 @@ async function tryFetchEIA(params: Record<string, string | string[]>): Promise<a
   try {
     const response = await axios.get(`/api/eia?${search.toString()}`, { timeout: 15000 });
     if (response.data?.fallback || response.data?.configured === false) {
-      console.info('ℹ️ EIA_API_KEY not configured, using static seed data');
+      debugLog('ℹ️ EIA_API_KEY not configured, using static seed data');
       return null;
     }
     if (!response.data?.response?.data) return null;
     return response.data.response.data;
   } catch (error: any) {
     if (error.response?.status !== 501) {
-      console.warn('⚠️ EIA fetch failed, using static fallback:', error.message);
+      console.warn('EIA fetch failed, using static fallback:', error.message);
     } else {
-      console.info('ℹ️ EIA_API_KEY not configured, using static seed data');
+      debugLog('ℹ️ EIA_API_KEY not configured, using static seed data');
     }
     return null;
   }
@@ -157,5 +158,5 @@ export async function fetchCoalReserves(): Promise<ReservesSnapshot> {
 export function clearEIACache(): void {
   clientCache.delete('eia_oil_reserves');
   clientCache.delete('eia_oil_production');
-  console.log('✅ Cleared EIA cached data');
+  debugLog('Cleared EIA cached data');
 }

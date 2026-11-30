@@ -333,7 +333,7 @@ const CyclePhaseIndicator: React.FC<CyclePhaseIndicatorProps> = ({ isDarkMode })
                   { light: 'border-blue-400 text-blue-700', dark: 'border-blue-500 text-blue-400' },          // Moderation
                   { light: 'border-purple-400 text-purple-700', dark: 'border-purple-500 text-purple-400' },  // Crisis/QE
                   { light: 'border-amber-400 text-amber-700', dark: 'border-amber-500 text-amber-400' },      // Pandemic
-                  { light: 'border-orange-400 text-orange-700', dark: 'border-orange-500 text-orange-400' },  // Normalization
+                  { light: 'border-orange-400 text-orange-700', dark: 'border-orange-500 text-orange-400' },  // Normalisation
                 ];
                 const colorSet = phaseColors[index % phaseColors.length];
                 

@@ -46,7 +46,7 @@ export const INSIGHTS: Insight[] = [
       {
         type: 'p',
         text:
-          'The 27 October Knesset election left no bloc with the 61 seats needed to govern. Likud finished first with 27 seats, and Arab-led lists took 18 to 19, which makes them pivotal to any arithmetic that excludes the right-wing bloc. Israel has now held six national elections since 2019. Each round of coalition-building delays budgets and leaves defense spending, which reached 8.8% of GDP in 2024 according to SIPRI data in the Defense Ledger, to be set by caretaker governments.',
+          'The 27 October Knesset election left no bloc with the 61 seats needed to govern. Likud finished first with 27 seats, and Arab-led lists took 18 to 19, which makes them pivotal to any arithmetic that excludes the right-wing bloc. Israel has now held six national elections since 2019. Each round of coalition-building delays budgets and leaves defence spending, which reached 8.8% of GDP in 2024 according to SIPRI data in the Defence Ledger, to be set by caretaker governments.',
       },
       { type: 'h2', text: 'Sweden: a caretaker government after a failed vote' },
       {

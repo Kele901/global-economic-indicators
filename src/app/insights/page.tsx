@@ -4,11 +4,12 @@ import { INSIGHTS } from '../data/insights';
 import { withOgImage } from '../lib/og';
 import { formatLongDate } from '../lib/dates';
 import ThemeToggle from '../components/ThemeToggle';
+import { AUTHOR } from '../lib/author';
 
 export const metadata: Metadata = withOgImage('/insights', {
   title: 'Insights: Dated Analysis of the World Economy and Politics | Global Economic Indicators',
   description:
-    'Short, dated analysis pieces from the Global Economic Indicators editorial team: elections, human development, debt, trade and monetary policy, drawn from the data in our ledgers.',
+    `Short, dated analysis by ${AUTHOR.name}: elections, human development, debt, trade and monetary policy, drawn from the data in the site's ledgers and dashboards.`,
   alternates: { canonical: '/insights' },
 });
 
@@ -21,7 +22,9 @@ export default function InsightsIndexPage() {
           <ThemeToggle className="mt-2" />
         </div>
         <p className="text-base leading-relaxed mb-8 max-w-3xl text-gray-600 dark:text-gray-300">
-          Dated analysis from the editorial team. Each piece explains what recent data in the ledgers shows and why it
+          Dated analysis by{' '}
+          <Link href={AUTHOR.url} className="text-blue-600 dark:text-blue-400 hover:underline">{AUTHOR.name}</Link>.
+          Each piece explains what recent data in the ledgers shows and why it
           matters, and every figure can be traced back to the charts and tables on this site.{' '}
           <Link href="/editorial-policy" className="text-blue-600 dark:text-blue-400 hover:underline">
             How we write and check these pieces

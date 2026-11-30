@@ -5,10 +5,12 @@ import Image from 'next/image';
 import ExploreProgressBadge from './ExploreProgressBadge';
 import ColorSchemeToggle from './ColorSchemeToggle';
 import SocialShareMenu from './SocialShareMenu';
+import { NAV_GROUPS, NAV_TOP_LINKS } from '../lib/navigation';
 
 interface NavItem {
   href?: string;
   label: string;
+  hubHref?: string;
   children?: { href: string; label: string }[];
 }
 
@@ -62,28 +64,6 @@ const Navbar = () => {
     };
   }, []);
 
-  // Prefetch the two heaviest client-side bundles (commodity + FX) once
-  // per session so they're warm in the memoize layer before the user
-  // navigates to a ledger page. Fire-and-forget; failures are logged
-  // but never surfaced.
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const key = 'nav_prewarm_v1';
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, '1');
-    // Delay slightly so we don't compete with the initial paint.
-    const timer = setTimeout(() => {
-      // Warm the commodity ticker (a single lightweight FRED probe) and
-      // the FX ticker (Frankfurter latest USD basket). Both are cached at
-      // the CDN edge so a warm-up call primes both memoize and edge cache.
-      fetch('/api/fred?series_id=DCOILWTICO&observation_start=2025-01-01&observation_end=2026-12-31', { cache: 'force-cache' })
-        .catch(err => console.warn('[Navbar prewarm] FRED WTI failed', err));
-      fetch('/api/frankfurter?endpoint=latest&base=USD', { cache: 'force-cache' })
-        .catch(err => console.warn('[Navbar prewarm] Frankfurter USD failed', err));
-    }, 1200);
-    return () => clearTimeout(timer);
-  }, []);
-
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
   const closeMobileMenu = () => { setIsMobileMenuOpen(false); setOpenDropdown(null); };
 
@@ -96,72 +76,12 @@ const Navbar = () => {
   };
 
   const navItems: NavItem[] = [
-    { href: '/', label: 'Dashboard' },
-    { href: '/compare', label: 'Compare' },
-    { href: '/global-heatmap', label: 'Heatmap' },
-    { href: '/learn', label: 'Learn' },
-    {
-      label: 'Ledgers',
-      children: [
-        { href: '/politics-ledger', label: 'Politics Ledger' },
-        { href: '/development', label: 'Development Ledger' },
-        { href: '/inequality', label: 'Inequality Ledger' },
-        { href: '/defense-ledger', label: 'Defense Ledger' },
-        { href: '/climate-ledger', label: 'Climate Ledger' },
-        { href: '/trade-ledger', label: 'Trade Ledger' },
-        { href: '/migration-ledger', label: 'Migration Ledger' },
-        { href: '/debt', label: 'Debt Ledger' },
-        { href: '/ai-ledger', label: 'AI Ledger' },
-        { href: '/health-ledger', label: 'Health Ledger' },
-        { href: '/energy-ledger', label: 'Energy Ledger' },
-        { href: '/labor-ledger', label: 'Labor Ledger' },
-        { href: '/resources', label: 'Resource Atlas' },
-      ],
-    },
-    {
-      label: 'Analysis',
-      children: [
-        { href: '/monetary-policy', label: 'Monetary Policy' },
-        { href: '/outlook', label: 'Forecasts & Outlook' },
-        { href: '/simulator', label: 'Scenario Simulator' },
-        { href: '/correlation-lab', label: 'Correlation Lab' },
-        { href: '/trade-network', label: 'Trade Network' },
-        { href: '/economic-gravity', label: 'Economic Gravity' },
-        { href: '/economic-cycles', label: 'Economic Cycles' },
-      ],
-    },
-    {
-      label: 'Explore',
-      children: [
-        { href: '/currency-hierarchy', label: 'Currency Hierarchy' },
-        { href: '/trading-places', label: 'Trading Places' },
-        { href: '/inflation', label: 'Inflation' },
-        { href: '/technology', label: 'Technology' },
-        { href: '/cultural-capital', label: 'Cultural Capital' },
-      ],
-    },
-    {
-      label: 'Tools',
-      children: [
-        { href: '/inflation-calculator', label: 'Inflation Calculator' },
-        { href: '/development/where-do-you-stand', label: 'Global Income Calculator' },
-        { href: '/watchlist', label: 'Watchlist & Alerts' },
-        { href: '/reports', label: 'Report Builder' },
-        { href: '/embed-builder', label: 'Embed Builder' },
-        { href: '/embed-gallery', label: 'Embed Gallery' },
-      ],
-    },
-    {
-      label: 'Info',
-      children: [
-        { href: '/insights', label: 'Insights' },
-        { href: '/guides', label: 'Guides' },
-        { href: '/glossary', label: 'Glossary' },
-        { href: '/data-sources', label: 'Data Sources' },
-        { href: '/changelog', label: 'Changelog' },
-        { href: '/about', label: 'About' },
-      ],
-    },
+    ...NAV_TOP_LINKS.map(link => ({ href: link.href, label: link.label })),
+    ...NAV_GROUPS.map(group => ({
+      label: group.label,
+      hubHref: group.hub?.href,
+      children: group.children.map(({ href, label }) => ({ href, label })),
+    })),
   ];
 
   const linkClass = `text-sm px-2 2xl:px-3 py-2 transition-colors duration-200 whitespace-nowrap ${
@@ -215,18 +135,42 @@ const Navbar = () => {
                       <a href={item.href} className={linkClass}>{item.label}</a>
                     ) : (
                       <div
-                        className="relative"
+                        className="relative group"
                         onMouseEnter={() => handleDropdownEnter(item.label)}
                         onMouseLeave={handleDropdownLeave}
                       >
-                        <button className={`${linkClass} flex items-center gap-1`}>
-                          {item.label}
-                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                          </svg>
-                        </button>
-                        {openDropdown === item.label && (
-                          <div className={`absolute top-full left-0 mt-1 py-1 rounded-lg border min-w-[200px] z-50 ${dropdownBg}`}>
+                        {item.hubHref ? (
+                          <a
+                            href={item.hubHref}
+                            className={`${linkClass} flex items-center gap-1`}
+                            aria-haspopup="true"
+                            aria-expanded={openDropdown === item.label}
+                          >
+                            {item.label}
+                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                            </svg>
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            className={`${linkClass} flex items-center gap-1`}
+                            aria-haspopup="true"
+                            aria-expanded={openDropdown === item.label}
+                            onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
+                          >
+                            {item.label}
+                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                            </svg>
+                          </button>
+                        )}
+                        {/* Always in the DOM so the links are crawlable; shown on hover or keyboard focus. */}
+                        <div
+                          className={`absolute top-full left-0 mt-1 py-1 rounded-lg border min-w-[200px] z-50 ${dropdownBg} ${
+                            openDropdown === item.label ? 'block' : 'hidden'
+                          } group-focus-within:block`}
+                        >
                             {item.children!.map(child => (
                               <a
                                 key={child.href}
@@ -246,8 +190,7 @@ const Navbar = () => {
                                 <ColorSchemeToggle isDarkMode={isDarkMode} />
                               </>
                             )}
-                          </div>
-                        )}
+                        </div>
                       </div>
                     )}
                     {index < navItems.length - 1 && (
@@ -308,8 +251,18 @@ const Navbar = () => {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                         </svg>
                       </button>
-                      {openDropdown === item.label && (
-                        <div className="pl-6">
+                      <div className={`pl-6 ${openDropdown === item.label ? 'block' : 'hidden'}`}>
+                          {item.hubHref && (
+                            <a
+                              href={item.hubHref}
+                              onClick={closeMobileMenu}
+                              className={`block text-sm font-medium px-3 py-1.5 transition-colors duration-200 ${
+                                isDarkMode ? 'text-blue-400 hover:bg-gray-700' : 'text-blue-600 hover:bg-gray-100'
+                              }`}
+                            >
+                              All {item.label.toLowerCase()}
+                            </a>
+                          )}
                           {item.children!.map(child => (
                             <a
                               key={child.href}
@@ -322,8 +275,7 @@ const Navbar = () => {
                               {child.label}
                             </a>
                           ))}
-                        </div>
-                      )}
+                      </div>
                     </div>
                   )}
                 </div>

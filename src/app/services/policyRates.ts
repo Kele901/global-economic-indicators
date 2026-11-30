@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache } from "./clientCache";
+import { debugLog, debugWarn } from '../lib/log';
 
 // FRED Series IDs for Central Bank Policy Rates (More Current Data)
 // These are typically updated monthly and have more recent data than World Bank
@@ -51,19 +52,19 @@ async function fetchPolicyRate(
     const cached = clientCache.get<PolicyRateDataPoint[]>(cacheKey);
     
     if (cached) {
-      console.log(`✅ Using cached policy rate data for ${country}`);
+      debugLog(`Using cached policy rate data for ${country}`);
       return cached;
     }
 
     // Use Next.js API route to avoid CORS issues
     const url = `/api/fred?series_id=${seriesId}&observation_start=${startDate}&observation_end=${endDate}`;
     
-    console.log(`🏦 Fetching policy rate for ${country} (${seriesId})...`);
+    debugLog(`Fetching policy rate for ${country} (${seriesId})...`);
     
     const response = await axios.get(url, { timeout: 10000 });
     
     if (!response.data || !response.data.observations) {
-      console.warn(`⚠️ No policy rate data found for ${country}`);
+      debugWarn(`No policy rate data found for ${country}`);
       return [];
     }
 
@@ -92,20 +93,20 @@ async function fetchPolicyRate(
     // Cache for 24 hours
     clientCache.set(cacheKey, result, 1000 * 60 * 60 * 24);
     
-    console.log(`✅ Policy rate for ${country}: ${result.length} years (latest: ${result[result.length - 1]?.year})`);
+    debugLog(`Policy rate for ${country}: ${result.length} years (latest: ${result[result.length - 1]?.year})`);
     return result;
     
   } catch (error: any) {
-    console.error(`❌ Error fetching policy rate for ${country}:`, error.message);
+    console.error(`Error fetching policy rate for ${country}:`, error.message);
     return [];
   }
 }
 
 // Fetch policy rates for all countries
 export async function fetchAllPolicyRates(): Promise<{ [country: string]: PolicyRateDataPoint[] }> {
-  console.log('🏦 ========================================');
-  console.log('🏦 Fetching Central Bank Policy Rates...');
-  console.log('🏦 ========================================');
+  debugLog('========================================');
+  debugLog('Fetching Central Bank Policy Rates...');
+  debugLog('========================================');
   
   const results: { [country: string]: PolicyRateDataPoint[] } = {};
   
@@ -124,8 +125,8 @@ export async function fetchAllPolicyRates(): Promise<{ [country: string]: Policy
   });
   
   const successCount = Object.values(results).filter(data => data.length > 0).length;
-  console.log(`🏦 Successfully fetched policy rates for ${successCount}/${Object.keys(POLICY_RATE_SERIES).length} countries`);
-  console.log('🏦 ========================================');
+  debugLog(`Successfully fetched policy rates for ${successCount}/${Object.keys(POLICY_RATE_SERIES).length} countries`);
+  debugLog('========================================');
   
   return results;
 }
@@ -135,7 +136,7 @@ export function clearPolicyRatesCache(): void {
   Object.keys(POLICY_RATE_SERIES).forEach(country => {
     clientCache.delete(`policy_rate_${country}`);
   });
-  console.log('✅ Cleared all policy rates cached data');
+  debugLog('Cleared all policy rates cached data');
 }
 
 // =====================================================================
@@ -154,7 +155,7 @@ const LONG_TERM_RATE_SERIES: { [country: string]: string } = {
   Sweden: 'IRLTLT01SEM156N',
   Norway: 'IRLTLT01NOM156N',
   Mexico: 'IRLTLT01MXM156N',
-  India: 'IRLTLT01INM156N',
+  India: 'INDIRLTLT01STM',
   SouthAfrica: 'IRLTLT01ZAM156N',
   Poland: 'IRLTLT01PLM156N',
   // Eurozone countries each have their own 10Y series on FRED
@@ -181,18 +182,18 @@ async function fetchLongTermRate(
     const cached = clientCache.get<PolicyRateDataPoint[]>(cacheKey);
 
     if (cached) {
-      console.log(`✅ Using cached long-term rate data for ${country}`);
+      debugLog(`Using cached long-term rate data for ${country}`);
       return cached;
     }
 
     const url = `/api/fred?series_id=${seriesId}&observation_start=${startDate}&observation_end=${endDate}`;
 
-    console.log(`🏦 Fetching long-term (10Y) rate for ${country} (${seriesId})...`);
+    debugLog(`Fetching long-term (10Y) rate for ${country} (${seriesId})...`);
 
     const response = await axios.get(url, { timeout: 10000 });
 
     if (!response.data || !response.data.observations) {
-      console.warn(`⚠️ No long-term rate data found for ${country}`);
+      debugWarn(`No long-term rate data found for ${country}`);
       return [];
     }
 
@@ -216,19 +217,19 @@ async function fetchLongTermRate(
 
     clientCache.set(cacheKey, result, 1000 * 60 * 60 * 24);
 
-    console.log(`✅ Long-term rate for ${country}: ${result.length} years (latest: ${result[result.length - 1]?.year})`);
+    debugLog(`Long-term rate for ${country}: ${result.length} years (latest: ${result[result.length - 1]?.year})`);
     return result;
   } catch (error: any) {
-    console.error(`❌ Error fetching long-term rate for ${country}:`, error.message);
+    console.error(`Error fetching long-term rate for ${country}:`, error.message);
     return [];
   }
 }
 
 // Fetch long-term (10Y) government bond yields for all supported countries
 export async function fetchAllLongTermRates(): Promise<{ [country: string]: PolicyRateDataPoint[] }> {
-  console.log('🏦 ========================================');
-  console.log('🏦 Fetching Long-Term (10Y) Government Bond Yields...');
-  console.log('🏦 ========================================');
+  debugLog('========================================');
+  debugLog('Fetching Long-Term (10Y) Government Bond Yields...');
+  debugLog('========================================');
 
   const results: { [country: string]: PolicyRateDataPoint[] } = {};
 
@@ -246,8 +247,8 @@ export async function fetchAllLongTermRates(): Promise<{ [country: string]: Poli
   });
 
   const successCount = Object.values(results).filter(data => data.length > 0).length;
-  console.log(`🏦 Successfully fetched long-term rates for ${successCount}/${Object.keys(LONG_TERM_RATE_SERIES).length} countries`);
-  console.log('🏦 ========================================');
+  debugLog(`Successfully fetched long-term rates for ${successCount}/${Object.keys(LONG_TERM_RATE_SERIES).length} countries`);
+  debugLog('========================================');
 
   return results;
 }
@@ -257,6 +258,6 @@ export function clearLongTermRatesCache(): void {
   Object.keys(LONG_TERM_RATE_SERIES).forEach(country => {
     clientCache.delete(`long_term_rate_${country}`);
   });
-  console.log('✅ Cleared all long-term rates cached data');
+  debugLog('Cleared all long-term rates cached data');
 }
 

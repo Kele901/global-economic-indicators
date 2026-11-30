@@ -23,6 +23,7 @@ import {
   CountryRankingSnapshot,
   PisaScore,
 } from "../data/universityRankings";
+import { debugLog, debugWarn } from '../lib/log';
 
 export interface EducationProfile {
   country: string;            // internal key (e.g. 'USA')
@@ -152,7 +153,7 @@ export async function fetchEducationData(
     }
   }
 
-  console.log("[education] fetching live indicators…");
+  debugLog("[education] fetching live indicators…");
 
   let wbResults: Record<string, CountryData[]> = {};
   let worldBankOk = false;
@@ -230,7 +231,7 @@ export async function fetchEducationData(
   if (worldBankOk) {
     clientCache.set(CACHE_KEY, data, CACHE_TTL);
   } else {
-    console.warn("[education] skipping cache write — World Bank returned no data");
+    debugWarn("[education] skipping cache write — World Bank returned no data");
   }
 
   return data;

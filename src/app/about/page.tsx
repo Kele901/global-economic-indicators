@@ -5,8 +5,10 @@ import ThemeToggle from '../components/ThemeToggle';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { formatLongDate } from '../lib/dates';
+import { AUTHOR } from '../lib/author';
+import { COUNTRY_COUNT, CORE_SOURCE_LIST, FIRST_DATA_YEAR, INDICATOR_COUNT, TOPIC_COUNT } from '../lib/siteStats';
 
-const ABOUT_UPDATED = '2026-10-30';
+const ABOUT_UPDATED = '2026-11-30';
 
 export default function AboutPage() {
   const [isDarkMode] = useLocalStorage('isDarkMode', false);
@@ -46,7 +48,7 @@ export default function AboutPage() {
             <p className="mb-4 text-base leading-relaxed">
               Our goal is to bridge the gap between raw institutional datasets and meaningful insight. By
               combining data from the world&apos;s most trusted economic institutions with interactive
-              visualizations, we empower users to discover trends, compare countries, and develop a deeper
+              visualisations, we empower users to discover trends, compare countries, and develop a deeper
               understanding of the global economy.
             </p>
           </section>
@@ -70,15 +72,15 @@ export default function AboutPage() {
                 },
                 {
                   title: 'Economic Dashboard',
-                  desc: 'Track GDP growth, unemployment, inflation, interest rates, government debt, and trade balances across 30+ countries with historical data from 1990 to present.'
+                  desc: `Headline charts for policy rates, inflation, growth, unemployment, government debt and house prices, plus ${INDICATOR_COUNT} indicators across ${TOPIC_COUNT} topic pages for ${COUNTRY_COUNT} economies, with history back to ${FIRST_DATA_YEAR} where the sources have it.`
                 },
                 {
                   title: 'Currency Hierarchy',
-                  desc: 'Analyze currency strength, central bank policy rates, reserve currency composition, real effective exchange rates, and safe-haven indicators across global markets.'
+                  desc: 'Analyse currency strength, central bank policy rates, reserve currency composition, real effective exchange rates, and safe-haven indicators across global markets.'
                 },
                 {
                   title: 'Economic Gravity Model',
-                  desc: 'Visualize bilateral trade relationships between nations using the economic gravity model, showing how GDP and distance influence trade flows.'
+                  desc: 'Visualise bilateral trade relationships between nations using the economic gravity model, showing how GDP and distance influence trade flows.'
                 },
                 {
                   title: 'Economic Cycles',
@@ -90,7 +92,7 @@ export default function AboutPage() {
                 },
                 {
                   title: 'Trading Places',
-                  desc: 'Analyze global trade flows, bilateral trade balances, export composition, and trade openness with detailed breakdowns by sector and partner.'
+                  desc: 'Analyse global trade flows, bilateral trade balances, export composition, and trade openness with detailed breakdowns by sector and partner.'
                 },
                 {
                   title: 'Country Comparison',
@@ -118,7 +120,7 @@ export default function AboutPage() {
             <h2 className="text-2xl font-semibold mb-4">Our Data Sources</h2>
             <p className="mb-4 text-base leading-relaxed">
               Accuracy and reliability are foundational to our platform. We source data exclusively from
-              internationally recognized institutions that maintain rigorous standards for data collection,
+              internationally recognised institutions that maintain rigorous standards for data collection,
               verification, and publication. Below are the primary sources we draw from and how each
               contributes to the platform.
             </p>
@@ -126,19 +128,23 @@ export default function AboutPage() {
               {[
                 {
                   name: 'World Bank',
-                  desc: 'The World Development Indicators database is our primary source for cross-country economic comparisons. It provides standardized data on GDP, trade, employment, education, technology, and infrastructure for over 200 countries, with coverage spanning decades.'
+                  desc: 'The World Development Indicators database is the main source for cross-country comparisons: growth, inflation, labour markets, trade, public spending, health, education, governance and the environment, standardised across more than 200 economies.'
                 },
                 {
-                  name: 'Federal Reserve Economic Data (FRED)',
-                  desc: 'Maintained by the Federal Reserve Bank of St. Louis, FRED provides detailed U.S. economic data including interest rates, money supply, employment figures, and technology indicators. We use FRED to supplement World Bank data with high-frequency U.S. metrics.'
+                  name: 'Bank for International Settlements (BIS)',
+                  desc: 'The BIS central bank policy rate database is the primary source for interest rates, including the ECB rate for euro-area members, and its residential property price series drive the house price charts.'
                 },
                 {
                   name: 'International Monetary Fund (IMF)',
-                  desc: 'The IMF provides data on government finances, balance of payments, exchange rates, and debt statistics. Their World Economic Outlook projections help contextualize historical trends.'
+                  desc: 'The World Economic Outlook supplies general government gross debt for every country it covers, so debt ratios use one definition across countries. IMF projections are used only on pages that label them as projections.'
                 },
                 {
                   name: 'OECD',
-                  desc: 'The Organisation for Economic Co-operation and Development supplies data on education outcomes, STEM graduates, labor market statistics, and R&D personnel for its 38 member countries and partner economies.'
+                  desc: 'The Organisation for Economic Co-operation and Development supplies short-term and 10-year interest rates for its members, used for the term spread, and house price indices where the BIS lacks a country.'
+                },
+                {
+                  name: 'Federal Reserve Economic Data (FRED)',
+                  desc: 'Maintained by the Federal Reserve Bank of St. Louis, FRED supplies the US federal funds rate, 10-year government bond yields, and policy rates for central banks outside BIS coverage.'
                 },
                 {
                   name: 'WIPO',
@@ -151,10 +157,6 @@ export default function AboutPage() {
                 {
                   name: 'Eurostat',
                   desc: 'The statistical office of the European Union provides detailed data on EU member states, including R&D expenditure, high-tech trade, and digital economy indicators with granular breakdowns.'
-                },
-                {
-                  name: 'Bank for International Settlements (BIS)',
-                  desc: 'The BIS provides central bank policy rate data and international banking statistics that inform our currency hierarchy and monetary policy analysis.'
                 }
               ].map(source => (
                 <div
@@ -173,11 +175,11 @@ export default function AboutPage() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">How It Works</h2>
             <p className="mb-4 text-base leading-relaxed">
-              When you visit a page on Global Economic Indicators, the application fetches data from the
-              relevant APIs in real time. To provide a fast experience and reduce load on upstream services,
-              we cache responses both on the server (via Next.js API routes) and on the client (via local
-              storage with a 24-hour time-to-live). This means your first visit fetches fresh data, while
-              subsequent visits within the same day load almost instantly.
+              Every morning a scheduled job downloads the core series from {CORE_SOURCE_LIST}, checks
+              them against the previous day&apos;s data, and publishes a fixed snapshot that the site is
+              rebuilt from. Pages therefore load with the numbers already in them, every reader sees the
+              same figures, and each dashboard states the latest year each source covers and when the
+              snapshot was refreshed.
             </p>
             <p className="mb-4 text-base leading-relaxed">
               Where live API data is unavailable or delayed, we supplement with curated fallback datasets
@@ -187,17 +189,30 @@ export default function AboutPage() {
               filings, and startup ecosystem metrics.
             </p>
             <p className="mb-4 text-base leading-relaxed">
-              All charts and visualizations are rendered client-side using Recharts, an open-source charting
-              library built on React and D3. Maps use react-simple-maps for geographic visualizations. The
+              Charts are drawn with Recharts, an open-source charting library built on React and D3, and
+              each one carries a text summary of its latest values for screen readers and search engines. Maps use react-simple-maps for geographic visualisations. The
               application is built with Next.js and deployed on Vercel for global performance and reliability.
+            </p>
+          </section>
+
+          <section id="author" className="scroll-mt-24">
+            <h2 className="text-2xl font-semibold mb-4">Who Writes This Site</h2>
+            {AUTHOR.bio.map(paragraph => (
+              <p key={paragraph.slice(0, 24)} className="mb-4 text-base leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
+            <p className="text-base leading-relaxed">
+              Questions, corrections and suggestions are welcome through the{' '}
+              <Link href="/contact" className="text-blue-600 dark:text-blue-400 hover:underline">contact page</Link>.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold mb-4">How We Work</h2>
             <p className="mb-4 text-base leading-relaxed">
-              The site is independently written and maintained. We do not take payment for coverage, and
-              advertising never influences what we publish or how data is presented.
+              The site is independently written and maintained by {AUTHOR.name}. It does not take payment
+              for coverage, and advertising never influences what is published or how data is presented.
             </p>
             <ul className={`list-disc pl-6 space-y-2 mb-4 text-base leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
               <li>

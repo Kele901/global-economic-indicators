@@ -38,7 +38,7 @@ export default function TechInnovationGuide() {
           <ul className={`text-sm space-y-1.5 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>
             <li>&bull; Innovation is measured through inputs (R&amp;D spending, researchers), outputs (patents, publications), and outcomes (high-tech exports, IP revenue).</li>
             <li>&bull; R&amp;D as a share of GDP ranges from under 0.5% in some developing nations to over 4% in Israel and South Korea.</li>
-            <li>&bull; China has overtaken the US in total patent filings but quality and citation metrics still favor American and European innovation.</li>
+            <li>&bull; China has overtaken the US in total patent filings but quality and citation metrics still favour American and European innovation.</li>
             <li>&bull; The innovation pipeline shows that investment in inputs today drives economic output years or decades later.</li>
           </ul>
         </div>
@@ -47,7 +47,7 @@ export default function TechInnovationGuide() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Why Measure Innovation?</h2>
             <p className="mb-4 text-base leading-relaxed">
-              Innovation is widely recognized as the primary driver of long-term economic growth.
+              Innovation is widely recognised as the primary driver of long-term economic growth.
               Countries that invest in research, develop new technologies, and build skilled
               workforces tend to grow faster, create higher-value jobs, and maintain competitive
               advantages in the global economy. Measuring innovation activity helps policymakers,

@@ -81,8 +81,8 @@ export const PAGE_TAKEAWAYS: Record<TakeawayPage, PageTakeaway> = {
       'Military spending, arsenals, arms producers and armed conflict, from SIPRI, NATO, the Federation of American Scientists and the Uppsala Conflict Data Program.',
     whyItMatters: [
       'The United States spent $997bn in 2024, more than the next several countries combined; China spent $314bn and Russia $149bn.',
-      'Russia now devotes 7.1% of GDP to defense and Ukraine 34.5%, levels that crowd out civilian investment for years.',
-      'Defense budgets are among the fastest-growing items in many fiscal plans, which feeds directly into debt and bond-supply outlooks.',
+      'Russia now devotes 7.1% of GDP to defence and Ukraine 34.5%, levels that crowd out civilian investment for years.',
+      'Defence budgets are among the fastest-growing items in many fiscal plans, which feeds directly into debt and bond-supply outlooks.',
     ],
     whatChanged: [
       'Germany raised spending from $67bn to $89bn in 2024, and Israel nearly doubled its outlay to 8.8% of GDP.',
@@ -104,17 +104,17 @@ export const PAGE_TAKEAWAYS: Record<TakeawayPage, PageTakeaway> = {
     ],
   },
   trade: {
-    dataNote: 'Tariff timeline to August 2025; freight indices to June 2025; WTO 2024',
+    dataNote: 'PIIE US-China tariff chart to August 2026; Drewry WCI and Baltic Dry Index to November 2026; WTO 2024',
     whatItShows:
       'Tariffs, freight costs, chokepoints and supply-chain concentration: the plumbing of world trade.',
     whyItMatters: [
-      'US tariffs on Chinese goods averaged 51% after the August 2025 pause, against 3% in 2018. That is a wholesale re-pricing of the world\u2019s largest bilateral trade relationship.',
+      'US tariffs on Chinese goods averaged 35% in August 2026, against 3% in 2018 (source: PIIE). That is a wholesale re-pricing of the world\u2019s largest bilateral trade relationship.',
       'China mines 69% of rare earths and refines 90%; Taiwan makes 92% of the most advanced chips. A single disruption can stall whole industries.',
       'About a fifth of global oil passes through the Strait of Hormuz each day, so regional tensions show up quickly in energy and shipping prices.',
     ],
     whatChanged: [
-      'The 2025 tariff spiral peaked at 145% (US on China) and 125% (China on US) in April before the Geneva de-escalation in May.',
-      'Container freight has eased to about $3,500 per 40-foot box, a third of the 2021 peak.',
+      'The 2025 tariff spiral peaked at 126% (US on China) and 148% (China on US) in spring 2025. The Geneva (May 2025) and Korea (November 2025) truces brought both below 40% (source: PIIE).',
+      'Container freight was about $4,000 per 40-foot box in late November 2026, more than double a year earlier but well under half the 2021 peak (source: Drewry World Container Index).',
     ],
   },
   migration: {
@@ -207,8 +207,8 @@ export const PAGE_TAKEAWAYS: Record<TakeawayPage, PageTakeaway> = {
       'Consumer-price inflation across 47 economies: where it stands, sixty years of history, central-bank stance, what drives it, what it does to your money, and city-level costs.',
     whyItMatters: [
       'Inflation decides how fast real incomes grow or shrink, and is the main thing central banks set interest rates against.',
-      'Zurich is about 18% more expensive than New York on the cost-of-living index, while Tokyo is roughly half as expensive and Mumbai about a quarter.',
-      'A one-bedroom flat in central New York costs about $4,050 a month, roughly 73% of the average net salary there.',
+      'Zurich is about 18% more expensive than New York on the cost-of-living index, while Tokyo is roughly half as expensive and Mumbai about a quarter (source: Numbeo Cost of Living Index, New York = 100).',
+      'A one-bedroom flat in central New York costs about $4,050 a month, roughly 73% of the average net salary there (source: Numbeo New York rent and salary data, 2024).',
     ],
     whatChanged: [
       'The 2021\u20132023 surge was the sharpest in four decades for most advanced economies; the country chart shows how unevenly each has come back down since.',

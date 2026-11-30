@@ -1,5 +1,6 @@
 import axios from "axios";
 import { clientCache } from "./clientCache";
+import { debugLog } from '../lib/log';
 
 /**
  * WIPO (World Intellectual Property Organization) Service
@@ -63,13 +64,13 @@ export async function fetchWIPOPatentData(): Promise<WIPOTechData> {
     const cached = clientCache.get<WIPOTechData>(cacheKey);
     
     if (cached) {
-      console.log('✅ Using cached WIPO patent data');
+      debugLog('Using cached WIPO patent data');
       return cached;
     }
 
-    console.log('🔬📜 ========================================');
-    console.log('🔬📜 WIPO: Fetching patent statistics...');
-    console.log('🔬📜 ========================================');
+    debugLog('========================================');
+    debugLog('WIPO: Fetching patent statistics...');
+    debugLog('========================================');
 
     const results: WIPOTechData = {
       patentApplications: {},
@@ -95,7 +96,7 @@ export async function fetchWIPOPatentData(): Promise<WIPOTechData> {
             year: item.year,
             value: item.value
           }));
-          console.log(`✅ WIPO Patents: ${country} - ${patentResponse.data.data.length} years`);
+          debugLog(`WIPO Patents: ${country} - ${patentResponse.data.data.length} years`);
         }
         
         // Small delay to avoid rate limiting
@@ -111,15 +112,15 @@ export async function fetchWIPOPatentData(): Promise<WIPOTechData> {
     // Cache for 24 hours
     clientCache.set(cacheKey, results, 1000 * 60 * 60 * 24);
     
-    console.log('🔬📜 ========================================');
-    console.log('🔬📜 WIPO Patent Data Summary:');
-    console.log(`   - Patent Applications: ${Object.keys(results.patentApplications).length} countries`);
-    console.log(`   - Patent Grants: ${Object.keys(results.patentGrants).length} countries`);
-    console.log('🔬📜 ========================================');
+    debugLog('========================================');
+    debugLog('WIPO Patent Data Summary:');
+    debugLog(`   - Patent Applications: ${Object.keys(results.patentApplications).length} countries`);
+    debugLog(`   - Patent Grants: ${Object.keys(results.patentGrants).length} countries`);
+    debugLog('========================================');
     
     return results;
   } catch (error: any) {
-    console.error('❌ WIPO: Error fetching patent data:', error.message);
+    console.error('WIPO: Error fetching patent data:', error.message);
     return {
       patentApplications: {},
       patentGrants: {},
@@ -131,5 +132,5 @@ export async function fetchWIPOPatentData(): Promise<WIPOTechData> {
 // Clear WIPO cache
 export function clearWIPOCache(): void {
   clientCache.delete('wipo_patent_data');
-  console.log('✅ Cleared WIPO cached data');
+  debugLog('Cleared WIPO cached data');
 }
