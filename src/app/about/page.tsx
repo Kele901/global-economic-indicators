@@ -79,8 +79,8 @@ export default function AboutPage() {
                   desc: 'Analyse currency strength, central bank policy rates, reserve currency composition, real effective exchange rates, and safe-haven indicators across global markets.'
                 },
                 {
-                  title: 'Economic Gravity Model',
-                  desc: 'Visualise bilateral trade relationships between nations using the economic gravity model, showing how GDP and distance influence trade flows.'
+                  title: 'Economic Centre of Gravity',
+                  desc: 'Track the GDP-weighted centre of the world economy from 1 CE to today, calculated from Maddison and World Bank data, with the history behind each shift.'
                 },
                 {
                   title: 'Economic Cycles',

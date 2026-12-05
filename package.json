@@ -13,7 +13,8 @@
     "politics:verify": "tsx scripts/politics-verify.ts",
     "snapshot": "tsx scripts/build-snapshot.ts",
     "snapshot:fx": "tsx scripts/build-fx-snapshot.ts",
-    "digest": "tsx scripts/anomaly-digest.ts"
+    "digest": "tsx scripts/anomaly-digest.ts",
+    "data:gravity": "tsx scripts/build-gravity.ts"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

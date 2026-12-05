@@ -7,7 +7,7 @@ A comprehensive web application for tracking global interest rates, inflation da
 - **Global Interest Rates**: Real-time interest rate data from major central banks
 - **Inflation Tracking**: Historical inflation data with interactive charts
 - **Currency Hierarchy**: Visual representation of global currency tiers with live exchange rates
-- **Economic Gravity**: Analysis of economic relationships and dependencies
+- **Economic Centre of Gravity**: The GDP-weighted centre of the world economy from 1 CE to today (`npm run data:gravity` rebuilds the data)
 - **Dark/Light Mode**: User-friendly theme switching
 - **Responsive Design**: Works seamlessly on desktop and mobile devices
 

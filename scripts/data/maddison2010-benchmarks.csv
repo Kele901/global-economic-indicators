@@ -1,0 +1,50 @@
+# Angus Maddison, Historical Statistics of the World Economy: 1-2008 AD (2010 release), GDP sheet, million 1990 International Geary-Khamis dollars.
+# Source: https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-database-2010 (md2010_horizontal.xlsx)
+entity,y1,y1000,y1500,y1600,y1700
+"Austria",213,298,1414,2093,2483
+"Belgium",135,170,1225,1561,2288
+"Denmark",72,144,443,569,727
+"Finland",8,16,136,215,255
+"France",2366,2763,10912,15559,19539
+"Germany",1225,1435,8256,12656,13650
+"Italy",6475,2250,11550,14410,14630
+"Netherlands",85,128,723,2072,4047
+"Norway",40,80,183,266,361
+"Sweden",80,160,358,532,945
+"Switzerland",128,123,411,750,1068
+"United Kingdom",320,800,2815,6007,10709
+"Total 12 Western Europe",11146,8366,38426,56690,70702
+"Ireland",,,421,615,1377
+"Greece",1100,400,433,725,795
+"Portugal",180,255,606,814,1638
+"Spain",1867,1800,4495,7029,7481
+"Total 14 small west European countries",140,104,199,250,311
+"Total 30 Western Europe",14433,10925,44159,65508,80927
+"Australia",144,160,180,180,180
+"New Zealand",0,4,40,40,40
+"Canada",32,64,100,100,86
+"United States",272,520,800,600,527
+"Total Western Offshoots",448,748,1120,920,833
+"Total 7 East European Countries",1956,2600,6696,9289,11393
+"Total Former USSR",1560,2840,8458,11426,16196
+"Brazil",,,400,342,574
+"Mexico",880,1800,3188,1134,2558
+"Total Latin America",2240,4560,7288,3763,6346
+"China",26820,27494,61800,96000,82800
+"India",33750,33750,60500,74250,90750
+"Indonesia (including Timor until 1999)",,,6046,,7598
+"Japan",1200,3188,7700,9620,15390
+"South Korea",,,3282,,5005
+"North Korea",,,1518,,2315
+"Iran",2000,2925,2400,,3000
+"Iraq",500,1300,550,,550
+"Turkey",4400,4200,3780,4740,5040
+"Total 15 West Asian countries",10120,12415,10495,12637,12291
+"Total Asia",76735,85815,161317,217089,229671
+"Algeria",900,,,,
+"Egypt",2700,2500,1900,2375,2138
+"Libya",220,,,,
+"Morocco",450,860,645,968,753
+"Tunisia",440,,,,
+"Total Africa",8030,13720,19283,23349,25692
+"World Total",105402,121208,248321,331344,371058

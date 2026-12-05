@@ -326,39 +326,39 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     relatedMetrics: ['GDP Growth', 'Population Growth', 'Environmental Impact', 'Trade Balance']
   },
 
-  // Economic Gravity Specific Metrics
+  // Economic Centre of Gravity Metrics
   economicCenterOfGravity: {
     title: 'Economic Centre of Gravity',
-    description: 'The geographic centre point where global economic activity is concentrated, calculated based on GDP distribution across regions.',
-    formula: 'Center = Σ(Region GDP × Geographic Coordinates) / Total Global GDP',
-    interpretation: 'Shows how economic power has shifted geographically over time. Movement indicates changing patterns of global economic dominance.',
+    description: 'The GDP-weighted average location of world output. Each country is placed at its capital (or economic centre for large countries) and weighted by its real GDP.',
+    formula: 'Centre = normalise(Σ GDPᵢ × unit vectorᵢ), where each location is a point on a 3D sphere; the weighted sum is projected back to the surface (Quah, 2011)',
+    interpretation: 'Movement shows where economic weight is shifting. Because the true average lies inside the Earth, the projected point can sit far from any major economy, such as in the Arctic or Central Asia.',
     implications: [
-      'Reflects shifts in global economic power',
-      'Influences trade patterns and investment flows',
-      'Affects currency strength and financial markets',
-      'Impacts geopolitical relationships and alliances',
-      'Shows long-term economic development trends'
+      'Summarises shifts in global economic weight in one point',
+      'Westward drift 1820–1950 reflects industrialisation in Europe and North America',
+      'Eastward drift since 1980 reflects growth in China, India and East Asia',
+      'Sensitive to the coordinates chosen for large countries',
+      'Pre-1820 points rest on far fewer, more uncertain estimates'
     ],
-    dataSource: 'Historical Economic Research, World Bank, IMF',
-    frequency: 'Historical Analysis',
-    units: 'Geographic coordinates',
+    dataSource: 'Maddison (2010) benchmarks for 1–1700; Maddison Project Database 2023 (Bolt & van Zanden) for 1820–2022; World Bank real GDP growth thereafter',
+    frequency: 'Benchmark years to 1950, annual since; extended to the latest World Bank year',
+    units: 'Latitude and longitude',
     relatedMetrics: ['GDP Growth', 'Trade Balance', 'FDI', 'Population Growth']
   },
 
   gdpShareByRegion: {
     title: 'GDP Share by Region',
-    description: 'The percentage of global economic output contributed by different geographic regions over time.',
-    formula: 'Regional Share = (Regional GDP / Global GDP) × 100',
-    interpretation: 'Shows relative economic importance of different regions. Changes indicate shifts in global economic power and development patterns.',
+    description: 'Each continent\'s share of world output, measured in purchasing-power-adjusted (international) dollars so that prices are comparable across countries.',
+    formula: 'Continent share = (Σ real GDP of its countries / world real GDP) × 100. Europe includes Russia and the former USSR.',
+    interpretation: 'Shows the relative economic weight of each continent. A falling share can still mean rising output if the rest of the world grows faster.',
     implications: [
-      'Indicates regional economic development levels',
-      'Affects global trade and investment patterns',
-      'Influences currency strength and financial markets',
-      'Impacts geopolitical power and influence',
-      'Shows long-term economic convergence or divergence'
+      'Asia produced most of world output until the 19th century',
+      'Europe and the Americas peaked in the 20th century',
+      'Asia\'s share has been rising since the 1970s',
+      'Shares at market exchange rates give rich countries more weight',
+      'Shares before 1 CE are illustrative only'
     ],
-    dataSource: 'Historical Economic Research, World Bank, IMF',
-    frequency: 'Historical Analysis',
+    dataSource: 'Maddison (2010) benchmarks; Maddison Project Database 2023; World Bank',
+    frequency: 'Benchmark years to 1950, annual since',
     units: 'Percentage of global GDP (%)',
     relatedMetrics: ['Economic Centre of Gravity', 'GDP Growth', 'Trade Balance', 'Population Growth']
   },

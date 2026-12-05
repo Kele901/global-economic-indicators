@@ -110,14 +110,20 @@ export default function GlobalTradeGuide() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold mb-4">The Economic Gravity Model</h2>
+            <h2 className="text-2xl font-semibold mb-4">The Gravity Model of Trade</h2>
             <p className="mb-4 text-base leading-relaxed">
-              Our <a href="/economic-gravity" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Gravity</a> page
-              uses a model inspired by Newton&apos;s law of gravitation to explain bilateral trade
-              flows. The model predicts that trade between two countries is proportional to the product
+              Economists use a model inspired by Newton&apos;s law of gravitation to explain bilateral
+              trade flows. It predicts that trade between two countries is proportional to the product
               of their economic sizes (GDP) and inversely proportional to the distance between them.
               Larger economies trade more with each other, and proximity reduces transportation costs
               and logistical barriers.
+            </p>
+            <p className="mb-4 text-base leading-relaxed">
+              A related idea, the{' '}
+              <a href="/economic-gravity" className="text-blue-600 dark:text-blue-400 hover:underline">economic centre of gravity</a>,
+              asks where the world economy is centred on the map. Weighting every country&apos;s location by
+              its GDP shows that point drifting from Asia to the North Atlantic over two centuries and now
+              moving back east.
             </p>
           </section>
 
@@ -152,7 +158,7 @@ export default function GlobalTradeGuide() {
             <h2 className="text-xl font-semibold mb-3">Related Guides</h2>
             <ul className="space-y-2">
               <li><a href="/trading-places" className="text-blue-600 dark:text-blue-400 hover:underline">Trading Places Dashboard</a> &mdash; Analyse global trade flows</li>
-              <li><a href="/economic-gravity" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Gravity Model</a> &mdash; Visualise bilateral trade relationships</li>
+              <li><a href="/economic-gravity" className="text-blue-600 dark:text-blue-400 hover:underline">Economic Centre of Gravity</a> &mdash; How the world economy&apos;s centre has moved over 2,000 years</li>
               <li><a href="/guides/currencies-and-exchange-rates" className="text-blue-600 dark:text-blue-400 hover:underline">Currencies and Exchange Rates</a> &mdash; How currencies affect trade</li>
               <li><a href="/guides/emerging-vs-developed-economies" className="text-blue-600 dark:text-blue-400 hover:underline">Emerging vs Developed Economies</a> &mdash; Trade patterns by income group</li>
               <li><a href="/glossary" className="text-blue-600 dark:text-blue-400 hover:underline">Glossary</a> &mdash; Definitions of key economic terms</li>

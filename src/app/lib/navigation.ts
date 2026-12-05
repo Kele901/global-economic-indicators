@@ -61,7 +61,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/simulator', label: 'Scenario Simulator', description: 'Model shocks to interest rates, inflation, exchange rates and GDP.' },
       { href: '/correlation-lab', label: 'Correlation Lab', description: 'Pick two indicators, add a lag, and measure the correlation across countries.' },
       { href: '/trade-network', label: 'Trade Network', description: 'An interactive network of bilateral trade relationships.' },
-      { href: '/economic-gravity', label: 'Economic Gravity', description: 'How economic size and distance predict trade between countries.' },
+      { href: '/economic-gravity', label: 'Economic Centre of Gravity', description: "How the world economy's centre of gravity has moved over 2,000 years." },
       { href: '/economic-cycles', label: 'Economic Cycles', description: 'Expansions, recessions, debt super-cycles and financial crises over time.' },
     ],
   },

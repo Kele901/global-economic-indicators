@@ -30,7 +30,7 @@ const PAGE_ENTRIES: Entry[] = [
   { id: 'income-calc',       label: 'Global Income Calculator', category: 'Page', href: '/development/where-do-you-stand', hint: 'Where does your income stand?' },
   { id: 'inequality',        label: 'Inequality Ledger',      category: 'Page', href: '/inequality' },
   { id: 'trade-network',     label: 'Trade Network',          category: 'Page', href: '/trade-network' },
-  { id: 'economic-gravity',  label: 'Economic Gravity',       category: 'Page', href: '/economic-gravity' },
+  { id: 'economic-gravity',  label: 'Economic Centre of Gravity', category: 'Page', href: '/economic-gravity' },
   { id: 'economic-cycles',   label: 'Economic Cycles',        category: 'Page', href: '/economic-cycles' },
   { id: 'resources',         label: 'Resource Atlas',         category: 'Page', href: '/resources' },
   { id: 'politics-ledger',   label: 'Politics Ledger',        category: 'Page', href: '/politics-ledger' },

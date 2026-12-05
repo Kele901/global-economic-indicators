@@ -24,7 +24,7 @@ export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = 
   ],
   '/trade-ledger': [
     { href: '/trade-network',    label: 'Trade Network' },
-    { href: '/economic-gravity', label: 'Economic Gravity' },
+    { href: '/economic-gravity', label: 'Economic Centre of Gravity' },
     { href: '/defense-ledger',   label: 'Defence Ledger' },
     { href: '/resources',        label: 'Resource Atlas' },
   ],
@@ -89,6 +89,13 @@ export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = 
     { href: '/inflation',        label: 'Inflation & Cost of Living' },
     { href: '/monetary-policy',  label: 'Monetary Policy' },
     { href: '/outlook',          label: 'Economic Outlook' },
+  ],
+  '/economic-gravity': [
+    { href: '/trade-ledger',     label: 'Trade Ledger' },
+    { href: '/development',      label: 'Development Ledger' },
+    { href: '/inequality',       label: 'Inequality Ledger' },
+    { href: '/guides/global-trade-explained', label: 'Global Trade Explained' },
+    { href: '/guides/emerging-vs-developed-economies', label: 'Emerging vs Developed Economies' },
   ],
   '/resources': [
     { href: '/energy-ledger',    label: 'Energy Ledger' },
