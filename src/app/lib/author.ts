@@ -7,9 +7,9 @@ export const AUTHOR = {
   url: '/about#author',
   role: 'Founder and author',
   shortBio:
-    'Kelechi Okoye-Ahaneku works in IT, is studying for the Cisco CCNA, and built this site to make official economic data easier to read.',
+    'Kelechi Okoye-Ahaneku holds a Master\u2019s in International Relations, works in IT, and built this site to make official economic data easier to compare and understand.',
   bio: [
-    'Kelechi Okoye-Ahaneku works in information technology and is currently studying for the Cisco CCNA networking certification. A long-standing interest in economics, and frustration at how hard it is to compare countries using the raw databases published by the World Bank, IMF and central banks, led to building Global Economic Indicators.',
+    'Kelechi Okoye-Ahaneku holds a Master\u2019s degree in International Relations. Studying how states, markets and institutions shape one another left a lasting curiosity about how the world works: why some economies prosper while others stall, how politics moves money, and how both shape people\u2019s lives. Years of working in information technology supplied the tools to pursue those questions through data. Global Economic Indicators is the result: official statistics from the World Bank, IMF and central banks, brought together so they are easy to compare and understand.',
     'Kelechi writes the guides, Insights articles and ledger chapters, and builds the data pipeline and charts. The aim is to present official statistics accurately, explain what they do and do not show, and say plainly where figures are estimates or have been compiled by hand.',
   ],
 } as const;
