@@ -455,7 +455,7 @@ function CoupsPanel({ isDarkMode, data, snap }: { isDarkMode: boolean; data: Dom
             <Loading isDarkMode={isDarkMode} />
           ) : (
             <>
-              <div className="h-60" role="img" aria-label="Coup attempts per year since 1950, successful and failed">
+              <div className="h-64" role="img" aria-label="Coup attempts per year since 1950, successful and failed">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={snap.coups.data.byYear} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
                     <CartesianGrid stroke={t.grid} strokeDasharray="3 3" vertical={false} />
@@ -487,7 +487,7 @@ function CoupsPanel({ isDarkMode, data, snap }: { isDarkMode: boolean; data: Dom
             <Loading isDarkMode={isDarkMode} />
           ) : (
             <>
-              <div className="h-60" role="img" aria-label="Average GDP growth before and after successful coups">
+              <div className="h-64" role="img" aria-label="Average GDP growth before and after successful coups">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={study.rows} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
                     <CartesianGrid stroke={t.grid} strokeDasharray="3 3" vertical={false} />

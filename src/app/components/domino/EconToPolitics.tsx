@@ -412,7 +412,7 @@ function FoodPanel({ isDarkMode, snap, country }: { isDarkMode: boolean; snap: D
           {!snap ? (
             <p className={`text-sm ${t.textMuted}`}>Loading monthly data…</p>
           ) : (
-            <div className="h-60" role="img" aria-label={`Monthly unrest index for ${label(shownCountry ?? '')}`}>
+            <div className="h-64" role="img" aria-label={`Monthly unrest index for ${label(shownCountry ?? '')}`}>
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={unrestSeries} margin={{ top: 8, right: 8, bottom: 0, left: -8 }}>
                   <CartesianGrid stroke={t.grid} strokeDasharray="3 3" />

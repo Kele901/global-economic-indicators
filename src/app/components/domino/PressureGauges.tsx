@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Line, LineChart, ResponsiveContainer, YAxis } from 'recharts';
 import { CURATED_LAST_UPDATED, IMF_PROGRAMMES, casesForCountry } from '../../services/dominoCurated';
 import { SOVEREIGN_DEFAULTS_2000_2024 } from '../../services/debtCurated';
 import { POLITICS_BY_KEY, REGIME_COLORS, REGIME_LABELS } from '../../services/politicsCurated';
@@ -37,15 +36,16 @@ function unrestEvents(snap: DominoSnapshot | null, key: string, months = 12): { 
 
 function Spark({ points, color }: { points: MonthPoint[]; color: string }) {
   if (points.length < 3) return null;
+  const vals = points.map(([, v]) => v);
+  const min = Math.min(...vals);
+  const span = Math.max(...vals) - min || 1;
+  const d = vals
+    .map((v, i) => `${i ? 'L' : 'M'}${((i / (vals.length - 1)) * 100).toFixed(2)},${(29 - ((v - min) / span) * 26).toFixed(2)}`)
+    .join(' ');
   return (
-    <div className="mt-1 h-8" aria-hidden>
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={points.map(([m, v]) => ({ m, v }))} margin={{ top: 2, right: 0, bottom: 2, left: 0 }}>
-          <YAxis hide domain={['auto', 'auto']} />
-          <Line dataKey="v" stroke={color} dot={false} strokeWidth={1.5} isAnimationActive={false} />
-        </LineChart>
-      </ResponsiveContainer>
-    </div>
+    <svg className="mt-1 block h-8 w-full overflow-visible" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden>
+      <path d={d} fill="none" stroke={color} strokeWidth={1.5} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+    </svg>
   );
 }
 
