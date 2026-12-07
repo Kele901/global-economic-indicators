@@ -39,6 +39,12 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: npm run snapshot:fx
 
+      - name: Build Domino snapshot
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: npm run snapshot:domino
+
       - name: Commit if the data changed
         run: |
           if git diff --quiet -- public/data/snapshots; then

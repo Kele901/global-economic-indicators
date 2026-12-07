@@ -47,6 +47,7 @@ const GUIDE_DATES: Record<string, { published: string; updated: string }> = {
   'kondratiev-long-waves': { published: '2026-04-01', updated: '2026-04-01' },
   'minsky-financial-instability': { published: '2026-04-01', updated: '2026-04-01' },
   'geopolitical-cycles': { published: '2026-04-01', updated: '2026-04-01' },
+  'political-economy-cause-and-effect': { published: '2026-12-06', updated: '2026-12-06' },
   'global-trade-explained': { published: '2026-02-27', updated: '2026-02-27' },
   'trade-networks': { published: '2026-03-03', updated: '2026-03-03' },
   'government-debt-explained': { published: '2026-02-27', updated: '2026-02-27' },
@@ -219,6 +220,15 @@ const GUIDE_ENTRIES: Omit<Guide, 'published' | 'updated'>[] = [
       'How shifts in power, conflict and monetary order interact with macroeconomic cycles, reserve currencies and investment risk.',
     topic: 'Cycles & Markets',
     level: 'Advanced',
+    minutes: 10,
+  },
+  {
+    slug: 'political-economy-cause-and-effect',
+    title: 'How Economics and Politics Cause Each Other',
+    blurb:
+      'What the research says about inflation and elections, food prices and unrest, policy uncertainty, central bank independence, sanctions, coups and the politics of financial crises, and how to read cause and effect responsibly.',
+    topic: 'Cycles & Markets',
+    level: 'Intermediate',
     minutes: 10,
   },
   {

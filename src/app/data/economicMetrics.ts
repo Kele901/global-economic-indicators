@@ -927,6 +927,119 @@ export const economicMetrics: { [key: string]: EconomicMetricInfo } = {
     frequency: 'Monthly',
     units: 'Percentage (%)',
     relatedMetrics: ['GDP Growth', 'Interest Rate', 'Wage Growth', 'Consumer Confidence']
+  },
+
+  // Domino Ledger measures
+  miseryIndex: {
+    title: 'Misery Index',
+    description: 'A rough gauge of economic pain: the inflation rate plus the unemployment rate, first proposed by Arthur Okun.',
+    formula: 'Misery Index = Inflation Rate (%) + Unemployment Rate (%)',
+    interpretation: 'Higher readings mean more economic pain. The change before an election matters as much as the level: governing parties tend to lose more votes when the index has risen.',
+    implications: [
+      'Rising misery is associated with larger losses for governing parties in democracies',
+      'Weights inflation and unemployment equally, which is a simplification',
+      'Hyperinflation dominates the index, so extreme readings are best compared within a country'
+    ],
+    dataSource: 'World Bank and IMF inflation and unemployment',
+    frequency: 'Annual',
+    units: 'Points (percentage points added together)',
+    relatedMetrics: ['Inflation Rate', 'Unemployment Rate', 'Incumbent Swing']
+  },
+
+  policyUncertainty: {
+    title: 'Economic Policy Uncertainty',
+    description: 'A newspaper-based index of how often articles mention the economy, policy and uncertainty together, from Baker, Bloom and Davis.',
+    formula: 'Share of articles with economy, policy and uncertainty terms, scaled so the long-run average is about 100',
+    interpretation: 'Spikes mark political shocks such as elections, referendums, trade wars and debt-ceiling standoffs. Higher uncertainty is followed by lower investment and hiring.',
+    implications: [
+      'Firms delay investment and hiring when policy is unclear',
+      'Spikes often coincide with market volatility',
+      'Readings compare well over time within a country, less well across countries'
+    ],
+    dataSource: 'Baker, Bloom and Davis via FRED',
+    frequency: 'Monthly',
+    units: 'Index (long-run average about 100)',
+    relatedMetrics: ['Bond Yields', 'GDP Growth', 'Social Unrest Index']
+  },
+
+  socialUnrestIndex: {
+    title: 'Social Unrest Index',
+    description: 'The IMF Reported Social Unrest Index: a monthly measure of press coverage of protests, riots and strikes in each country, with months flagged as major unrest events.',
+    formula: 'Share of country news articles mentioning unrest terms, scaled for each country',
+    interpretation: 'Spikes mark protest waves. Readings are comparable over time within a country but not across countries.',
+    implications: [
+      'Major unrest events are followed by weaker output for several quarters on average',
+      'Food and fuel price shocks raise the risk of unrest, mainly in poorer countries',
+      'Media coverage varies, so small countries may be under-recorded'
+    ],
+    dataSource: 'IMF (Barrett and others, 2020)',
+    frequency: 'Monthly',
+    units: 'Index',
+    relatedMetrics: ['Food Price Index', 'Fuel Subsidies', 'Misery Index']
+  },
+
+  incumbentSwing: {
+    title: 'Incumbent Swing',
+    description: 'The change in the vote share of the party that held power going into a national election, compared with its share at the previous election of the same kind.',
+    formula: 'Swing = Governing party vote share (%) − Its share at the previous comparable election (%)',
+    interpretation: 'Negative swings are the norm: governing parties tend to lose votes simply from being in office. Larger losses often follow inflation or rising unemployment.',
+    implications: [
+      'A summary of how voters judged the government',
+      'Contested or unfree elections are excluded',
+      'Party mergers and renamings can make swings hard to match'
+    ],
+    dataSource: 'Politics Ledger vote histories',
+    frequency: 'Per election',
+    units: 'Percentage points',
+    relatedMetrics: ['Misery Index', 'Populist Vote Share', 'Inflation Rate']
+  },
+
+  populistShare: {
+    title: 'Populist Vote Share',
+    description: 'The combined national vote share of parties classified as populist by the PopuList project.',
+    formula: 'Sum of vote shares of parties the PopuList classifies as populist',
+    interpretation: 'Rising shares often follow financial crises and long periods of weak real wages, though national factors matter a great deal.',
+    implications: [
+      'Far-right vote shares rose by about 30% on average after financial crises (Funke, Schularick and Trebesch)',
+      'The classification covers European countries only',
+      'Includes populists of both left and right'
+    ],
+    dataSource: 'PopuList classification applied to Politics Ledger votes',
+    frequency: 'Per election',
+    units: 'Percentage (%)',
+    relatedMetrics: ['Incumbent Swing', 'Trust in Government', 'Real Wage Growth']
+  },
+
+  imfProgrammes: {
+    title: 'IMF Programmes',
+    description: 'Lending arrangements between a country and the International Monetary Fund, usually agreed in a balance-of-payments or debt crisis and tied to policy conditions.',
+    formula: 'Count and size of approved arrangements (stand-by, extended fund facility, extended credit facility and others)',
+    interpretation: 'A programme signals a crisis already under way. The conditions attached, such as subsidy cuts or tax rises, can themselves trigger protests.',
+    implications: [
+      'Often follows a currency collapse, a default or loss of market access',
+      'Conditions can be politically costly for the government that signs them',
+      'Precautionary lines such as the flexible credit line signal strength rather than crisis'
+    ],
+    dataSource: 'IMF lending arrangements (curated selection)',
+    frequency: 'Per programme',
+    units: 'US$ billions',
+    relatedMetrics: ['Sovereign Defaults', 'Foreign Reserves', 'Social Unrest Index']
+  },
+
+  fuelSubsidies: {
+    title: 'Fuel Subsidies',
+    description: 'Government spending that holds the domestic price of petrol, diesel, gas or electricity below its market cost.',
+    formula: 'Subsidy = (Supply cost − Retail price) × Quantity consumed',
+    interpretation: 'Subsidies are expensive and benefit richer households most, but removing them raises prices immediately and is among the riskiest reforms a government can make.',
+    implications: [
+      'Reforms succeed more often when phased in and paired with cash transfers',
+      'Abrupt removals have triggered protests in Nigeria, Kazakhstan, Ecuador and elsewhere',
+      'Large subsidies strain budgets when oil prices rise'
+    ],
+    dataSource: 'IMF energy subsidy reports; curated reform episodes',
+    frequency: 'Per reform',
+    units: 'Episodes',
+    relatedMetrics: ['Social Unrest Index', 'Inflation Rate', 'Government Debt']
   }
 };
 

@@ -30,9 +30,24 @@ export type TakeawayPage =
   | 'economic-cycles'
   | 'currency-hierarchy'
   | 'monetary-policy'
-  | 'outlook';
+  | 'outlook'
+  | 'domino';
 
 export const PAGE_TAKEAWAYS: Record<TakeawayPage, PageTakeaway> = {
+  domino: {
+    dataNote: 'Links reviewed 6 December 2026; IMF unrest index to August 2026; Powell and Thyne coups to August 2026',
+    whatItShows:
+      'How economic shocks and political events cause each other: 76 graded links between 36 factors, ten step-by-step dominoes and 16 case studies from Weimar Germany to Sri Lanka, alongside live measures of unrest, policy uncertainty, coups and conflict.',
+    whyItMatters: [
+      'Governing parties lost vote share at 26 of the 45 national elections since 2020 that can be matched in the Politics Ledger, including a 19.9-point fall for the UK Conservatives in 2024.',
+      'In today\u2019s democracies, where the misery index rose by more than 2 points in the three years before a vote, the governing party lost 8.5 points on average; where it fell by as much, the loss was under 1 point (109 elections since 1995).',
+      'Coups are back: 21 attempts worldwide since 2020 and 13 successes, most of them in the Sahel and West Africa.',
+    ],
+    whatChanged: [
+      'New page. Every link shows how it works, how long it takes, how strong the evidence is and when it failed to happen; nothing is added up into a risk score.',
+      'Global policy uncertainty hit its highest reading since the index began in April 2025, when the United States announced sweeping tariffs.',
+    ],
+  },
   politics: {
     dataNote: 'Leadership checked 29 October 2026; EIU 2024, Freedom House 2025, V-Dem v15',
     whatItShows:

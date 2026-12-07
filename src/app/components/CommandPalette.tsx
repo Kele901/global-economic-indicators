@@ -35,6 +35,7 @@ const PAGE_ENTRIES: Entry[] = [
   { id: 'resources',         label: 'Resource Atlas',         category: 'Page', href: '/resources' },
   { id: 'politics-ledger',   label: 'Politics Ledger',        category: 'Page', href: '/politics-ledger' },
   { id: 'politics-match',    label: 'Political match quiz',   category: 'Page', href: '/politics-ledger/match' },
+  { id: 'domino-ledger',     label: 'Domino Ledger',          category: 'Page', href: '/domino-ledger' },
   { id: 'defense-ledger',    label: 'Defence Ledger',         category: 'Page', href: '/defense-ledger' },
   { id: 'climate-ledger',    label: 'Climate Ledger',         category: 'Page', href: '/climate-ledger' },
   { id: 'trade-ledger',      label: 'Trade Ledger',           category: 'Page', href: '/trade-ledger' },
@@ -104,6 +105,10 @@ const METRIC_ENTRIES: Entry[] = [
   { id: 'm-poverty',    label: 'Extreme Poverty ($3.00/day)', category: 'Metric', href: '/development#chapter-4' },
   { id: 'm-sdg',        label: 'SDG Progress',              category: 'Metric', href: '/development#chapter-11' },
   { id: 'm-gini',       label: 'Gini Coefficient',          category: 'Metric', href: '/inequality#chapter-1' },
+  { id: 'm-misery',     label: 'Misery Index',              category: 'Metric', href: '/domino-ledger#chapter-5' },
+  { id: 'm-epu',        label: 'Economic Policy Uncertainty', category: 'Metric', href: '/domino-ledger#chapter-6' },
+  { id: 'm-unrest',     label: 'Social Unrest Index',       category: 'Metric', href: '/domino-ledger#chapter-5' },
+  { id: 'm-coups',      label: 'Coup Attempts',             category: 'Metric', href: '/domino-ledger#chapter-6' },
 ];
 
 const ALL_ENTRIES = [...PAGE_ENTRIES, ...COUNTRY_ENTRIES, ...POLITICS_ENTRIES, ...DEVELOPMENT_ENTRIES, ...METRIC_ENTRIES];

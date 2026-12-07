@@ -3,7 +3,16 @@
 // Order matters — first-listed = most relevant.
 
 export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = {
+  '/domino-ledger': [
+    { href: '/politics-ledger',  label: 'Politics Ledger' },
+    { href: '/debt',             label: 'Debt Ledger' },
+    { href: '/inflation',        label: 'Inflation & Cost of Living' },
+    { href: '/correlation-lab',  label: 'Correlation Lab' },
+    { href: '/resources',        label: 'Resource Atlas' },
+    { href: '/guides/political-economy-cause-and-effect', label: 'How Economics and Politics Cause Each Other' },
+  ],
   '/politics-ledger': [
+    { href: '/domino-ledger',    label: 'Domino Ledger' },
     { href: '/defense-ledger',   label: 'Defence Ledger' },
     { href: '/development',      label: 'Development Ledger' },
     { href: '/inequality',       label: 'Inequality Ledger' },
@@ -39,6 +48,7 @@ export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = 
     { href: '/trade-ledger',     label: 'Trade Ledger' },
     { href: '/simulator',        label: 'Scenario Simulator' },
     { href: '/outlook',          label: 'Forecasts & Outlook' },
+    { href: '/domino-ledger',    label: 'Domino Ledger' },
   ],
   '/ai-ledger': [
     { href: '/labor-ledger',     label: 'Labour Ledger' },
@@ -82,6 +92,7 @@ export const RELATED_PAGES: Record<string, { href: string; label: string }[]> = 
     { href: '/monetary-policy',  label: 'Monetary Policy' },
     { href: '/outlook',          label: 'Economic Outlook' },
     { href: '/labor-ledger',     label: 'Labour Ledger' },
+    { href: '/domino-ledger',    label: 'Domino Ledger' },
     { href: '/currency-hierarchy', label: 'Currency Hierarchy' },
     { href: '/global-heatmap?metric=inflationRates&view=choropleth', label: 'Global Heatmap' },
   ],

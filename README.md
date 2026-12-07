@@ -8,6 +8,7 @@ A comprehensive web application for tracking global interest rates, inflation da
 - **Inflation Tracking**: Historical inflation data with interactive charts
 - **Currency Hierarchy**: Visual representation of global currency tiers with live exchange rates
 - **Economic Centre of Gravity**: The GDP-weighted centre of the world economy from 1 CE to today (`npm run data:gravity` rebuilds the data)
+- **Domino Ledger** (`/domino-ledger`): How economic shocks and political events cause each other, with a cause-and-effect map, step-by-step dominoes, case studies and pressure gauges. Curated links live in `src/app/services/dominoCurated`; `npm run snapshot:domino` rebuilds the monthly measures (FAO food prices, IMF unrest index, policy uncertainty, bond yields, coups, UCDP battle deaths) into `public/data/snapshots/domino.json`. Set `FRED_API_KEY` for the FRED-backed series.
 - **Dark/Light Mode**: User-friendly theme switching
 - **Responsive Design**: Works seamlessly on desktop and mobile devices
 

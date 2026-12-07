@@ -18,6 +18,7 @@ import { CURATED_LAST_UPDATED as HEALTH_CURATED_LAST_UPDATED } from '../services
 import { CURATED_LAST_UPDATED as ENERGY_CURATED_LAST_UPDATED } from '../services/energyCurated';
 import { CURATED_LAST_UPDATED as LABOR_CURATED_LAST_UPDATED } from '../services/laborCurated';
 import { CURATED_LAST_UPDATED as POLITICS_CURATED_LAST_UPDATED } from '../services/politicsCurated';
+import { CURATED_LAST_UPDATED as DOMINO_CURATED_LAST_UPDATED } from '../services/dominoCurated';
 
 export type DataCategory =
   | 'macro'
@@ -78,7 +79,9 @@ export type DataProvider =
   | 'Transparency International'
   | 'IPU'
   | 'Wikidata'
-  | 'UNDP';
+  | 'UNDP'
+  | 'FAO'
+  | 'Powell & Thyne';
 
 export type RefreshCadence =
   | 'daily'
@@ -486,6 +489,95 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     lastUpdated: POLITICS_CURATED_LAST_UPDATED,
     notes: 'Editorial 0-4 scores on eight institutional constraints (judiciary, legislature, term limits, federalism, central bank, media, elections, removability), informed by V-Dem, Freedom House and constitutional texts. Power concentration is derived from their mean.',
     qualityFlags: ['curated', 'estimate'],
+  },
+
+  // ── Domino Ledger ─────────────────────────────────────────────────────
+  {
+    id: 'domino-ledger-curated',
+    name: 'Domino Ledger: cause-and-effect links, dominoes and case studies',
+    category: 'governance',
+    provider: 'Curated',
+    refreshCadence: 'quarterly',
+    live: false,
+    lastUpdated: DOMINO_CURATED_LAST_UPDATED,
+    notes: 'Hand-written links between economic and political factors, each with a mechanism, typical lag, evidence rating, the regimes it applies to, counterexamples and published sources; ten step-by-step dominoes; sixteen case studies; IMF programmes, sanctions episodes, fuel subsidy reforms and OECD trust readings. Every link carries a last-reviewed date and is re-reviewed at least every 18 months. Powers /domino-ledger.',
+    qualityFlags: ['curated'],
+  },
+  {
+    id: 'domino-snapshot',
+    name: 'Domino Ledger monthly measures (food prices, unrest, policy uncertainty, bond yields, coups, battle deaths)',
+    category: 'governance',
+    provider: 'FRED',
+    refreshCadence: 'monthly',
+    live: false,
+    lastUpdated: '2026-12-06',
+    notes: 'Built by scripts/build-domino.ts into public/data/snapshots/domino.json and refreshed by the daily data job. Each section keeps its last good copy if a source is unavailable, and the page shows each section\u2019s own date. Combines the entries below.',
+  },
+  {
+    id: 'domino-fao-food',
+    name: 'FAO Food Price Index (food, cereals, oils)',
+    category: 'resources',
+    provider: 'FAO',
+    refreshCadence: 'monthly',
+    live: false,
+    lastUpdated: '2026-12-06',
+    notes: 'Monthly, 2014-2016 = 100, from the FAO food price indices CSV. Falls back to the IMF food price index via FRED (PFOODINDEXM) if the FAO file is unavailable or stale. Wheat and Brent come from IMF Primary Commodity Prices via FRED.',
+    sourceUrl: 'https://www.fao.org/worldfoodsituation/foodpricesindex/en/',
+  },
+  {
+    id: 'domino-imf-rsui',
+    name: 'IMF Reported Social Unrest Index',
+    category: 'governance',
+    provider: 'IMF',
+    refreshCadence: 'monthly',
+    live: false,
+    lastUpdated: '2026-12-06',
+    notes: 'Monthly press-coverage index of social unrest for each country, with the months the IMF flags as major unrest events (Barrett and others, 2020). Readings are comparable over time within a country, not across countries.',
+    sourceUrl: 'https://doi.org/10.5089/9781513550275.001',
+  },
+  {
+    id: 'domino-epu',
+    name: 'Economic Policy Uncertainty index (global and 8 countries or regions)',
+    category: 'governance',
+    provider: 'FRED',
+    refreshCadence: 'monthly',
+    live: false,
+    lastUpdated: '2026-12-06',
+    notes: 'Baker, Bloom and Davis newspaper-based index, scaled so each country\u2019s long-run average is about 100, via FRED.',
+    sourceUrl: 'https://www.policyuncertainty.com/',
+  },
+  {
+    id: 'domino-bond-yields',
+    name: 'Ten-year government bond yields (16 countries)',
+    category: 'rates',
+    provider: 'FRED',
+    refreshCadence: 'monthly',
+    live: false,
+    lastUpdated: '2026-12-06',
+    notes: 'OECD Main Economic Indicators long-term interest rates (monthly averages), via FRED. Used for bond moves around political events.',
+    sourceUrl: 'https://fred.stlouisfed.org/',
+  },
+  {
+    id: 'domino-coups',
+    name: 'Coup attempts worldwide since 1950',
+    category: 'governance',
+    provider: 'Powell & Thyne',
+    refreshCadence: 'irregular',
+    live: false,
+    lastUpdated: '2026-12-06',
+    notes: 'Successful and failed coup attempts from the Powell and Thyne Global Instances of Coups dataset, matched to the site\u2019s countries where possible.',
+    sourceUrl: 'https://www.globalcoups.com/',
+  },
+  {
+    id: 'domino-ucdp-battle-deaths',
+    name: 'Battle-related deaths in state-based conflicts (UCDP)',
+    category: 'governance',
+    provider: 'UCDP',
+    refreshCadence: 'annual',
+    live: false,
+    lastUpdated: '2026-12-06',
+    notes: 'UCDP Battle-Related Deaths Dataset (best estimate), by region and by conflict. Country figures count deaths in conflicts the country is a main party to, wherever the fighting happened.',
+    sourceUrl: 'https://ucdp.uu.se/downloads/',
   },
   {
     id: 'wikidata-leaders',

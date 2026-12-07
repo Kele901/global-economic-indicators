@@ -223,7 +223,9 @@ export default function CorrelationLabPage() {
             </table>
           </div>
           <p className={`text-[11px] mt-3 ${isDarkMode ? 'text-gray-500' : 'text-gray-500'}`}>
-            Reminder: correlation ≠ causation. A high r just tells you two series moved together — not that one drove the other.
+            Reminder: correlation ≠ causation. A high r just tells you two series moved together — not that one drove the other. For links
+            where the research does point to cause and effect, with the mechanism and evidence for each, see the{' '}
+            <a href="/domino-ledger" className={isDarkMode ? 'text-violet-300 hover:underline' : 'text-violet-700 hover:underline'}>Domino Ledger</a>.
           </p>
         </div>
       </div>

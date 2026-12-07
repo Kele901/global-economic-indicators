@@ -9,7 +9,7 @@
 
 export type QualityFlag = 'estimate' | 'curated' | 'frozen' | 'revised';
 
-const FLAG_META: Record<QualityFlag, { label: string; fg: string; bg: string; help: string }> = {
+const FLAG_META: Record<QualityFlag, { label: string; fg: string; fgDark?: string; bg: string; help: string }> = {
   estimate: {
     label: 'estimate',
     fg: '#7c3aed',
@@ -18,7 +18,8 @@ const FLAG_META: Record<QualityFlag, { label: string; fg: string; bg: string; he
   },
   curated: {
     label: 'curated',
-    fg: '#0284c7',
+    fg: '#0369a1',
+    fgDark: '#38bdf8',
     bg: 'rgba(2,132,199,0.12)',
     help: 'Hand-compiled snapshot from a report rather than a live API pull. Refresh cadence set by the underlying publication.',
   },
@@ -42,12 +43,12 @@ interface Props {
   className?: string;
 }
 
-export default function DataQualityBadge({ flag, className = '' }: Props) {
+export default function DataQualityBadge({ flag, isDarkMode = false, className = '' }: Props) {
   const meta = FLAG_META[flag];
   return (
     <span
       className={`inline-flex items-center shrink-0 whitespace-nowrap text-[10px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded ${className}`}
-      style={{ color: meta.fg, backgroundColor: meta.bg }}
+      style={{ color: isDarkMode && meta.fgDark ? meta.fgDark : meta.fg, backgroundColor: meta.bg }}
       title={meta.help}
       role="note"
       aria-label={`Data quality: ${meta.label}. ${meta.help}`}

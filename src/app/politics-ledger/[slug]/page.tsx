@@ -34,6 +34,7 @@ import ChartMeta from '../../components/ChartMeta';
 import DataQualityBadge from '../../components/DataQualityBadge';
 import LazyMount from '../../components/LazyMount';
 import SocialShareMenu from '../../components/SocialShareMenu';
+import DominoCountryCard from '../../components/DominoCountryCard';
 import { COUNTRY_FLAGS } from '../../components/CountryFlag';
 import { slugify } from '../../lib/share';
 
@@ -536,6 +537,8 @@ export default function PoliticalProfilePage() {
             </div>
           </section>
         </LazyMount>
+
+        <DominoCountryCard countryKey={profile.key} isDarkMode={isDarkMode} className="mb-10" />
 
         {/* Sources */}
         <section className="mb-10">

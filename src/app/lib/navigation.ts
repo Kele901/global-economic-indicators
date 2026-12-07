@@ -33,6 +33,7 @@ export const NAV_GROUPS: NavGroup[] = [
     },
     children: [
       { href: '/politics-ledger', label: 'Politics Ledger', description: 'Leaders, ruling parties, systems of government, elections and democracy scores for 47 countries.' },
+      { href: '/domino-ledger', label: 'Domino Ledger', description: 'How economic shocks and political events cause each other: a cause-and-effect map, step-by-step dominoes and 16 case studies.' },
       { href: '/development', label: 'Development Ledger', description: 'Human development, poverty and living standards from UNDP and World Bank data.' },
       { href: '/inequality', label: 'Inequality Ledger', description: 'Income and wealth distribution, Gini coefficients and top income shares.' },
       { href: '/defense-ledger', label: 'Defence Ledger', description: 'Military spending, arms trade and the trade-off with education budgets.' },

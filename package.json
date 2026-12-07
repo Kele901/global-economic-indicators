@@ -13,6 +13,7 @@
     "politics:verify": "tsx scripts/politics-verify.ts",
     "snapshot": "tsx scripts/build-snapshot.ts",
     "snapshot:fx": "tsx scripts/build-fx-snapshot.ts",
+    "snapshot:domino": "tsx scripts/build-domino.ts",
     "digest": "tsx scripts/anomaly-digest.ts",
     "data:gravity": "tsx scripts/build-gravity.ts"
   },

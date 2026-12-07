@@ -11,6 +11,7 @@ import { METRIC_CATEGORIES, getMetricByKey, formatMetricValue } from '../../util
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
 import { COUNTRY_FLAGS as FLAG_MAP } from '../../components/CountryFlag';
 import CountryBrief from '../../components/CountryBrief';
+import DominoCountryCard from '../../components/DominoCountryCard';
 import WatchlistChip from '../../components/WatchlistChip';
 import SocialShareMenu from '../../components/SocialShareMenu';
 import { slugify } from '../../lib/share';
@@ -591,6 +592,8 @@ export default function CountryProfileClient({ glance }: { glance?: React.ReactN
             </ResponsiveContainer>
           </div>
         </div>
+
+        <DominoCountryCard countryKey={countryKey} isDarkMode={isDarkMode} className="mb-8" />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* Radar Chart */}

@@ -15,6 +15,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-06',
+    version: '3.2',
+    title: 'Domino Ledger',
+    tags: ['ledger', 'feature', 'data', 'trust'],
+    highlights: [
+      '/domino-ledger: eight chapters on how economic shocks and political events cause each other, in both directions',
+      'A cause-and-effect map of 76 graded links between 36 factors, each with how it works, how long it takes, which regimes it applies to and where it failed to happen, plus a path finder',
+      'Ten step-by-step dominoes with forks, circuit breakers, a reverse mode and a guess-the-next-domino quiz',
+      'Sixteen case studies from Weimar Germany to Sri Lanka, each with a dated timeline, the data around the event and what the simple story leaves out',
+      'New monthly measures: food prices, the IMF social unrest index, economic policy uncertainty, ten-year bond yields, coup attempts and battle deaths',
+      'Pressure gauges for every country and a table of elections in the next 18 months; readings are never combined into a risk score',
+      'A Domino Ledger card on every country and political profile, and a new guide: How Economics and Politics Cause Each Other',
+    ],
+  },
+  {
     date: '2026-10-30',
     version: '3.1',
     title: 'Insights, editor\u2019s summaries and editorial policy',

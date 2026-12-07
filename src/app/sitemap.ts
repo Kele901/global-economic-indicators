@@ -47,6 +47,7 @@ const TOPICS: Route[] = [
   { path: '/currency-hierarchy', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/economic-gravity', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/politics-ledger', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/domino-ledger', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/defense-ledger', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/climate-ledger', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/trade-ledger', changeFrequency: 'weekly', priority: 0.8 },

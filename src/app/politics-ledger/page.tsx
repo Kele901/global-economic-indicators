@@ -463,6 +463,11 @@ export default function PoliticsLedgerPage() {
                   <ChartMeta sourceId="wb-wgi-suite" isDarkMode={isDarkMode} />
                 </div>
               </div>
+              <p className={`mt-3 text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                How shocks travel between the economy and politics, from inflation costing governments their majorities to coups slowing growth,
+                is traced link by link in the{' '}
+                <Link href="/domino-ledger" className={isDarkMode ? 'text-indigo-400 hover:underline' : 'text-indigo-600 hover:underline'}>Domino Ledger</Link>.
+              </p>
             </section>
           </LazyMount>
         </div>
