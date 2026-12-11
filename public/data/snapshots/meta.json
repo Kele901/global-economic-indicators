@@ -1,10 +1,14 @@
 {
-  "generatedAt": "2026-12-10T21:10:19.042Z",
+  "generatedAt": "2026-12-11T22:20:40.104Z",
   "coverage": {
     "worldBankThrough": 2025,
     "policyRatesThrough": 2026
   },
-  "carriedOver": [],
+  "carriedOver": [
+    "totalResourceRents",
+    "oilRents",
+    "mineralRents"
+  ],
   "emptySeries": [],
   "series": {
     "interestRates": {
