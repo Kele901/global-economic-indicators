@@ -1,0 +1,245 @@
+{
+  "ai-ledger-curated": [
+    "/ai-ledger"
+  ],
+  "ai-power-network": [
+    "/ai-ledger",
+    "/technology"
+  ],
+  "bilateral-trade-curated": [
+    "/trade-network"
+  ],
+  "bis-direct": [
+    "/reports"
+  ],
+  "bis-house-prices": [],
+  "currency-correlations": [],
+  "debt-ledger-curated": [
+    "/debt"
+  ],
+  "development-curated": [
+    "/development",
+    "/development/[slug]"
+  ],
+  "domino-bond-yields": [],
+  "domino-coups": [],
+  "domino-epu": [
+    "/embed-gallery"
+  ],
+  "domino-fao-food": [],
+  "domino-imf-rsui": [],
+  "domino-ledger-curated": [
+    "/domino-ledger"
+  ],
+  "domino-snapshot": [
+    "/domino-ledger"
+  ],
+  "domino-ucdp-battle-deaths": [],
+  "eia-oil-reserves": [],
+  "eiu-democracy-index": [],
+  "emdat-disasters": [],
+  "energy-ledger-curated": [
+    "/energy-ledger"
+  ],
+  "eurostat-tech": [],
+  "fas-nuclear-notebook": [],
+  "frankfurter-fx": [],
+  "fred-commodities": [],
+  "fred-fx": [],
+  "fred-long-term-rates": [],
+  "fred-oil-food": [
+    "/inflation"
+  ],
+  "fred-policy-rates": [
+    "/inflation"
+  ],
+  "freedom-house-fiw": [],
+  "gem-coal-tracker": [],
+  "health-ledger-curated": [
+    "/health-ledger"
+  ],
+  "imf-direct": [],
+  "imf-weo-inflation": [
+    "/inflation"
+  ],
+  "inequality-curated": [
+    "/inequality"
+  ],
+  "inflation-episodes-curated": [
+    "/inflation"
+  ],
+  "inflation-targets-curated": [
+    "/inflation"
+  ],
+  "ipu-women-parliament": [],
+  "itu-digital-access": [],
+  "labor-ledger-curated": [
+    "/labor-ledger"
+  ],
+  "migration-ledger-curated": [
+    "/migration-ledger"
+  ],
+  "nasa-gistemp": [],
+  "nato-defense-expenditure": [],
+  "numbeo-city-prices": [
+    "/inflation"
+  ],
+  "oecd-gcf-finance": [],
+  "oecd-pisa": [],
+  "passport-index": [],
+  "politics-checks-curated": [],
+  "politics-history-curated": [],
+  "politics-indices-curated": [
+    "/politics-ledger",
+    "/politics-ledger/[slug]"
+  ],
+  "politics-profiles-curated": [
+    "/politics-ledger",
+    "/politics-ledger/[slug]"
+  ],
+  "qs-world-university": [],
+  "rsf-press-freedom": [],
+  "sipri-military-spend-fallback": [
+    "/defense-ledger"
+  ],
+  "sipri-top-25-arms": [],
+  "tech-power-network": [
+    "/technology"
+  ],
+  "ti-cpi": [],
+  "trade-ledger-curated": [
+    "/trade-ledger",
+    "/trading-places"
+  ],
+  "ucdp-battle-deaths": [],
+  "un-comtrade": [
+    "/trading-places"
+  ],
+  "un-peacekeeping-budget": [],
+  "unctad-creative-goods": [],
+  "undp-hdr": [
+    "/development",
+    "/development/[slug]"
+  ],
+  "unesco-heritage": [],
+  "unfccc-ndc": [
+    "/climate-ledger"
+  ],
+  "unwto-tourism": [],
+  "vdem-libdem": [],
+  "wb-air-quality": [],
+  "wb-arms-trade": [],
+  "wb-cpi-index": [
+    "/inflation",
+    "/inflation-calculator",
+    "/reports"
+  ],
+  "wb-development-suite": [
+    "/development",
+    "/development/[slug]",
+    "/development/where-do-you-stand"
+  ],
+  "wb-digital-adoption": [
+    "/compare",
+    "/development",
+    "/development/[slug]"
+  ],
+  "wb-education": [
+    "/development"
+  ],
+  "wb-energy-dependence": [
+    "/energy-ledger",
+    "/reports"
+  ],
+  "wb-energy-mix": [
+    "/compare",
+    "/reports"
+  ],
+  "wb-gdp-growth": [
+    "/compare",
+    "/reports"
+  ],
+  "wb-gdp-pcap-ppp": [
+    "/compare",
+    "/reports"
+  ],
+  "wb-gender": [
+    "/development"
+  ],
+  "wb-ghg": [
+    "/climate-ledger",
+    "/reports"
+  ],
+  "wb-gini": [
+    "/inequality",
+    "/reports"
+  ],
+  "wb-government-debt": [
+    "/compare",
+    "/debt",
+    "/reports"
+  ],
+  "wb-health-spend": [
+    "/compare",
+    "/development",
+    "/health-ledger",
+    "/reports"
+  ],
+  "wb-human-capital": [
+    "/development"
+  ],
+  "wb-inflation": [
+    "/compare",
+    "/inflation",
+    "/monetary-policy",
+    "/reports"
+  ],
+  "wb-inflation-drivers": [
+    "/inflation"
+  ],
+  "wb-ip-trade": [],
+  "wb-labor-market": [
+    "/labor-ledger",
+    "/reports"
+  ],
+  "wb-land-nature": [],
+  "wb-migrant-stock": [],
+  "wb-military-spend": [
+    "/defense-ledger",
+    "/reports"
+  ],
+  "wb-poverty": [
+    "/development",
+    "/development/[slug]",
+    "/reports"
+  ],
+  "wb-real-interest": [
+    "/inflation"
+  ],
+  "wb-refugees-origin": [],
+  "wb-remittances": [
+    "/development",
+    "/migration-ledger"
+  ],
+  "wb-trade-balance": [
+    "/compare",
+    "/reports",
+    "/trade-ledger",
+    "/trade-network",
+    "/trading-places"
+  ],
+  "wb-unemployment": [
+    "/compare",
+    "/inflation",
+    "/reports"
+  ],
+  "wb-wgi-suite": [
+    "/politics-ledger",
+    "/politics-ledger/[slug]"
+  ],
+  "wid-pip-global-income": [
+    "/development/where-do-you-stand"
+  ],
+  "wikidata-leaders": [],
+  "wipo-patents": []
+}

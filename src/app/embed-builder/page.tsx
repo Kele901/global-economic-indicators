@@ -16,7 +16,9 @@ type LedgerWidget =
   | 'politics/elections'
   | 'development/bubble'
   | 'development/hdi-map'
-  | 'development/profile-card';
+  | 'development/profile-card'
+  | 'domino/gauges'
+  | 'domino/epu';
 
 const LEDGER_WIDGET_GROUPS: { label: string; widgets: { id: LedgerWidget; label: string }[] }[] = [
   {
@@ -35,11 +37,18 @@ const LEDGER_WIDGET_GROUPS: { label: string; widgets: { id: LedgerWidget; label:
       { id: 'development/profile-card', label: 'Development profile card' },
     ],
   },
+  {
+    label: 'Domino Ledger',
+    widgets: [
+      { id: 'domino/gauges', label: 'Pressure gauges' },
+      { id: 'domino/epu', label: 'Policy uncertainty chart' },
+    ],
+  },
 ];
 const LEDGER_WIDGET_LABELS = Object.fromEntries(
   LEDGER_WIDGET_GROUPS.flatMap((g) => g.widgets.map((w) => [w.id, w.label]))
 ) as Record<LedgerWidget, string>;
-const COUNTRY_WIDGETS: LedgerWidget[] = ['politics/hemicycle', 'development/profile-card'];
+const COUNTRY_WIDGETS: LedgerWidget[] = ['politics/hemicycle', 'development/profile-card', 'domino/gauges'];
 
 export default function EmbedBuilderPage() {
   const [isDarkMode] = useLocalStorage('isDarkMode', false);

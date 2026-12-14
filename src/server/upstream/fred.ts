@@ -1,8 +1,18 @@
 import { BROWSER_UA, getJsonWithRetry, UpstreamError } from './http';
 
 const FRED_API_BASE_URL = 'https://api.stlouisfed.org/fred/series/observations';
-const FRED_API_KEY =
-  process.env.FRED_API_KEY || process.env.NEXT_PUBLIC_FRED_API_KEY || '30008945655d5ff4d1ade8c836f86dea';
+
+let warnedMissingKey = false;
+
+/** FRED_API_KEY, or the older NEXT_PUBLIC_FRED_API_KEY name; null (with one warning) when neither is set. */
+export function getFredApiKey(): string | null {
+  const key = process.env.FRED_API_KEY || process.env.NEXT_PUBLIC_FRED_API_KEY || null;
+  if (!key && !warnedMissingKey) {
+    warnedMissingKey = true;
+    console.warn('FRED_API_KEY is not set; FRED requests are skipped.');
+  }
+  return key;
+}
 
 export interface FredParams {
   seriesId: string;
@@ -25,7 +35,9 @@ export async function fetchFredObservations({
   if (!/^[A-Za-z0-9_.]+$/.test(seriesId) || !DATE_RE.test(observationStart) || !DATE_RE.test(observationEnd)) {
     throw new UpstreamError('Invalid parameter format', 400);
   }
-  const url = `${FRED_API_BASE_URL}?series_id=${seriesId}&api_key=${FRED_API_KEY}&file_type=json&observation_start=${observationStart}&observation_end=${observationEnd}`;
+  const apiKey = getFredApiKey();
+  if (!apiKey) throw new UpstreamError('FRED API key is not configured', 503);
+  const url = `${FRED_API_BASE_URL}?series_id=${seriesId}&api_key=${apiKey}&file_type=json&observation_start=${observationStart}&observation_end=${observationEnd}`;
   return getJsonWithRetry(url, {
     label: 'FRED',
     timeout: 15000,

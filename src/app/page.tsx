@@ -1,5 +1,6 @@
 import GlobalInterestRateApp from './components/GlobalInterestRateApp';
 import LearnBanner from './components/LearnBanner';
+import WatchlistAlertBanner from './components/WatchlistAlertBanner';
 import { HOMEPAGE_METRICS, dataKeysFor } from './data/dashboardMetrics';
 import { getSnapshotMeta, getTopAnomalies, pickSeries } from '../server/snapshot';
 import { COUNTRY_KEYS } from './utils/countryMappings';
@@ -8,6 +9,7 @@ export default function Home() {
   return (
     <main className="min-h-screen p-4">
       <LearnBanner />
+      <WatchlistAlertBanner />
       <GlobalInterestRateApp
         pageKey="home"
         title="Global Economic Indicators"

@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import Navbar from './components/Navbar';
+import SiteChrome from './components/SiteChrome';
 import ThemeProvider from './components/ThemeProvider';
 import CommandPalette from './components/CommandPalette';
 import RouteTracker from './components/RouteTracker';
@@ -103,12 +104,15 @@ export default function RootLayout({
       <body className={`${inter.className} min-h-screen`}>
         <ThemeProvider>
           <div className="flex flex-col min-h-screen">
-            <Navbar />
+            <SiteChrome>
+              <Navbar />
+            </SiteChrome>
 
             <main className="flex-grow">
               {children}
             </main>
 
+            <SiteChrome>
             <footer className="bg-gray-50 dark:bg-gray-800 mt-8 sm:mt-12 transition-colors duration-200">
               <div className="max-w-5xl mx-auto py-6 sm:py-8 px-3 sm:px-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
@@ -118,7 +122,7 @@ export default function RootLayout({
                       Free charts and plain-English explainers covering {INDICATOR_COUNT} economic
                       indicators for {COUNTRY_COUNT} economies, refreshed daily from official sources.
                     </p>
-                    <div className="flex flex-col gap-1.5 text-xs sm:text-sm">
+                    <div className="flex flex-col items-start text-xs sm:text-sm [&>a]:py-1">
                       <a href="/about" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">About</a>
                       <a href="/contact" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">Contact</a>
                       <a href="/methodology" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">Methodology</a>
@@ -127,7 +131,7 @@ export default function RootLayout({
                   </div>
                   <div>
                     <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-gray-900 dark:text-white transition-colors duration-200">Guides</h3>
-                    <div className="flex flex-col gap-1.5 text-xs sm:text-sm">
+                    <div className="flex flex-col items-start text-xs sm:text-sm [&>a]:py-1">
                       <a href="/insights" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200 font-medium">Insights: latest analysis</a>
                       <a href="/guides/reading-economic-data" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">How to Read Economic Data</a>
                       <a href="/guides/understanding-interest-rates" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">Understanding Interest Rates</a>
@@ -150,7 +154,7 @@ export default function RootLayout({
                       © {new Date().getFullYear()} Global Economic Indicators.
                       Google Analytics and AdSense use cookies; visitors in the UK and EEA choose through Google&apos;s consent message.
                     </p>
-                    <div className="flex flex-col gap-1.5 text-xs sm:text-sm">
+                    <div className="flex flex-col items-start text-xs sm:text-sm [&>a]:py-1">
                       <a href="/privacy" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">Privacy Policy</a>
                       <a href="/terms" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">Terms of Service</a>
                       <a href="/disclaimer" className="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200">Disclaimer</a>
@@ -169,6 +173,7 @@ export default function RootLayout({
                 </div>
               </div>
             </footer>
+            </SiteChrome>
           </div>
           <CommandPalette />
           <RouteTracker />

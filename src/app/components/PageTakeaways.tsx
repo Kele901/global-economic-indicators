@@ -31,7 +31,7 @@ export default function PageTakeaways({ page, isDarkMode, className = 'mb-6' }: 
         </div>
       </div>
       <p className={`mt-3 text-[11px] ${muted}`}>
-        Editor&apos;s summary, reviewed {reviewed}. Data: {t.dataNote}.{' '}
+        Editor&apos;s summary, reviewed {t.reviewed ? formatLongDate(t.reviewed) : reviewed}. Data: {t.dataNote}.{' '}
         <Link href="/editorial-policy" className="underline hover:no-underline">Editorial policy</Link>
       </p>
     </section>

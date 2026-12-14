@@ -7,6 +7,8 @@ export const TAKEAWAYS_REVIEWED = '2026-10-30';
 export interface PageTakeaway {
   /** Which data editions the figures come from. */
   dataNote: string;
+  /** ISO date, when this entry was reviewed after TAKEAWAYS_REVIEWED. */
+  reviewed?: string;
   whatItShows: string;
   whyItMatters: string[];
   whatChanged: string[];
@@ -31,9 +33,86 @@ export type TakeawayPage =
   | 'currency-hierarchy'
   | 'monetary-policy'
   | 'outlook'
-  | 'domino';
+  | 'domino'
+  | 'watchlist'
+  | 'correlation'
+  | 'reports'
+  | 'data-sources'
+  | 'embed-gallery';
 
 export const PAGE_TAKEAWAYS: Record<TakeawayPage, PageTakeaway> = {
+  watchlist: {
+    dataNote: 'Annual World Bank and IMF series, policy rates and the Domino Ledger monthly snapshot of 6 December 2026',
+    reviewed: '2026-12-14',
+    whatItShows:
+      'Up to 30 metrics you choose, each with its latest reading, a sparkline, the change since your last visit and over the year, and an optional alert threshold.',
+    whyItMatters: [
+      'Thresholds turn a dashboard into a to-do list: you see straight away which readings have crossed a level you care about, here and on the homepage.',
+      'Monthly measures (policy rates, ten-year bond yields, policy uncertainty and social unrest) move long before the annual figures are published.',
+      'Everything stays in your browser: no account, no email and nothing stored on a server.',
+    ],
+    whatChanged: [
+      'Five starter lists, browser notifications while the site is open, and share links, export and import for moving a list between devices.',
+      'Cards now link to the country profile, its pressure gauges and its next national vote.',
+    ],
+  },
+  correlation: {
+    dataNote: 'Annual World Bank, IMF and BIS data for 47 economies; recent years are often revised',
+    reviewed: '2026-12-14',
+    whatItShows:
+      'How closely any two of 77 metrics moved together in each of 47 economies, optionally with one lagged by up to five years, plus matrices of 6 or 12 core metrics.',
+    whyItMatters: [
+      'A plain-English summary says what the numbers mean, how many countries agree, and when a sample is too short to trust.',
+      'Comparing yearly changes instead of levels removes most of the spurious correlation that comes from two series simply trending over time.',
+      'Where the Domino Ledger grades a cause-and-effect link between the two metrics, the page shows the evidence alongside the correlation.',
+    ],
+    whatChanged: [
+      'New likely ranges for every country, a rolling ten-year view, a cross-country matrix and links you can share.',
+      'The written summary reminds readers that a correlation is not proof of cause.',
+    ],
+  },
+  reports: {
+    dataNote: 'Annual World Bank, IMF and BIS data; sources listed in every report',
+    reviewed: '2026-12-14',
+    whatItShows:
+      'A report on up to 12 countries and 12 metrics, with charts, summary statistics, rankings and plain-English highlights, downloadable as a PDF or CSV.',
+    whyItMatters: [
+      'Four templates (country snapshot, G7 peers, cost of living and public finances) give a useful report in one click.',
+      'Every PDF carries a title page, page numbers and a sources page, so it can be shared or filed as it is.',
+      'Reports are links: the setup lives in the address, and up to 20 can be saved in your browser.',
+    ],
+    whatChanged: [
+      'PDFs now run across as many pages as the report needs, and each metric opens with written highlights.',
+    ],
+  },
+  'data-sources': {
+    dataNote: 'Registry of 99 datasets; last scheduled refresh 6 December 2026',
+    reviewed: '2026-12-14',
+    whatItShows:
+      'Every dataset behind the site: 99 in all from 36 providers, 44 of them refreshed daily, with licences, refresh dates and the pages that use each one.',
+    whyItMatters: [
+      'A live status check shows whether the World Bank, FRED, ECB and EIA feeds are answering right now.',
+      'The freshness timeline flags curated snapshots that are past their expected update date.',
+      'Each card copies a ready-made citation, and the coverage panel shows which series have data for any country.',
+    ],
+    whatChanged: [
+      'New live status, freshness timeline, licences, citations, "used on" links and coverage by country.',
+    ],
+  },
+  'embed-gallery': {
+    dataNote: 'Embeds read the same daily snapshots as the site',
+    reviewed: '2026-12-14',
+    whatItShows:
+      '17 ready-to-paste charts and widgets from the dashboards and ledgers, each customisable by theme, country or period before you copy the code.',
+    whyItMatters: [
+      'Embeds update themselves as the data refreshes, so a chart in an article never goes stale.',
+      'Responsive code fills the column and grows to fit its content, and oEmbed lets platforms such as WordPress embed a pasted link.',
+    ],
+    whatChanged: [
+      'Climate and energy charts and two Domino Ledger widgets, the pressure gauges and policy uncertainty, join the gallery.',
+      'Five recipes that pointed at the wrong data were fixed, and older embed links with loose country or metric names now work.',
+    ],
+  },
   domino: {
     dataNote: 'Links reviewed 6 December 2026; IMF unrest index to August 2026; Powell and Thyne coups to August 2026',
     whatItShows:

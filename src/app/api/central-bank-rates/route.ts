@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
 import { extractBisObservations, fetchBisDataset } from '../_lib/bisClient';
+import { getFredApiKey } from '../../../server/upstream/fred';
 
 const CENTRAL_BANKS = [
   { currency: 'USD', bank: 'Federal Reserve', bankAbbrev: 'Fed', fredSeries: 'FEDFUNDS', bisCode: 'US' },
@@ -23,8 +24,6 @@ const CENTRAL_BANKS = [
   { currency: 'KRW', bank: 'Bank of Korea', bankAbbrev: 'BoK', bisCode: 'KR' },
 ];
 
-const FRED_API_KEY = process.env.NEXT_PUBLIC_FRED_API_KEY || '30008945655d5ff4d1ade8c836f86dea';
-
 interface RateData {
   currency: string;
   bank: string;
@@ -37,6 +36,8 @@ interface RateData {
 }
 
 async function fetchFREDRate(seriesId: string): Promise<{ rate: number; previousRate: number; date: string } | null> {
+  const FRED_API_KEY = getFredApiKey();
+  if (!FRED_API_KEY) return null;
   try {
     const endDate = new Date().toISOString().split('T')[0];
     const startDate = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];

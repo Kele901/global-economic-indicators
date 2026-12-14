@@ -119,7 +119,7 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     name: 'Central bank policy rates',
     category: 'rates',
     provider: 'FRED',
-    seriesIds: ['DFF', 'ECBDFR', 'IUDSOIA', 'IRSTCI01JPM156N', 'IUDSOIA'],
+    seriesIds: ['DFF', 'ECBDFR', 'IUDSOIA', 'IRSTCI01JPM156N'],
     refreshCadence: 'daily',
     live: true,
     lastUpdated: LIVE,

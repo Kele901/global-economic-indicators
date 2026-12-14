@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_URL } from '../lib/site';
+import EmbedAutoHeight from '../components/EmbedAutoHeight';
 
 export const metadata: Metadata = {
   title: 'Economic Chart Widget | Global Economic Indicators',
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function EmbedLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full bg-transparent">
+    <EmbedAutoHeight>
       {children}
       <div className="text-center py-1">
         <a
@@ -20,6 +21,6 @@ export default function EmbedLayout({ children }: { children: React.ReactNode })
           Powered by Global Economic Indicators
         </a>
       </div>
-    </div>
+    </EmbedAutoHeight>
   );
 }

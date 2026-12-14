@@ -56,11 +56,9 @@ The following FRED series IDs are used for US economic indicators:
 
 ### API Key Configuration
 
-The FRED API key is configured with a fallback:
-- Primary: `process.env.NEXT_PUBLIC_FRED_API_KEY`
-- Fallback: Hardcoded key in `fred.ts`
+The FRED API key is read on the server only, from `FRED_API_KEY` (the older `NEXT_PUBLIC_FRED_API_KEY` name still works). There is no key in the code: set it in `.env.local` locally and in your hosting provider's environment variables. Without a key, FRED requests are skipped and the app falls back to World Bank and BIS data.
 
-**Your API Key**: `30008945655d5ff4d1ade8c836f86dea`
+Get a free key at https://fred.stlouisfed.org/docs/api/api_key.html.
 
 ### Benefits
 
@@ -98,7 +96,7 @@ The integration adds several helpful console logs:
 **If US data is still missing:**
 
 1. Check browser console for FRED API errors
-2. Verify API key is correct (30008945655d5ff4d1ade8c836f86dea)
+2. Verify `FRED_API_KEY` is set in the server environment
 3. Clear cache and refresh
 4. Check FRED API status: https://fred.stlouisfed.org/
 

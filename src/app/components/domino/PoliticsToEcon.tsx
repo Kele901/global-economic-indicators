@@ -101,7 +101,7 @@ const EPU_EVENTS = [
 ];
 const EPU_COLORS = ['#7c3aed', '#2563eb', '#dc2626', '#059669', '#d97706', '#0891b2', '#db2777', '#4b5563', '#65a30d'];
 
-function UncertaintyPanel({ isDarkMode, snap }: { isDarkMode: boolean; snap: DominoSnapshot | null }) {
+export function UncertaintyPanel({ isDarkMode, snap }: { isDarkMode: boolean; snap: DominoSnapshot | null }) {
   const t = tone(isDarkMode);
   const keys = snap?.epu ? Object.keys(snap.epu.data) : [];
   const [picked, setPicked] = useState<string[]>(['Global', 'USA', 'UK']);

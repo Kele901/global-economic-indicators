@@ -15,6 +15,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-14',
+    version: '3.3',
+    title: 'Watchlist, Correlation Lab, Reports, Data Sources and Embed Gallery upgrades',
+    tags: ['feature', 'trust', 'a11y', 'fix'],
+    highlights: [
+      'Watchlist: monthly measures, five starter lists, alerts on the homepage and as browser notifications while the site is open, changes since your last visit, and share links, export and import',
+      'Correlation Lab: a plain-English summary, likely ranges and small-sample warnings, a yearly-changes mode, a rolling ten-year view, 6- and 12-metric matrices and links to the Domino Ledger\u2019s graded evidence',
+      'Reports: four templates, written highlights and summary statistics for each metric, multi-page PDFs with title and sources pages, and saved reports',
+      'Data Sources: live upstream status, a freshness timeline, licences, one-click citations, the pages that use each dataset and coverage by country',
+      'Embed Gallery: climate and energy charts, Domino Ledger pressure gauges and policy uncertainty, per-card customisation, responsive embeds that size themselves, and oEmbed support',
+      'Fixed five gallery embeds that pointed at the wrong data; older embed links with loose country or metric names now work',
+    ],
+  },
+  {
     date: '2026-12-06',
     version: '3.2',
     title: 'Domino Ledger',

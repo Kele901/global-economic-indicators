@@ -1,23 +1,22 @@
 import { useState, useEffect, useCallback } from 'react';
+import { MAX_ITEMS, makeItem, mergeDrafts, type WatchlistItem } from '../utils/watchlist';
 
-export interface WatchlistItem {
-  id: string;
-  country: string;
-  metric: string;
-  threshold?: { direction: 'above' | 'below'; value: number };
-  addedAt: number;
-}
+export type { WatchlistItem } from '../utils/watchlist';
+
+type Draft = Omit<WatchlistItem, 'id' | 'addedAt'>;
 
 const STORAGE_KEY = 'economic-watchlist';
 
 export function useWatchlist() {
   const [items, setItems] = useState<WatchlistItem[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) setItems(JSON.parse(stored));
     } catch { /* ignore */ }
+    setLoaded(true);
   }, []);
 
   const persist = useCallback((newItems: WatchlistItem[]) => {
@@ -25,13 +24,9 @@ export function useWatchlist() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(newItems)); } catch { /* ignore */ }
   }, []);
 
-  const addItem = useCallback((item: Omit<WatchlistItem, 'id' | 'addedAt'>) => {
-    const newItem: WatchlistItem = {
-      ...item,
-      id: `${item.country}-${item.metric}-${Date.now()}`,
-      addedAt: Date.now(),
-    };
-    persist([...items, newItem]);
+  const addItem = useCallback((item: Draft) => {
+    if (items.length >= MAX_ITEMS) return;
+    persist([...items, makeItem(item)]);
   }, [items, persist]);
 
   const removeItem = useCallback((id: string) => {
@@ -42,5 +37,13 @@ export function useWatchlist() {
     persist(items.map(i => i.id === id ? { ...i, threshold } : i));
   }, [items, persist]);
 
-  return { items, addItem, removeItem, updateThreshold };
+  const mergeItems = useCallback((drafts: Draft[]) => {
+    persist(mergeDrafts(items, drafts));
+  }, [items, persist]);
+
+  const replaceItems = useCallback((drafts: Draft[]) => {
+    persist(mergeDrafts([], drafts));
+  }, [persist]);
+
+  return { items, loaded, addItem, removeItem, updateThreshold, mergeItems, replaceItems };
 }

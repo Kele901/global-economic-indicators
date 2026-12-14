@@ -15,7 +15,8 @@
     "snapshot:fx": "tsx scripts/build-fx-snapshot.ts",
     "snapshot:domino": "tsx scripts/build-domino.ts",
     "digest": "tsx scripts/anomaly-digest.ts",
-    "data:gravity": "tsx scripts/build-gravity.ts"
+    "data:gravity": "tsx scripts/build-gravity.ts",
+    "sources:usage": "tsx scripts/build-source-usage.ts"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
