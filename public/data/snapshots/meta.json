@@ -1,10 +1,14 @@
 {
-  "generatedAt": "2026-12-13T20:11:09.291Z",
+  "generatedAt": "2026-12-14T23:05:13.003Z",
   "coverage": {
     "worldBankThrough": 2025,
     "policyRatesThrough": 2026
   },
-  "carriedOver": [],
+  "carriedOver": [
+    "termSpread",
+    "houseRealPriceIndex",
+    "houseNominalPriceIndex"
+  ],
   "emptySeries": [],
   "series": {
     "interestRates": {
@@ -12,11 +16,11 @@
       "countries": 33
     },
     "employmentRates": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "unemploymentRates": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "governmentDebt": {
@@ -28,11 +32,11 @@
       "countries": 47
     },
     "gdpGrowth": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "cpiData": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 46
     },
     "populationGrowth": {
@@ -68,7 +72,7 @@
       "countries": 47
     },
     "gdpPerCapitaPPP": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "currentAccount": {
@@ -132,11 +136,11 @@
       "countries": 47
     },
     "laborForceParticipation": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "budgetBalance": {
-      "latestYear": 2025,
+      "latestYear": 2024,
       "countries": 41
     },
     "healthcareExpenditure": {
@@ -152,11 +156,11 @@
       "countries": 47
     },
     "youthUnemployment": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "manufacturingValueAdded": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "householdConsumption": {
@@ -168,7 +172,7 @@
       "countries": 47
     },
     "femaleLaborForce": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "militaryExpenditure": {
@@ -176,7 +180,7 @@
       "countries": 47
     },
     "militaryExpenditureUsd": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "militaryPercentGovExp": {
@@ -224,11 +228,11 @@
       "countries": 42
     },
     "servicesValueAdded": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "agriculturalValueAdded": {
-      "latestYear": 2026,
+      "latestYear": 2025,
       "countries": 47
     },
     "tradeOpenness": {
