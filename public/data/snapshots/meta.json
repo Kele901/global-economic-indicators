@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-17T11:51:42.197Z",
+  "generatedAt": "2026-12-18T11:34:57.995Z",
   "coverage": {
     "worldBankThrough": 2025,
     "policyRatesThrough": 2026
   },
   "carriedOver": [
+    "immunizationMeasles",
     "termSpread",
     "houseRealPriceIndex",
     "houseNominalPriceIndex"
@@ -64,7 +65,7 @@
       "countries": 45
     },
     "rdSpending": {
-      "latestYear": 2024,
+      "latestYear": 2025,
       "countries": 46
     },
     "energyConsumption": {
@@ -100,7 +101,7 @@
       "countries": 47
     },
     "taxRevenue": {
-      "latestYear": 2024,
+      "latestYear": 2025,
       "countries": 43
     },
     "domesticCredit": {
@@ -124,7 +125,7 @@
       "countries": 47
     },
     "hightechExports": {
-      "latestYear": 2024,
+      "latestYear": 2025,
       "countries": 47
     },
     "co2Emissions": {
@@ -212,7 +213,7 @@
       "countries": 47
     },
     "mobileSubscriptions": {
-      "latestYear": 2024,
+      "latestYear": 2025,
       "countries": 47
     },
     "patentApplications": {
@@ -224,7 +225,7 @@
       "countries": 23
     },
     "publicDebtService": {
-      "latestYear": 2024,
+      "latestYear": 2025,
       "countries": 42
     },
     "servicesValueAdded": {
