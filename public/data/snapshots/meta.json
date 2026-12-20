@@ -1,26 +1,13 @@
 {
-  "generatedAt": "2026-12-19T11:02:53.410Z",
+  "generatedAt": "2026-12-20T11:01:05.831Z",
   "coverage": {
     "worldBankThrough": 2025,
     "policyRatesThrough": 2026
   },
   "carriedOver": [
-    "gdpPerCapitaPPP",
-    "healthcareExpenditure",
-    "militaryPercentGovExp",
-    "servicesValueAdded",
-    "tourismReceipts",
-    "popAge1564",
-    "physiciansPer1000",
-    "immunizationDPT",
-    "totalResourceRents",
-    "coalRents",
-    "incomeShareBottom40",
-    "palmaRatio",
     "termSpread",
     "houseRealPriceIndex",
-    "houseNominalPriceIndex",
-    "forestAreaPct"
+    "houseNominalPriceIndex"
   ],
   "emptySeries": [],
   "series": {
